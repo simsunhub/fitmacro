@@ -207,14 +207,7 @@ body::before {
   max-width: 13ch;
   text-wrap: balance;
 }
-.hl {
-  color: var(--fm-accent);
-  background: var(--fm-accent-soft);
-  border-radius: 12px;
-  padding: 0 0.12em;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-}
+.hl { color: var(--fm-accent); }
 .hero p {
   color: var(--fm-muted);
   font-size: 1.125rem;
@@ -1063,7 +1056,6 @@ mark { background: var(--fm-accent-soft); color: var(--fm-accent-ink); padding: 
 @keyframes fm-pop { 0% { opacity: 0; scale: 0.6; } 70% { opacity: 1; scale: 1.06; } 100% { opacity: 1; scale: 1; } }
 @keyframes fm-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
 @keyframes fm-flicker { 0%, 100% { scale: 1; rotate: 0deg; } 30% { scale: 1.06 0.96; rotate: -3deg; } 60% { scale: 0.97 1.05; rotate: 2deg; } }
-@keyframes fm-sweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
 @keyframes fm-glow { 0%, 100% { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 10px 24px rgba(249,115,22,.25); } 50% { box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 14px 36px rgba(249,115,22,.45); } }
 
 /* Hero entrance: tile pops, then chips, headline, text, buttons, tiles */
@@ -1075,13 +1067,6 @@ html.motion:not(.motion-entered) .hero > :nth-child(5) { animation-delay: 420ms;
 html.motion:not(.motion-entered) .hero > :nth-child(6) { animation-delay: 520ms; }
 html.motion .hero .app-tile-lg { animation: fm-pop 650ms var(--fm-ease) both, fm-glow 3.2s ease-in-out 1s infinite; }
 html.motion .hero .app-tile-lg .lucide { animation: fm-flicker 2.4s ease-in-out 1s infinite; transform-origin: 50% 90%; }
-html.motion .hero .hl {
-  background-image: linear-gradient(var(--fm-accent-soft), var(--fm-accent-soft));
-  background-color: transparent;
-  background-repeat: no-repeat;
-  animation: fm-sweep 800ms var(--fm-ease) 650ms both;
-}
-html.motion.motion-entered .hero .hl { animation: none; background-size: 100% 100%; }
 
 /* Macro tiles bob gently, each on its own beat */
 html.motion .macro-tile { animation: fm-float 5s ease-in-out infinite; }
