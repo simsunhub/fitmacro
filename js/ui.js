@@ -1,0 +1,384 @@
+/* ==========================================================================
+   ui.js — renders state into the DOM
+   Nothing here changes state; it reads state and draws it.
+   ========================================================================== */
+(function (FM) {
+  "use strict";
+
+  var fmt = new Intl.NumberFormat("en-US");
+  var $ = function (id) { return document.getElementById(id); };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var MACROS = [
+    { id: "protein", label: "Protein" },
+    { id: "carbs", label: "Carbs" },
+    { id: "fat", label: "Fat" }
+  ];
+
+  /** The share of the meter track that represents 100% of target. */
+  var TARGET_AT = 0.8;
+
+  var currentDate = null; // day being rendered, set in render()
+
+  /* ---------- Helpers ---------- */
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+    });
+  }
+
+  function g(n) { return fmt.format(Math.round(n)); }
+
+  function icons() {
+    if (window.lucide) window.lucide.createIcons({ attrs: { width: 16, height: 16, "stroke-width": 1.5 } });
+  }
+
+  /** Tween a number in an element from its current value to `to`. */
+  function tweenNumber(el, to) {
+    var from = Number(el.dataset.value || 0);
+    el.dataset.value = to;
+    if (reduceMotion || from === to) { el.textContent = fmt.format(to); return; }
+    var start = null;
+    var dur = 420;
+    function step(ts) {
+      if (start === null) start = ts;
+      var t = Math.min(1, (ts - start) / dur);
+      var eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = fmt.format(Math.round(from + (to - from) * eased));
+      if (t < 1 && Number(el.dataset.value) === to) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  /**
+   * Draw a meter. The track covers 0–125% of target; the notch marks 100%.
+   * Anything past the target fills the striped "over" segment.
+   */
+  function setMeter(el, consumed, target, state) {
+    var ratio = target > 0 ? consumed / target : 0;
+    var fill = Math.min(ratio, 1) * TARGET_AT * 100;
+    var over = ratio > 1 ? Math.min(ratio - 1, 1 / TARGET_AT - 1) * TARGET_AT * 100 : 0;
+    el.querySelector(".meter-fill").style.width = fill + "%";
+    el.querySelector(".meter-over").style.width = over > 0 ? "calc(" + over + "% - 2px)" : "0";
+    el.dataset.state = state;
+    el.setAttribute("aria-valuenow", Math.round(consumed));
+    el.setAttribute("aria-valuemax", Math.round(target));
+  }
+
+  /* ---------- Day navigation ---------- */
+  function renderDay(date) {
+    var today = FM.store.todayKey();
+    var d = FM.store.parseKey(date);
+    var title;
+    if (date === today) title = "Today";
+    else if (date === FM.store.addDays(today, -1)) title = "Yesterday";
+    else title = d.toLocaleDateString("en-US", { weekday: "long" });
+    $("dayTitle").textContent = title;
+    $("daySub").textContent = d.toLocaleDateString("en-US", { weekday: "short", day: "numeric", month: "short" });
+    $("heroDay").textContent = (title === "Today" || title === "Yesterday" ? title : d.toLocaleDateString("en-US", { weekday: "long" })) + "’s";
+    renderWeek(date, today);
+    $("nextDay").disabled = date >= today;
+    // v2: date picker value and the "Today" shortcut
+    $("goToday").hidden = date === today;
+    $("dayInput").value = date;
+    $("dayInput").max = today;
+  }
+
+  /**
+   * v3: week strip (Mon–Sun) around the selected day, like a calendar row.
+   * Future days are disabled; days with anything logged get a small dot.
+   */
+  function renderWeek(date, today) {
+    var d = FM.store.parseKey(date);
+    var offset = (d.getDay() + 6) % 7; // Monday = 0
+    var monday = FM.store.addDays(date, -offset);
+    var days = FM.store.get().days;
+    var html = "";
+    for (var i = 0; i < 7; i++) {
+      var key = FM.store.addDays(monday, i);
+      var k = FM.store.parseKey(key);
+      var cls = "week-day" + (key === date ? " is-active" : "") + (i >= 5 ? " is-weekend" : "") + (days[key] ? " has-log" : "");
+      html += '<button type="button" class="' + cls + '" data-date="' + key + '"' +
+        (key > today ? " disabled" : "") + (key === date ? ' aria-current="date"' : "") +
+        ' aria-label="' + k.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" }) + '">' +
+        '<span class="wd">' + k.toLocaleDateString("en-US", { weekday: "short" }) + "</span>" +
+        '<span class="dn">' + k.getDate() + "</span>" +
+        '<span class="mark"></span></button>';
+    }
+    $("weekStrip").innerHTML = html;
+  }
+
+  /* ---------- Summary card ---------- */
+  var STATUS_TEXT = {
+    empty: "Nothing logged",
+    ok: "On track",
+    near: "Close to target",
+    over: "Over target"
+  };
+
+  /**
+   * v2: exercise adds calories back to the day.
+   *   budget = goal + burned,  left = budget − food,  net intake = food − burned
+   * Macro targets stay as set in the profile.
+   */
+  function renderSummary(t, totals, burned) {
+    var eaten = Math.round(totals.kcal);
+    var budget = t.kcal + burned;
+    var left = budget - eaten;
+    var net = eaten - burned;
+    var state = FM.nutrition.progressState(eaten, budget);
+
+    tweenNumber($("calEatenBig"), eaten);
+    $("calBudgetBig").textContent = fmt.format(budget);
+    var leftPill = $("calLeftPill");
+    leftPill.className = "pill " + (left >= 0 ? (state === "near" ? "pill-amber" : "pill-mint") : "pill-coral");
+    leftPill.textContent = left >= 0 ? fmt.format(left) + " kcal left" : fmt.format(-left) + " kcal over";
+    $("calCaption").textContent = "Net intake " + fmt.format(net) + " kcal" +
+      (burned > 0 ? " after " + fmt.format(burned) + " kcal of exercise" : "");
+    $("calLeftTerm").dataset.state = left >= 0 ? "ok" : "over";
+    $("calGoal").textContent = fmt.format(t.kcal);
+    $("calEaten").textContent = fmt.format(eaten);
+    $("calBurned").textContent = fmt.format(burned);
+    $("calLeft").textContent = left >= 0 ? fmt.format(left) : "−" + fmt.format(-left);
+    $("calLeft").dataset.state = left >= 0 ? "ok" : "over";
+    $("calScaleTarget").textContent = burned > 0
+      ? fmt.format(budget) + " budget"
+      : fmt.format(t.kcal) + " target";
+
+    var pill = $("calStatus");
+    pill.dataset.state = state;
+    pill.textContent = STATUS_TEXT[state];
+
+    // Hero line + chips
+    $("heroSub").textContent = left >= 0
+      ? fmt.format(left) + " kcal left of a " + fmt.format(budget) + " kcal budget" +
+        (burned > 0 ? ", including " + fmt.format(burned) + " kcal earned back from exercise." : ".")
+      : fmt.format(-left) + " kcal over a " + fmt.format(budget) + " kcal budget.";
+    var statusIcon = state === "over" ? "alert-circle" : state === "near" ? "clock" : state === "empty" ? "circle-dashed" : "circle-check";
+    $("heroChips").innerHTML =
+      '<span class="status-pill status-chip" data-state="' + state + '"><i data-lucide="' + statusIcon + '"></i>' + STATUS_TEXT[state] + "</span>" +
+      '<span class="pill pill-peach"><i data-lucide="flame"></i>' + fmt.format(eaten) + " kcal eaten</span>";
+
+    // v4: floating pastel tiles with today's protein, carbs, fat and water
+    var tiles = [
+      { cls: "protein", icon: "drumstick", value: g(totals.protein) + "g", label: "Protein" },
+      { cls: "carbs", icon: "wheat", value: g(totals.carbs) + "g", label: "Carbs" },
+      { cls: "fat", icon: "droplet", value: g(totals.fat) + "g", label: "Fat" },
+      { cls: "water", icon: "glass-water", value: FM.water.litres(FM.store.waterFor(currentDate)) + " L", label: "Water" }
+    ];
+    $("macroTiles").innerHTML = tiles.map(function (x) {
+      return '<div class="macro-tile"><span class="tile-icon tile-' + x.cls + '"><i data-lucide="' + x.icon + '"></i></span>' +
+        "<span><b>" + x.value + '</b><span class="lbl">' + x.label + "</span></span></div>";
+    }).join("");
+
+    setMeter($("calMeter"), eaten, budget, state);
+    renderMacroRows(t, totals);
+  }
+
+  function buildMacroRows() {
+    $("macroList").innerHTML = MACROS.map(function (m) {
+      return (
+        '<div class="macro-row" data-macro="' + m.id + '">' +
+          '<div class="macro-row-head">' +
+            '<span class="macro-name"><span class="dot dot-' + m.id + '"></span>' + m.label + "</span>" +
+            '<span class="macro-figures"><b class="js-eaten">0</b> / <span class="js-target">0</span> g<span class="d-none d-sm-inline"> · <span class="js-pct">0</span>%</span></span>' +
+            '<span class="pill macro-note js-note"></span>' +
+          "</div>" +
+          '<div class="meter" data-macro="' + m.id + '" role="progressbar" aria-label="' + m.label + ' eaten">' +
+            '<div class="meter-fill"></div><div class="meter-over"></div><div class="meter-notch"></div>' +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+  }
+
+  function renderMacroRows(t, totals) {
+    MACROS.forEach(function (m) {
+      var row = document.querySelector('.macro-row[data-macro="' + m.id + '"]');
+      var eaten = totals[m.id];
+      var target = t[m.id];
+      var state = FM.nutrition.progressState(eaten, target);
+      var diff = Math.round(target - eaten);
+      row.querySelector(".js-eaten").textContent = g(eaten);
+      row.querySelector(".js-target").textContent = g(target);
+      row.querySelector(".js-pct").textContent = target > 0 ? Math.round((eaten / target) * 100) : 0;
+      var note = row.querySelector(".js-note");
+      note.dataset.state = state;
+      note.textContent = diff >= 0 ? g(diff) + " g left" : g(-diff) + " g over";
+      setMeter(row.querySelector(".meter"), eaten, target, state);
+    });
+  }
+
+  /* ---------- Macro split card ---------- */
+  function renderSplit(t, totals) {
+    var kcal = {
+      protein: totals.protein * 4,
+      carbs: totals.carbs * 4,
+      fat: totals.fat * 9
+    };
+    var sum = kcal.protein + kcal.carbs + kcal.fat;
+    var planSum = t.protein * 4 + t.carbs * 4 + t.fat * 9 || 1;
+    var plan = { protein: t.protein * 4 / planSum, carbs: t.carbs * 4 / planSum, fat: t.fat * 9 / planSum };
+
+    tweenNumber($("donutKcal"), Math.round(totals.kcal));
+    // v3: callout pills with connector lines around the donut
+    var sides = { protein: "is-left", carbs: "is-right", fat: "is-left" };
+    var icons_ = { protein: "drumstick", carbs: "wheat", fat: "droplet" };
+    $("splitCallouts").innerHTML = MACROS.map(function (m) {
+      var share = sum > 0 ? Math.round((kcal[m.id] / sum) * 100) + "%" : "0%";
+      return (
+        '<div class="callout callout-' + m.id + " " + sides[m.id] + '">' +
+          '<span class="pill pill-outline"><span class="callout-thumb tile-' + m.id + '"><i data-lucide="' + icons_[m.id] + '"></i></span>' +
+          "<b>" + g(totals[m.id]) + " g</b> " + m.label + " · " + share + "</span>" +
+          '<span class="line"></span><span class="end"></span>' +
+        "</div>"
+      );
+    }).join("");
+    $("splitFoot").innerHTML = '<span class="card-meta me-1">Plan</span>' + MACROS.map(function (m) {
+      return '<span class="pill">' + m.label + " " + Math.round(plan[m.id] * 100) + "%</span>";
+    }).join("");
+    FM.charts.renderDonut($("macroChart"), totals);
+  }
+
+  /* ---------- Food log ----------
+     v2: `query` filters by food name and `filter` by meal ("all" shows every meal).
+     While searching, meals with no match are hidden. */
+  function renderLog(entries, query, filter) {
+    var q = (query || "").trim().toLowerCase();
+    var meals = FM.presets.MEALS.filter(function (m) { return !filter || filter === "all" || m.id === filter; });
+    var shown = 0;
+
+    var html = meals.map(function (meal) {
+      var all = entries.filter(function (e) { return e.meal === meal.id; });
+      var items = q ? all.filter(function (e) { return e.name.toLowerCase().indexOf(q) !== -1; }) : all;
+      shown += items.length;
+      if (q && !items.length) return "";
+      var mealKcal = all.reduce(function (s, e) { return s + e.kcal; }, 0);
+      var rows = items.length ? items.map(function (e) { return entryRow(e, q); }).join("") :
+        '<div class="meal-empty">Nothing logged yet<button type="button" class="link-btn" data-action="add-to" data-meal="' +
+        meal.id + '">Add food</button></div>';
+      var tiles = all.slice(0, 4).map(function (e) {
+        return '<span class="food-thumb sm" aria-hidden="true">' + FM.presets.emojiFor(e.name) + "</span>";
+      }).join("");
+      return (
+        '<div class="meal-group">' +
+          '<div class="meal-head"><div><h3>' + meal.label + "</h3>" +
+          '<span class="meal-count">' + (all.length === 1 ? "1 item" : all.length + " items") + "</span></div>" +
+          '<span class="meal-tiles">' + tiles + "</span>" +
+          (all.length ? '<span class="pill pill-peach meal-total">' + fmt.format(mealKcal) + " kcal</span>" : '<span class="meal-total"></span>') +
+          '<button type="button" class="btn btn-ghost btn-icon" data-action="add-to" data-meal="' + meal.id +
+          '" aria-label="Add food to ' + meal.label + '"><i data-lucide="plus"></i></button>' +
+          "</div>" + rows +
+        "</div>"
+      );
+    }).join("");
+    if (q && !shown) {
+      html = '<div class="log-empty"><p class="mb-1">No foods match “' + escapeHtml(query.trim()) + '”' +
+        (filter && filter !== "all" ? " in " + mealName(filter) : "") + "</p>" +
+        '<button type="button" class="link-btn" data-action="clear-search">Clear search</button></div>';
+    }
+    $("foodLog").innerHTML = html;
+    var filtered = q || (filter && filter !== "all");
+    $("logMeta").textContent = filtered
+      ? shown + " of " + entries.length + " entries"
+      : (entries.length === 1 ? "1 entry" : entries.length + " entries");
+    icons();
+  }
+
+  function mealName(id) {
+    var m = FM.presets.MEALS.find(function (x) { return x.id === id; });
+    return m ? m.label : id;
+  }
+
+  /** Wrap the search match in <mark>, escaping everything else. */
+  function highlight(name, q) {
+    if (!q) return escapeHtml(name);
+    var i = name.toLowerCase().indexOf(q);
+    if (i < 0) return escapeHtml(name);
+    return escapeHtml(name.slice(0, i)) + "<mark>" + escapeHtml(name.slice(i, i + q.length)) + "</mark>" +
+      escapeHtml(name.slice(i + q.length));
+  }
+
+  function entryRow(e, q) {
+    var name = escapeHtml(e.name);
+    return (
+      '<div class="entry" data-id="' + e.id + '">' +
+        '<span class="food-thumb" aria-hidden="true">' + FM.presets.emojiFor(e.name) + "</span>" +
+        '<div class="min-w-0"><div class="entry-name">' + highlight(e.name, q) + "</div>" +
+        '<div class="entry-sub">' + fmt.format(e.grams) + " g serving</div>" +
+        '<div class="entry-macros">' +
+          '<span class="pill pill-peri">' + g(e.protein) + "g protein</span>" +
+          '<span class="pill pill-mint">' + g(e.carbs) + "g carbs</span>" +
+          '<span class="pill pill-amber">' + g(e.fat) + "g fat</span>" +
+        "</div></div>" +
+        '<div class="entry-kcal">' + fmt.format(e.kcal) + " <small>kcal</small></div>" +
+        '<div class="entry-actions">' +
+          '<button type="button" class="btn btn-ghost btn-icon" data-action="edit" aria-label="Edit ' + name + '"><i data-lucide="pencil"></i></button>' +
+          '<button type="button" class="btn btn-ghost btn-icon btn-danger-hover" data-action="delete" aria-label="Delete ' + name + '"><i data-lucide="trash-2"></i></button>' +
+        "</div>" +
+      "</div>"
+    );
+  }
+
+  /* ---------- Quick add ---------- */
+  function renderPresets() {
+    $("presetList").innerHTML = FM.presets.QUICK_IDS.map(function (id) {
+      var f = FM.presets.food(id);
+      return (
+        '<button type="button" class="preset" data-food="' + f.id + '" aria-label="Add ' + f.name + ', ' + f.kcal + ' kcal">' +
+          '<span class="food-thumb" aria-hidden="true">' + f.emoji + "</span>" +
+          '<span class="min-w-0"><span class="preset-name">' + f.name + "</span>" +
+          '<span class="preset-sub">' + f.serving + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
+          '<span class="preset-kcal">' + f.kcal + " kcal</span>" +
+          '<span class="preset-plus" aria-hidden="true"><i data-lucide="plus"></i></span>' +
+        "</button>"
+      );
+    }).join("");
+  }
+
+  /* ---------- 7-day trend ---------- */
+  function renderTrend(t, selectedDate, onPick) {
+    var today = FM.store.todayKey();
+    var days = [];
+    for (var i = 6; i >= 0; i--) {
+      var key = FM.store.addDays(today, -i);
+      days.push({ date: key, kcal: FM.nutrition.totals(FM.store.foodsFor(key)).kcal });
+    }
+    var past = days.slice(0, 6).filter(function (d) { return d.kcal > 0; });
+    var avg = past.length ? past.reduce(function (s, d) { return s + d.kcal; }, 0) / past.length : 0;
+    $("trendMeta").textContent = past.length ? "avg " + fmt.format(Math.round(avg)) + " kcal before today" : "no earlier days";
+    FM.charts.renderTrend($("trendChart"), days, t.kcal, selectedDate, onPick);
+  }
+
+  /* ---------- Whole dashboard ---------- */
+  function render(view) {
+    var state = FM.store.get();
+    var t = FM.nutrition.targets(state.profile);
+    var entries = FM.store.foodsFor(view.date);
+    var totals = FM.nutrition.totals(entries);
+    var burned = FM.store.burnedFor(view.date);
+    currentDate = view.date;
+    renderDay(view.date);
+    renderSummary(t, totals, burned);
+    renderSplit(t, totals);
+    renderLog(entries, view.search, view.filter);
+    renderTrend(t, view.date, view.onPickDay);
+  }
+
+  function init() {
+    buildMacroRows();
+    renderPresets();
+    icons();
+  }
+
+  FM.ui = {
+    init: init,
+    render: render,
+    icons: icons,
+    escapeHtml: escapeHtml,
+    fmt: fmt,
+    setMeter: setMeter,
+    tweenNumber: tweenNumber,
+    mealName: mealName
+  };
+})(window.FitMacro = window.FitMacro || {});
