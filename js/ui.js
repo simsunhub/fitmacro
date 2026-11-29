@@ -221,18 +221,47 @@
     var plan = { protein: t.protein * 4 / planSum, carbs: t.carbs * 4 / planSum, fat: t.fat * 9 / planSum };
 
     tweenNumber($("donutKcal"), Math.round(totals.kcal));
-    // v3: callout pills with connector lines around the donut
-    var sides = { protein: "is-left", carbs: "is-right", fat: "is-left" };
+    // v4.4: each label sits on the side of its own segment, and a connector
+    // runs from the middle of that segment on the ring to the label.
+    // Geometry (px from the donut centre) must match .donut-wrap in styles.css.
+    var R = 90, RING = R * (1 + 0.74) / 2, GAP = 22, MIN_DY = 50, MAX_Y = 115;
     var icons_ = { protein: "drumstick", carbs: "wheat", fat: "droplet" };
-    $("splitCallouts").innerHTML = MACROS.map(function (m) {
+    var acc = 0;
+    var spots = MACROS.map(function (m) {
+      var frac = sum > 0 ? kcal[m.id] / sum : 1 / 3;
+      var mid = (acc + frac / 2) * 2 * Math.PI; // Chart.js starts at 12 o'clock, clockwise
+      acc += frac;
+      var x = Math.sin(mid), y = -Math.cos(mid);
+      return { m: m, x: x, y: y, side: x >= 0 ? "right" : "left", labelY: y * R };
+    });
+    // Keep labels on the same side from overlapping, and inside the stage
+    ["left", "right"].forEach(function (side) {
+      var col = spots.filter(function (p) { return p.side === side; })
+        .sort(function (a, b) { return a.labelY - b.labelY; });
+      for (var i = 1; i < col.length; i++) {
+        if (col[i].labelY - col[i - 1].labelY < MIN_DY) col[i].labelY = col[i - 1].labelY + MIN_DY;
+      }
+      var over = col.length ? col[col.length - 1].labelY - MAX_Y : 0;
+      if (over > 0) col.forEach(function (p) { p.labelY -= over; });
+      col.forEach(function (p) { p.labelY = Math.max(-MAX_Y, p.labelY); });
+    });
+
+    $("splitCallouts").innerHTML = spots.map(function (p) {
+      var m = p.m;
       var share = sum > 0 ? Math.round((kcal[m.id] / sum) * 100) + "%" : "0%";
       return (
-        '<div class="callout callout-' + m.id + " " + sides[m.id] + '">' +
+        '<div class="callout callout-' + m.id + " is-" + p.side + '" style="--y:' + p.labelY.toFixed(1) + 'px">' +
           '<span class="pill pill-outline"><span class="callout-thumb tile-' + m.id + '"><i data-lucide="' + icons_[m.id] + '"></i></span>' +
-          "<b>" + g(totals[m.id]) + " g</b> " + m.label + " · " + share + "</span>" +
-          '<span class="line"></span><span class="end"></span>' +
+          '<span class="callout-text"><b>' + g(totals[m.id]) + " g</b><small>" + m.label + " · " + share + "</small></span></span>" +
         "</div>"
       );
+    }).join("");
+    $("splitLines").innerHTML = spots.map(function (p) {
+      var dx = p.x * RING, dy = p.y * RING;
+      var ex = (p.side === "right" ? 1 : -1) * (R + GAP);
+      return '<path d="M' + dx.toFixed(1) + " " + dy.toFixed(1) + " L" + (ex * 0.86).toFixed(1) + " " + p.labelY.toFixed(1) +
+        " L" + ex + " " + p.labelY.toFixed(1) + '"/>' +
+        '<circle cx="' + dx.toFixed(1) + '" cy="' + dy.toFixed(1) + '" r="4"/>';
     }).join("");
     $("splitFoot").innerHTML = '<span class="card-meta me-1">Plan</span>' + MACROS.map(function (m) {
       return '<span class="pill">' + m.label + " " + Math.round(plan[m.id] * 100) + "%</span>";

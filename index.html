@@ -164,7 +164,7 @@
         <!-- Macro split: donut with outlined orange callouts -->
         <div class="col-12 col-lg-6">
           <article class="feature">
-            <div class="feature-stage">
+            <div class="feature-stage split-host">
               <div class="split-stage">
                 <div class="donut-wrap">
                   <canvas id="macroChart" aria-label="Share of calories from protein, carbs and fat" role="img"></canvas>
@@ -173,6 +173,8 @@
                     <small>kcal eaten</small>
                   </div>
                 </div>
+                <!-- connector lines from each segment to its label, drawn by ui.js -->
+                <svg class="split-lines" id="splitLines" aria-hidden="true"></svg>
                 <div id="splitCallouts"><!-- callout pills rendered by ui.js --></div>
               </div>
               <div class="split-foot" id="splitFoot"><!-- plan pills rendered by ui.js --></div>

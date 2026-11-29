@@ -680,13 +680,14 @@ body::before {
 /* ---------- 8. Macro split: donut with outlined orange callouts ----------
    Pills sit left and right of the donut with a thin orange connector and a
    dot on the ring, like ingredient labels. Below 576px they stack. */
-.split-stage { position: relative; height: 280px; }
+.split-host { container-type: inline-size; }
+.split-stage { position: relative; height: 270px; }
 .donut-wrap {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 210px;
-  height: 210px;
+  width: 180px;   /* R = 90 in ui.js renderSplit */
+  height: 180px;
   transform: translate(-50%, -50%);
 }
 .donut-center {
@@ -698,35 +699,40 @@ body::before {
   justify-content: center;
   pointer-events: none;
 }
-.donut-center .num { font-family: var(--fm-display); font-size: 1.875rem; font-weight: 700; letter-spacing: -0.03em; }
+.donut-center .num { font-family: var(--fm-display); font-size: 1.75rem; font-weight: 700; letter-spacing: -0.03em; }
 .donut-center small { color: var(--fm-muted); font-size: 0.75rem; }
-.callout { position: absolute; display: flex; align-items: center; z-index: 1; }
-.callout.is-left { right: calc(50% + 88px); }
-.callout.is-right { left: calc(50% + 88px); flex-direction: row-reverse; }
-.callout-protein { top: 22%; }
-.callout-carbs { top: 46%; }
-.callout-fat { top: 70%; }
-.callout .pill-outline { padding: 5px 12px 5px 6px; font-size: 0.8125rem; gap: 8px; background: var(--fm-surface); }
-.callout .pill-outline b { font-weight: 700; }
+/* SVG with its origin at the donut centre; overflow shows the lines */
+.split-lines { position: absolute; left: 50%; top: 50%; width: 1px; height: 1px; overflow: visible; pointer-events: none; z-index: 1; }
+.split-lines path { fill: none; stroke: var(--fm-accent); stroke-width: 1.5; stroke-linejoin: round; }
+.split-lines circle { fill: var(--fm-surface); stroke: var(--fm-accent); stroke-width: 2; }
+.callout { position: absolute; top: calc(50% + var(--y, 0px)); transform: translateY(-50%); z-index: 2; }
+.callout.is-left { right: calc(50% + 112px); }   /* R + GAP */
+.callout.is-right { left: calc(50% + 112px); }
+.callout .pill-outline { padding: 5px 12px 5px 5px; gap: 8px; background: var(--fm-surface); white-space: nowrap; }
+.callout-text { display: flex; flex-direction: column; line-height: 1.15; text-align: left; }
+.callout-text b { font-size: 0.875rem; font-weight: 700; }
+.callout-text small { font-size: 0.6875rem; color: var(--fm-muted); font-weight: 500; }
 .callout .callout-thumb {
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
 }
 .callout .callout-thumb .lucide { width: 14px; height: 14px; stroke-width: 2; }
-.callout .line { width: 32px; height: 1.5px; background: var(--fm-accent); flex: none; }
-.callout .end { width: 8px; height: 8px; border-radius: 50%; background: var(--fm-surface); border: 2px solid var(--fm-accent); flex: none; }
+/* Not enough room for labels beside the donut: list them underneath */
+@container (max-width: 500px) {
+  .split-stage { height: auto; display: flex; flex-direction: column; align-items: center; gap: 14px; padding-top: 6px; }
+  .donut-wrap { position: relative; left: auto; top: auto; transform: none; }
+  .split-lines { display: none; }
+  #splitCallouts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+  .callout { position: static; transform: none; }
+}
 .split-foot { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; margin-top: 8px; }
 .split-foot .pill { background: var(--fm-surface); }
-@media (max-width: 575.98px) {
-  .split-stage { height: auto; display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .donut-wrap { position: relative; left: auto; top: auto; transform: none; margin-bottom: 8px; }
-  .callout { position: static; }
-  .callout .line, .callout .end { display: none; }
-}
+
 
 /* ---------- 9a. Food log ---------- */
 .log-toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; align-items: center; }
@@ -1100,8 +1106,6 @@ html.motion .footer-word.reveal.is-in { translate: 0 0; }
 .preset:hover .preset-plus { rotate: 90deg; }
 .btn-dark-pill .lucide, .btn-accent .lucide { transition: rotate 250ms var(--fm-ease); }
 .btn-dark-pill:hover .lucide-plus, .btn-accent:hover .lucide-plus { rotate: 90deg; }
-.callout { transition: translate 200ms var(--fm-ease); }
-.callout:hover { translate: 0 -2px; }
 
 /* Nav picks up a shadow once you scroll */
 .fm-nav { transition: box-shadow 250ms var(--fm-ease), background-color 250ms var(--fm-ease); }
