@@ -443,12 +443,28 @@
       });
     });
 
+    document.querySelectorAll("[data-action='logout']").forEach(function (b) {
+      b.addEventListener("click", function () {
+        if (FM.auth) FM.auth.logout();
+        window.location.href = "index.html";
+      });
+    });
+
     // Default quick-add meal follows the time of day
     var q = document.querySelector('input[name="quickMeal"][value="' + FM.presets.mealForNow() + '"]');
     if (q) q.checked = true;
   }
 
+  function syncAccountUI() {
+    var u = FM.auth && FM.auth.currentUser ? FM.auth.currentUser() : null;
+    if (!u) return;
+    if ($("userName")) $("userName").textContent = u.name;
+    if ($("userEmail")) $("userEmail").textContent = u.email;
+    if ($("userInitials")) $("userInitials").textContent = FM.auth.initials(u.name);
+  }
+
   function start() {
+    if (FM.auth && !FM.auth.requireAuth()) return;
     entryModal = new bootstrap.Modal($("entryModal"));
     confirmModal = new bootstrap.Modal($("confirmModal"));
     profilePanel = bootstrap.Offcanvas.getOrCreateInstance($("profilePanel"));
@@ -463,6 +479,7 @@
     fillSelects();
     FM.ui.init();
     bind();
+    syncAccountUI();
     // v2 feature modules
     FM.water.init(context);
     FM.exercise.init(context);

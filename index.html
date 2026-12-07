@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="theme-color" content="#ffffff">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>FitMacro</title>
-  <meta name="description" content="FitMacro: daily calorie and macro tracker with BMR/TDEE targets, workouts, water and history.">
+  <title>FitMacro — Daily Calorie &amp; Macro Tracker</title>
+  <meta name="description" content="FitMacro: track daily calories, macros, workouts, water and weight with your own personal account.">
 
-  <!-- Fonts: Inter Tight for headlines, Inter for everything else -->
-  <!-- v5: apply the saved (or system) theme before the page paints, so dark mode never flashes white -->
+  <!-- Apply saved (or system) theme before paint -->
   <script>
     (function () {
       var t = null;
@@ -22,14 +21,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700;800&display=swap">
 
-  <!-- Bootstrap 5 (CDN) + our styles -->
+  <!-- Bootstrap 5 (CDN) + FitMacro styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=5.4">
+  <link rel="stylesheet" href="css/styles.css?v=6.0">
 </head>
 <body>
 
-  <!-- ================= Navigation =================
-       App tile + name on the left, section links in the center, dark pill on the right -->
+  <!-- ================= Navigation ================= -->
   <header>
     <nav class="navbar fm-nav" aria-label="Main">
       <div class="container-fluid flex-nowrap">
@@ -38,38 +36,33 @@
         </a>
 
         <div class="nav-links d-none d-lg-flex mx-auto">
-          <a href="#summary">Today</a>
-          <a href="#log">Meals</a>
-          <a href="#move">Workouts</a>
-          <a href="#move">Water</a>
-          <a href="#progress">Progress</a>
+          <a href="#features">Features</a>
+          <a href="#how">How it works</a>
+          <a href="#results">Results</a>
           <a href="#faq">FAQ</a>
-          <button type="button" data-action="history">History</button>
         </div>
 
         <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0">
           <button class="btn btn-ghost btn-icon theme-toggle" type="button" id="themeToggle" aria-label="Switch to dark mode" aria-pressed="false">
             <i data-lucide="moon" class="theme-moon"></i><i data-lucide="sun" class="theme-sun"></i>
           </button>
-          <button class="btn btn-ghost btn-icon d-md-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel" aria-label="Profile and targets">
-            <i data-lucide="user-round"></i>
-          </button>
-          <div class="dropdown">
-            <button class="btn btn-ghost btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="More actions">
-              <i data-lucide="ellipsis"></i>
+
+          <!-- Shown when signed out -->
+          <div class="d-flex align-items-center gap-2" id="navGuest">
+            <button class="btn btn-quiet btn-sm d-none d-sm-inline-flex" type="button" data-auth="login">Log in</button>
+            <button class="btn btn-dark-pill" type="button" data-auth="signup">
+              <span>Get started</span><i data-lucide="arrow-right"></i>
             </button>
-            <ul class="dropdown-menu dropdown-menu-end">
-              <li><button class="dropdown-item" type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel"><i data-lucide="user-round"></i>Profile &amp; targets</button></li>
-              <li><button class="dropdown-item" type="button" data-action="history"><i data-lucide="calendar-days"></i>History</button></li>
-              <li><button class="dropdown-item" type="button" data-action="clear-day"><i data-lucide="eraser"></i>Clear this day</button></li>
-              <li><button class="dropdown-item" type="button" data-action="reset-demo"><i data-lucide="rotate-ccw"></i>Reset demo data</button></li>
-              <li><hr class="dropdown-divider"></li>
-              <li><button class="dropdown-item text-danger-fm" type="button" data-action="reset-all"><i data-lucide="trash-2"></i>Reset all data</button></li>
-            </ul>
           </div>
-          <button class="btn btn-dark-pill" type="button" id="openAdd">
-            <i data-lucide="plus"></i><span class="d-none d-sm-inline">Log food</span>
-          </button>
+
+          <!-- Shown when already signed in -->
+          <div class="d-flex align-items-center gap-2" id="navAuthed" hidden>
+            <button class="btn btn-ghost btn-sm d-none d-md-inline-flex" type="button" data-action="logout">Sign out</button>
+            <a class="btn btn-dark-pill" href="app.html">
+              <span class="user-avatar user-avatar-sm" id="landingUserInitials" aria-hidden="true">FM</span>
+              <span>Open tracker</span>
+            </a>
+          </div>
         </div>
       </div>
     </nav>
@@ -77,280 +70,222 @@
 
   <main id="top">
 
-    <!-- ================= Hero =================
-         App tile, status chip, big headline, two actions, and floating macro
-         tiles that show today's real numbers (rendered by ui.js) -->
+    <!-- ================= Hero ================= -->
     <section class="hero">
       <span class="app-tile app-tile-lg" aria-hidden="true"><i data-lucide="flame"></i></span>
-      <div class="hero-chips" id="heroChips" aria-live="polite"></div>
-      <h1><span id="heroDay">Today's</span> <span class="hl">calories</span>, counted</h1>
-      <p id="heroSub">Log meals, workouts and water, and see what is left for the day.</p>
-      <div class="hero-actions">
-        <button class="btn btn-dark-pill btn-lg-pill" type="button" id="heroAdd"><i data-lucide="plus"></i>Log food</button>
-        <button class="btn btn-quiet btn-lg-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel"><i data-lucide="user-round"></i>Profile &amp; targets</button>
+      <div class="hero-chips">
+        <span class="status-pill status-chip" data-state="ok"><i data-lucide="circle-check"></i>Personal calorie &amp; macro tracker</span>
+        <span class="pill pill-peach"><i data-lucide="shield-check"></i>Per-account local storage</span>
       </div>
-      <div class="macro-tiles" id="macroTiles" aria-label="Today's totals"><!-- rendered by ui.js --></div>
+      <h1>Your daily <span class="hl">calories</span>, counted</h1>
+      <p>Log meals, macros, workouts, water and weight in one calm dashboard. Create an account to save your own targets and daily history.</p>
+      <div class="hero-actions">
+        <button class="btn btn-dark-pill btn-lg-pill" type="button" data-auth="signup"><i data-lucide="user-plus"></i>Get started free</button>
+        <button class="btn btn-quiet btn-lg-pill" type="button" data-demo-login><i data-lucide="play"></i>Try demo account</button>
+      </div>
+      <div class="macro-tiles" aria-label="Sample daily targets">
+        <div class="macro-tile">
+          <span class="tile-icon tile-protein"><i data-lucide="drumstick"></i></span>
+          <span><b>163g</b><span class="lbl">Protein</span></span>
+        </div>
+        <div class="macro-tile">
+          <span class="tile-icon tile-carbs"><i data-lucide="wheat"></i></span>
+          <span><b>245g</b><span class="lbl">Carbs</span></span>
+        </div>
+        <div class="macro-tile">
+          <span class="tile-icon tile-fat"><i data-lucide="droplet"></i></span>
+          <span><b>60g</b><span class="lbl">Fat</span></span>
+        </div>
+        <div class="macro-tile">
+          <span class="tile-icon tile-water"><i data-lucide="glass-water"></i></span>
+          <span><b>2.5 L</b><span class="lbl">Water</span></span>
+        </div>
+      </div>
     </section>
 
-    <!-- ================= 1. Track your day =================
-         Four grey feature cards, each with a white widget on top and a title
-         + description underneath -->
-    <section class="block" id="summary" aria-labelledby="summaryTitle">
+    <!-- ================= 1. Features ================= -->
+    <section class="block" id="features" aria-labelledby="featuresTitle">
       <div class="block-head">
-        <h2 id="summaryTitle">Track your day</h2>
-        <p>Your target comes from your profile. Every meal, workout and glass of water updates it straight away.</p>
+        <h2 id="featuresTitle">Everything in one calm view</h2>
+        <p>Built around real nutrition math — Mifflin-St Jeor BMR, TDEE, ACSM workout estimates and clean daily progress.</p>
       </div>
 
       <div class="row g-3">
-        <!-- Calorie intake + week strip (date switcher) -->
-        <div class="col-12 col-lg-6">
-          <article class="feature">
-            <div class="feature-stage">
-              <div class="widget">
-                <div class="d-flex align-items-start justify-content-between gap-2">
-                  <p class="widget-label mb-1"><b id="dayTitle">Today</b> · <span id="daySub"></span></p>
-                  <span class="pill pill-mint" id="calLeftPill">0 kcal left</span>
-                </div>
-                <p class="intake-figure">
-                  <span class="eaten" id="calEatenBig">0</span><span class="of"> / <span id="calBudgetBig">0</span></span>
-                </p>
-                <p class="widget-label mt-1 mb-0" id="calCaption">Net intake 0 kcal</p>
-              </div>
-
-              <div class="week-nav" role="group" aria-label="Choose day">
-                <button class="btn btn-ghost btn-icon" id="prevDay" type="button" aria-label="Previous day"><i data-lucide="chevron-left"></i></button>
-                <div class="week-strip" id="weekStrip"><!-- 7 day buttons rendered by ui.js --></div>
-                <button class="btn btn-ghost btn-icon" id="nextDay" type="button" aria-label="Next day"><i data-lucide="chevron-right"></i></button>
-              </div>
-              <div class="day-tools">
-                <div class="day-picker">
-                  <button class="btn btn-quiet btn-sm" id="dayPickerBtn" type="button"><i data-lucide="calendar"></i>Pick a date</button>
-                  <input class="day-input" type="date" id="dayInput" tabindex="-1" aria-hidden="true">
-                </div>
-                <button class="btn btn-soft btn-sm" id="goToday" type="button" hidden>Back to today</button>
-              </div>
-            </div>
-            <div class="feature-copy">
-              <h3>Your daily intake</h3>
-              <p>Pick any day of the week to see what you ate and how it compares with your budget.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- Budget: Goal − Food + Exercise = Left, calorie meter, macro bars -->
+        <!-- Card 1: Budget & macros preview -->
         <div class="col-12 col-lg-6">
           <article class="feature">
             <div class="feature-stage">
               <div class="widget">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
                   <p class="widget-label m-0">Calorie budget</p>
-                  <span class="status-pill" id="calStatus" data-state="empty">Nothing logged</span>
+                  <span class="status-pill" data-state="ok">On track</span>
                 </div>
-                <dl class="equation" aria-label="Calories left equals goal minus food plus exercise">
-                  <div class="eq-term"><dt>Goal</dt><dd id="calGoal">0</dd></div>
+                <dl class="equation">
+                  <div class="eq-term"><dt>Goal</dt><dd>2,170</dd></div>
                   <span class="eq-op" aria-hidden="true">−</span>
-                  <div class="eq-term"><dt>Food</dt><dd id="calEaten">0</dd></div>
+                  <div class="eq-term"><dt>Food</dt><dd>1,540</dd></div>
                   <span class="eq-op" aria-hidden="true">+</span>
-                  <div class="eq-term"><dt>Exercise</dt><dd id="calBurned">0</dd></div>
+                  <div class="eq-term"><dt>Exercise</dt><dd>310</dd></div>
                   <span class="eq-op" aria-hidden="true">=</span>
-                  <div class="eq-term eq-result" id="calLeftTerm"><dt>Left</dt><dd id="calLeft">0</dd></div>
+                  <div class="eq-term eq-result"><dt>Left</dt><dd>940</dd></div>
                 </dl>
                 <div class="mt-3">
-                  <div class="meter meter-lg" id="calMeter" role="progressbar" aria-label="Calories eaten against today's budget" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0">
-                    <div class="meter-fill"></div>
-                  </div>
+                  <div class="meter meter-lg"><div class="meter-fill" style="width: 62%"></div></div>
                   <div class="meter-scale" aria-hidden="true">
-                    <span class="s-0">0</span>
-                    <span class="s-target" id="calScaleTarget">target</span>
+                    <span>0</span>
+                    <span>2,480 budget</span>
                   </div>
                 </div>
-                <div class="macro-list" id="macroList"><!-- rows rendered by ui.js --></div>
               </div>
             </div>
             <div class="feature-copy">
-              <h3>Stay inside your budget</h3>
-              <p>Exercise adds calories back. Bars turn red when you go over your daily target.</p>
+              <h3>Targets built from your profile</h3>
+              <p>Enter your age, height, weight, activity and goal once. FitMacro calculates your BMR, TDEE and macro split automatically.</p>
             </div>
           </article>
         </div>
 
-        <!-- Macro split: donut with outlined orange callouts -->
-        <div class="col-12 col-lg-6">
-          <article class="feature">
-            <div class="feature-stage split-host">
-              <div class="split-stage">
-                <div class="donut-wrap">
-                  <canvas id="macroChart" aria-label="Share of calories from protein, carbs and fat" role="img"></canvas>
-                  <div class="donut-center">
-                    <span class="num" id="donutKcal">0</span>
-                    <small>kcal eaten</small>
-                  </div>
-                </div>
-                <!-- connector lines from each segment to its label, drawn by ui.js -->
-                <svg class="split-lines" id="splitLines" aria-hidden="true"></svg>
-                <div id="splitCallouts"><!-- callout pills rendered by ui.js --></div>
-              </div>
-              <div class="split-foot" id="splitFoot"><!-- plan pills rendered by ui.js --></div>
-            </div>
-            <div class="feature-copy">
-              <h3>See where calories come from</h3>
-              <p>Protein and carbs give 4 kcal per gram, fat gives 9. Compare today's split with your plan.</p>
-            </div>
-          </article>
-        </div>
-
-        <!-- 7-day trend -->
+        <!-- Card 2: Fast meal logging preview -->
         <div class="col-12 col-lg-6">
           <article class="feature">
             <div class="feature-stage">
               <div class="widget">
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                  <p class="widget-label m-0" id="trendMeta">avg 0 kcal</p>
-                  <button type="button" class="btn btn-quiet btn-sm" data-action="history">History</button>
+                  <p class="widget-label m-0"><b>Lunch</b> · 2 items</p>
+                  <span class="pill pill-peach">508 kcal</span>
                 </div>
-                <div class="trend-wrap">
-                  <canvas id="trendChart" role="img" aria-label="Calories eaten on each of the last seven days compared with the target"></canvas>
+                <div class="entry">
+                  <span class="food-thumb" aria-hidden="true">🍗</span>
+                  <div class="min-w-0">
+                    <div class="entry-name">Chicken breast, grilled</div>
+                    <div class="entry-sub">150 g serving</div>
+                    <div class="entry-macros">
+                      <span class="pill pill-peri">47g protein</span>
+                      <span class="pill pill-mint">0g carbs</span>
+                      <span class="pill pill-amber">5g fat</span>
+                    </div>
+                  </div>
+                  <div class="entry-kcal">248 <small>kcal</small></div>
+                </div>
+                <div class="entry">
+                  <span class="food-thumb" aria-hidden="true">🍚</span>
+                  <div class="min-w-0">
+                    <div class="entry-name">White rice, cooked</div>
+                    <div class="entry-sub">200 g serving</div>
+                    <div class="entry-macros">
+                      <span class="pill pill-peri">5g protein</span>
+                      <span class="pill pill-mint">56g carbs</span>
+                      <span class="pill pill-amber">1g fat</span>
+                    </div>
+                  </div>
+                  <div class="entry-kcal">260 <small>kcal</small></div>
                 </div>
               </div>
             </div>
             <div class="feature-copy">
-              <h3>Spot the pattern</h3>
-              <p>The last seven days against your target. Click a bar to open that day.</p>
+              <h3>Log meals in one tap</h3>
+              <p>Search your log, filter by meal, save your favorite foods with a star, and add presets in a single tap with instant Undo.</p>
             </div>
           </article>
         </div>
-      </div>
-    </section>
 
-    <!-- ================= 2. Log every bite =================
-         Food log (search, filter, edit, delete) with a quick add card below it -->
-    <section class="block" id="log" aria-labelledby="logTitle">
-      <div class="block-head">
-        <h2 id="logTitle">Log every bite</h2>
-        <p>Search your log, filter by meal, and edit or delete any entry. Totals update as you go.</p>
-      </div>
-
-      <div class="row g-3 align-items-start">
-        <div class="col-12">
+        <!-- Card 3: Water & workouts preview -->
+        <div class="col-12 col-lg-6">
           <article class="feature">
-            <div class="widget">
-              <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
-                <p class="widget-label m-0">Search food items</p>
-                <span class="widget-label" id="logMeta">0 entries</span>
-              </div>
-              <div class="search-box" role="search">
-                <label class="visually-hidden" for="logSearch">Search food items</label>
-                <input class="form-control" type="search" id="logSearch" placeholder="e.g. chicken" autocomplete="off">
-                <i data-lucide="search"></i>
-              </div>
-              <div class="chip-row mt-3" role="radiogroup" aria-label="Filter by meal">
-                <input type="radio" class="btn-check" name="logFilter" id="lf-all" value="all" checked>
-                <label for="lf-all">All</label>
-                <input type="radio" class="btn-check" name="logFilter" id="lf-breakfast" value="breakfast">
-                <label for="lf-breakfast">Breakfast</label>
-                <input type="radio" class="btn-check" name="logFilter" id="lf-lunch" value="lunch">
-                <label for="lf-lunch">Lunch</label>
-                <input type="radio" class="btn-check" name="logFilter" id="lf-dinner" value="dinner">
-                <label for="lf-dinner">Dinner</label>
-                <input type="radio" class="btn-check" name="logFilter" id="lf-snack" value="snack">
-                <label for="lf-snack">Snacks</label>
+            <div class="feature-stage">
+              <div class="widget">
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                  <p class="widget-label m-0">Water &amp; movement</p>
+                  <span class="pill pill-mint">80% hydrated</span>
+                </div>
+                <p class="water-figure mt-2">
+                  <span class="num water-amount">2.0</span><span class="unit"> / 2.5 L</span>
+                </p>
+                <div class="meter meter-water mt-3"><div class="meter-fill" style="width: 80%"></div></div>
+                <div class="glass-row mt-3" aria-hidden="true">
+                  <span class="glass is-full"></span><span class="glass is-full"></span><span class="glass is-full"></span><span class="glass is-full"></span>
+                  <span class="glass is-full"></span><span class="glass is-full"></span><span class="glass is-full"></span><span class="glass is-full"></span>
+                  <span class="glass"></span><span class="glass"></span>
+                </div>
               </div>
             </div>
-            <div id="foodLog" class="mt-3"><!-- meal groups rendered by ui.js --></div>
+            <div class="feature-copy">
+              <h3>Workouts and hydration together</h3>
+              <p>Every workout earns calories back into your day using MET estimates. Track water in 250 ml and 500 ml steps.</p>
+            </div>
           </article>
         </div>
 
-        <!-- Quick add card, full width under the log -->
-        <div class="col-12">
-          <article class="feature quick-card" aria-labelledby="quickTitle">
-            <div class="widget">
-            <div class="quick-head">
-              <h3 id="quickTitle">Quick add</h3>
-              <span class="widget-label">one tap per serving</span>
+        <!-- Card 4: Personal account & progress preview -->
+        <div class="col-12 col-lg-6">
+          <article class="feature">
+            <div class="feature-stage">
+              <div class="widget">
+                <div class="streak-top">
+                  <span class="streak-flame" aria-hidden="true"><i data-lucide="flame"></i></span>
+                  <div>
+                    <p class="streak-now m-0"><span class="num">7</span> <span class="unit">day streak</span></p>
+                    <p class="widget-label m-0">Weight trend · 7-day chart · 9 badges</p>
+                  </div>
+                </div>
+                <div class="streak-week mt-3" aria-hidden="true">
+                  <span class="streak-day" data-state="hit"><i></i><b>M</b></span>
+                  <span class="streak-day" data-state="hit"><i></i><b>T</b></span>
+                  <span class="streak-day" data-state="logged"><i></i><b>W</b></span>
+                  <span class="streak-day" data-state="hit"><i></i><b>T</b></span>
+                  <span class="streak-day" data-state="hit"><i></i><b>F</b></span>
+                  <span class="streak-day" data-state="logged"><i></i><b>S</b></span>
+                  <span class="streak-day" data-state="hit"><i></i><b>S</b></span>
+                </div>
+              </div>
             </div>
-            <div class="seg" role="radiogroup" aria-label="Add to meal" id="quickMeal">
-              <input type="radio" class="btn-check" name="quickMeal" id="qm-breakfast" value="breakfast">
-              <label for="qm-breakfast">Breakfast</label>
-              <input type="radio" class="btn-check" name="quickMeal" id="qm-lunch" value="lunch">
-              <label for="qm-lunch">Lunch</label>
-              <input type="radio" class="btn-check" name="quickMeal" id="qm-dinner" value="dinner">
-              <label for="qm-dinner">Dinner</label>
-              <input type="radio" class="btn-check" name="quickMeal" id="qm-snack" value="snack">
-              <label for="qm-snack">Snack</label>
-            </div>
-            <!-- v5: favourite foods -->
-            <div class="fav-block">
-              <div class="fav-head"><span class="widget-label"><i data-lucide="star"></i><b>Favorites</b></span><span class="widget-label" id="favCount"></span></div>
-              <div class="fav-list" id="favList"><!-- rendered by ui.js --></div>
-            </div>
-            <div class="preset-list" id="presetList"><!-- presets rendered by ui.js --></div>
+            <div class="feature-copy">
+              <h3>Your own account, your own history</h3>
+              <p>Sign up to keep your meals, weigh-ins, streaks and badges separate from other users on this device.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. Move and hydrate ================= -->
-    <section class="block" id="move" aria-labelledby="moveTitle">
+    <!-- ================= 2. How it works ================= -->
+    <section class="block" id="how" aria-labelledby="howTitle">
       <div class="block-head">
-        <h2 id="moveTitle">Move and hydrate</h2>
-        <p>Workouts add calories back to your day. Water counts toward a target you set in your profile.</p>
+        <h2 id="howTitle">Start in three simple steps</h2>
+        <p>No bloat, no paywalls. Create your profile and start logging right away.</p>
       </div>
       <div class="row g-3">
-        <!-- Water tracker (js/water.js) -->
-        <div class="col-12 col-md-6" id="water">
-          <article class="feature">
-            <div class="feature-stage">
-              <div class="widget">
-                <div class="d-flex align-items-center justify-content-between gap-2">
-                  <p class="widget-label m-0">Water</p>
-                  <span class="pill water-pct" id="waterPct">0%</span>
-                </div>
-                <p class="water-figure">
-                  <span class="num water-amount" id="waterAmount">0</span><span class="unit"> / <span id="waterTarget">2.5</span> L</span>
-                </p>
-                <div class="meter meter-water mt-3" id="waterMeter" role="progressbar" aria-label="Water drunk" aria-valuemin="0" aria-valuenow="0" aria-valuemax="0">
-                  <div class="meter-fill"></div>
-                </div>
-                <div class="glass-row mt-3" id="glassRow" aria-hidden="true"><!-- glass marks rendered by water.js --></div>
-              </div>
-              <div class="d-flex flex-wrap gap-2 mt-3">
-                <button class="btn btn-soft btn-sm" type="button" data-water="250">+250 ml</button>
-                <button class="btn btn-soft btn-sm" type="button" data-water="500">+500 ml</button>
-                <button class="btn btn-ghost btn-sm ms-auto" type="button" id="waterUndo"><i data-lucide="undo-2"></i>Undo</button>
-                <button class="btn btn-ghost btn-sm" type="button" id="waterReset">Reset</button>
-              </div>
-            </div>
-            <div class="feature-copy">
-              <h3>Drink to your target</h3>
-              <p id="waterMeta">0 of 10 glasses</p>
+        <div class="col-12 col-md-4">
+          <article class="feature step-card">
+            <span class="step-num">01</span>
+            <div class="feature-copy p-0">
+              <h3>Create an account</h3>
+              <p>Register with your name and email, or jump straight into the preloaded demo account to explore.</p>
             </div>
           </article>
         </div>
-
-        <!-- Exercise log (js/exercise.js) -->
-        <div class="col-12 col-md-6" id="exercise">
-          <article class="feature">
-            <div class="feature-stage">
-              <div class="widget">
-                <div class="d-flex align-items-center justify-content-between gap-2">
-                  <p class="widget-label m-0">Exercise</p>
-                  <button class="btn btn-quiet btn-sm" type="button" id="openWorkout"><i data-lucide="plus"></i>Log workout</button>
-                </div>
-                <p class="exercise-total"><span class="num" id="burnedTotal">0</span> <span class="widget-label">kcal burned · <span id="burnedMinutes">0</span> min</span></p>
-                <div class="workout-list mt-2" id="workoutList"><!-- rendered by exercise.js --></div>
-              </div>
+        <div class="col-12 col-md-4">
+          <article class="feature step-card">
+            <span class="step-num">02</span>
+            <div class="feature-copy p-0">
+              <h3>Set your targets</h3>
+              <p>Choose fat loss, maintenance or muscle gain. Switch to manual macro grams whenever you like.</p>
             </div>
-            <div class="feature-copy">
-              <h3>Earn calories back</h3>
-              <p>Estimates use your weight and the activity's MET value. Type your watch's number if you have it.</p>
+          </article>
+        </div>
+        <div class="col-12 col-md-4">
+          <article class="feature step-card">
+            <span class="step-num">03</span>
+            <div class="feature-copy p-0">
+              <h3>Track every day</h3>
+              <p>Log food, water, workouts and weigh-ins. Watch your 7-day trend, streaks and badges grow.</p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- ================= Results: three clean fanned photo cards ================= -->
+    <!-- ================= 3. Results: three clean fanned photo cards ================= -->
     <section class="block results" id="results" aria-labelledby="resultsTitle">
       <div class="block-head">
         <h2 id="resultsTitle">People who got results.</h2>
@@ -368,130 +303,46 @@
         </figure>
       </div>
       <div class="results-action">
-        <a class="btn btn-dark-pill btn-lg-pill" href="#progress">See your progress</a>
+        <button class="btn btn-dark-pill btn-lg-pill" type="button" data-auth="signup">Start your log</button>
       </div>
     </section>
 
-    <!-- ================= v5. Progress: weight, streaks, badges (js/progress.js) ================= -->
-    <section class="block" id="progress" aria-labelledby="progressTitle">
-      <div class="block-head">
-        <h2 id="progressTitle">Watch your progress</h2>
-        <p>Log your weight, keep your streak going and collect badges as habits stick.</p>
-      </div>
-      <div class="row g-3">
-        <div class="col-12 col-lg-6">
-          <article class="feature">
-            <div class="feature-stage">
-              <div class="widget">
-                <div class="d-flex align-items-start justify-content-between gap-2 flex-wrap">
-                  <div>
-                    <p class="widget-label mb-1">Weight</p>
-                    <p class="weight-now m-0"><span class="num" id="weightNow">–</span><span class="unit"> kg</span></p>
-                    <p class="widget-label m-0" id="weightLatestDate"></p>
-                  </div>
-                  <span class="pill" id="weightChange" hidden></span>
-                </div>
-                <div class="weight-chart-wrap mt-3"><canvas id="weightChart" role="img" aria-label="Weight over your last weigh-ins"></canvas></div>
-                <p class="weight-empty" id="weightEmpty" hidden>Log two weigh-ins to see your trend line.</p>
-                <form class="weight-form mt-3" id="weightForm" novalidate>
-                  <label class="form-label widget-label m-0" for="weightInput" id="weightFormLabel">Weigh-in for today</label>
-                  <div class="weight-row">
-                    <div class="input-group">
-                      <input class="form-control num" type="number" id="weightInput" min="20" max="400" step="0.1" required inputmode="decimal">
-                      <span class="input-group-text">kg</span>
-                    </div>
-                    <button type="submit" class="btn btn-dark-pill" id="weightSave">Save</button>
-                    <button type="button" class="btn btn-ghost btn-sm" id="weightRemove" hidden>Remove</button>
-                  </div>
-                </form>
-              </div>
-            </div>
-            <div class="feature-copy">
-              <h3>See where your weight is heading</h3>
-              <p>Weigh in on the day shown above. Your newest weigh-in also updates your profile, so calorie targets follow along.</p>
-            </div>
-          </article>
-        </div>
-        <div class="col-12 col-lg-6">
-          <article class="feature">
-            <div class="feature-stage">
-              <div class="widget">
-                <div class="streak-top">
-                  <span class="streak-flame" aria-hidden="true"><i data-lucide="flame"></i></span>
-                  <div>
-                    <p class="streak-now m-0"><span class="num" id="streakNow">0</span> <span class="unit">day streak</span></p>
-                    <p class="widget-label m-0">Best <b id="streakBest">0</b> · on target <b id="streakTarget">0</b> <span id="streakTargetUnit">days</span></p>
-                  </div>
-                </div>
-                <div class="streak-week mt-3" id="streakWeek" aria-label="Last seven days"><!-- rendered by progress.js --></div>
-                <div class="d-flex justify-content-between align-items-center mt-3 mb-2">
-                  <p class="widget-label m-0"><b>Badges</b></p>
-                  <span class="widget-label" id="badgeCount"></span>
-                </div>
-                <ul class="badge-grid" id="badgeGrid"><!-- rendered by progress.js --></ul>
-              </div>
-            </div>
-            <div class="feature-copy">
-              <h3>Keep the streak alive</h3>
-              <p>Any day with food logged keeps your streak. Days within 10% of your budget count as on target.</p>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ================= 4. FAQ (Bootstrap accordion) ================= -->
+    <!-- ================= 4. FAQ ================= -->
     <section class="block block-narrow" id="faq" aria-labelledby="faqTitle">
       <div class="block-head">
-        <h2 id="faqTitle">Questions about the numbers</h2>
-        <p>How FitMacro works out your targets, and where your data lives.</p>
+        <h2 id="faqTitle">Questions about FitMacro</h2>
+        <p>How accounts work, how targets are calculated, and where your data lives.</p>
       </div>
       <div class="accordion faq" id="faqList">
         <div class="accordion-item">
           <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">How is my calorie target calculated?</button>
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">How do accounts and data storage work?</button>
           </h3>
           <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Your BMR comes from the Mifflin-St Jeor equation (10 × weight + 6.25 × height − 5 × age, then +5 for men or −161 for women). It is multiplied by your activity factor to get TDEE, then adjusted for your goal: −20% to lose fat, no change to maintain, +10% to gain muscle. Open Profile &amp; targets to see the working with your numbers.</div>
+            <div class="accordion-body">Each account you create gets its own isolated storage space in this browser's localStorage. You can sign out and switch between different accounts without mixing meals, profiles or weight logs.</div>
           </div>
         </div>
         <div class="accordion-item">
           <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How are protein, carbs and fat split?</button>
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">How is my calorie target calculated?</button>
           </h3>
           <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Protein is set per kilogram of body weight (2.2 g to lose fat, 1.8 g to maintain, 2.0 g to gain), fat is 25% of calories, and carbs fill the rest. You can switch to manual grams in your profile, and the calorie target then follows from 4 / 4 / 9 kcal per gram.</div>
+            <div class="accordion-body">Your BMR comes from the Mifflin-St Jeor equation, multiplied by your activity factor for TDEE, then adjusted for your goal (−20% cut, 0% maintain, +10% bulk).</div>
           </div>
         </div>
         <div class="accordion-item">
           <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">What does a workout do to my budget?</button>
+            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">Can I try it without creating an account first?</button>
           </h3>
           <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Calories burned are added to the day's budget, so Left = Goal − Food + Exercise. The estimate is MET × 3.5 × weight ÷ 200 × minutes. Your macro targets stay the same.</div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Where is my data saved?</button>
-          </h3>
-          <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Everything is saved in this browser's localStorage, one entry per date (YYYY-MM-DD). Nothing is sent to a server, so your log stays on this device and in this browser only.</div>
-          </div>
-        </div>
-        <div class="accordion-item">
-          <h3 class="accordion-header">
-            <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">How do I start over?</button>
-          </h3>
-          <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Use the menu (three dots) at the top. Reset demo data brings back the sample week. Reset all data deletes everything and starts you with an empty log. Both ask you to confirm first.</div>
+            <div class="accordion-body">Yes. Click "Try demo account" to sign in immediately with a sample 7-day log of meals, workouts, water and weigh-ins.</div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- ================= Footer: links + giant wordmark ================= -->
+  <!-- ================= Footer ================= -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="row g-4">
@@ -502,351 +353,104 @@
         </div>
         <nav class="col-6 col-md-3" aria-label="Sections">
           <p class="footer-col-title">Sections</p>
-          <a href="#summary" class="is-current">Today</a>
-          <a href="#log">Meals</a>
-          <a href="#move">Workouts &amp; water</a>
+          <a href="#features" class="is-current">Features</a>
+          <a href="#how">How it works</a>
           <a href="#results">Results</a>
-          <a href="#progress">Progress</a>
           <a href="#faq">FAQ</a>
         </nav>
         <div class="col-6 col-md-4">
-          <p class="footer-col-title">Your data</p>
-          <button type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel">Profile &amp; targets</button>
-          <button type="button" data-action="history">History</button>
-          <button type="button" data-action="reset-demo">Reset demo data</button>
-          <button type="button" data-action="reset-all">Reset all data</button>
+          <p class="footer-col-title">Account</p>
+          <button type="button" data-auth="login">Log in</button>
+          <button type="button" data-auth="signup">Create account</button>
+          <button type="button" data-demo-login>Try demo account</button>
         </div>
       </div>
       <p class="footer-word" aria-hidden="true">Eat with intent</p>
       <div class="footer-bottom">
         <span>© 2026 FitMacro · Web Technologies course project</span>
-        <span>Bootstrap 5 · Chart.js · Lucide</span>
+        <span>HTML5 · CSS3 · Bootstrap 5 · JavaScript</span>
       </div>
     </div>
     <span class="footer-flame" aria-hidden="true"><i data-lucide="flame"></i></span>
   </footer>
 
-  <!-- ================= Profile offcanvas ================= -->
-  <div class="offcanvas offcanvas-end" tabindex="-1" id="profilePanel" aria-labelledby="profileTitle">
-    <div class="offcanvas-header">
-      <h2 class="offcanvas-title" id="profileTitle">Profile &amp; targets</h2>
-      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
-    </div>
-    <div class="offcanvas-body">
-      <form id="profileForm" novalidate>
-        <h3 class="section-label">About you</h3>
-        <div class="row g-3">
-          <div class="col-6">
-            <label class="form-label" for="pAge">Age</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pAge" min="14" max="100" step="1" required>
-              <span class="input-group-text">yrs</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <label class="form-label" for="pGender">Gender</label>
-            <select class="form-select" id="pGender">
-              <option value="male">Male</option>
-              <option value="female">Female</option>
-            </select>
-          </div>
-          <div class="col-6">
-            <label class="form-label" for="pHeight">Height</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pHeight" min="120" max="230" step="1" required>
-              <span class="input-group-text">cm</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <label class="form-label" for="pWeight">Weight</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pWeight" min="35" max="250" step="0.1" required>
-              <span class="input-group-text">kg</span>
-            </div>
-          </div>
-          <div class="col-12">
-            <label class="form-label" for="pActivity">Activity level</label>
-            <select class="form-select" id="pActivity"></select>
-          </div>
-          <div class="col-12">
-            <label class="form-label" for="pGoal">Goal</label>
-            <select class="form-select" id="pGoal"></select>
-          </div>
-        </div>
-
-        <h3 class="section-label">Daily energy</h3>
-        <div class="calc-readout">
-          <div><div class="stat-label">BMR</div><div class="stat-value" id="rBmr">0</div></div>
-          <div><div class="stat-label">TDEE</div><div class="stat-value" id="rTdee">0</div></div>
-          <div class="is-target"><div class="stat-label">Target</div><div class="stat-value" id="rTarget">0</div></div>
-        </div>
-        <p class="formula" id="rFormula"></p>
-
-        <h3 class="section-label">Macro targets</h3>
-        <div class="form-check form-switch mb-3">
-          <input class="form-check-input" type="checkbox" role="switch" id="pCustom">
-          <label class="form-check-label" for="pCustom">Set grams manually</label>
-        </div>
-        <div class="row g-3">
-          <div class="col-4">
-            <label class="form-label" for="pProtein"><span class="dot dot-protein me-1"></span>Protein</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pProtein" min="0" max="500" step="1">
-              <span class="input-group-text">g</span>
-            </div>
-          </div>
-          <div class="col-4">
-            <label class="form-label" for="pCarbs"><span class="dot dot-carbs me-1"></span>Carbs</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pCarbs" min="0" max="900" step="1">
-              <span class="input-group-text">g</span>
-            </div>
-          </div>
-          <div class="col-4">
-            <label class="form-label" for="pFat"><span class="dot dot-fat me-1"></span>Fat</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pFat" min="0" max="300" step="1">
-              <span class="input-group-text">g</span>
-            </div>
-          </div>
-        </div>
-        <p class="form-text mt-2" id="macroHint"></p>
-
-        <!-- NEW in v2: daily water target -->
-        <h3 class="section-label">Water</h3>
-        <div class="row g-3 align-items-end">
-          <div class="col-6">
-            <label class="form-label" for="pWater">Daily target</label>
-            <div class="input-group">
-              <input class="form-control num" type="number" id="pWater" min="0.5" max="6" step="0.25" required>
-              <span class="input-group-text">L</span>
-            </div>
-          </div>
-          <div class="col-6">
-            <p class="form-text m-0" id="waterHint">10 glasses of 250 ml</p>
-          </div>
-        </div>
-
-        <div class="d-flex gap-2 mt-4">
-          <button class="btn btn-accent flex-grow-1" type="submit">Save targets</button>
-          <button class="btn btn-quiet" type="button" data-bs-dismiss="offcanvas">Cancel</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= Log food modal ================= -->
-  <div class="modal fade" id="entryModal" tabindex="-1" aria-labelledby="entryTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <form class="modal-content" id="entryForm" novalidate>
-        <div class="modal-header">
-          <h2 class="modal-title" id="entryTitle">Log food</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="eId">
-          <div class="row g-3">
-            <div class="col-12">
-              <label class="form-label" for="ePreset">Start from a preset</label>
-              <select class="form-select" id="ePreset">
-                <option value="">Type it in yourself</option>
-              </select>
-            </div>
-            <div class="col-sm-5">
-              <label class="form-label" for="eMeal">Meal</label>
-              <select class="form-select" id="eMeal" required></select>
-            </div>
-            <div class="col-sm-7">
-              <label class="form-label" for="eName">Food</label>
-              <input class="form-control" type="text" id="eName" maxlength="60" required placeholder="e.g. Turkey sandwich">
-              <div class="invalid-feedback">Name the food so you can find it later</div>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="eGrams">Serving</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="eGrams" min="1" max="3000" step="1" required>
-                <span class="input-group-text">g</span>
-                <div class="invalid-feedback">Between 1 and 3,000 g</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="eKcal">Calories</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="eKcal" min="0" max="5000" step="1" required>
-                <span class="input-group-text">kcal</span>
-                <div class="invalid-feedback">Between 0 and 5,000 kcal</div>
-              </div>
-            </div>
-            <div class="col-4">
-              <label class="form-label" for="eProtein"><span class="dot dot-protein me-1"></span>Protein</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="eProtein" min="0" max="500" step="0.1" required>
-                <span class="input-group-text">g</span>
-              </div>
-            </div>
-            <div class="col-4">
-              <label class="form-label" for="eCarbs"><span class="dot dot-carbs me-1"></span>Carbs</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="eCarbs" min="0" max="800" step="0.1" required>
-                <span class="input-group-text">g</span>
-              </div>
-            </div>
-            <div class="col-4">
-              <label class="form-label" for="eFat"><span class="dot dot-fat me-1"></span>Fat</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="eFat" min="0" max="300" step="0.1" required>
-                <span class="input-group-text">g</span>
-              </div>
-            </div>
-            <div class="col-12 d-flex align-items-center gap-2 form-text m-0">
-              <span id="kcalCheck">Macros add up to 0 kcal</span>
-              <button type="button" class="link-btn ms-auto" id="useMacroKcal">Use this value</button>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-accent" id="entrySubmit">Add to log</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= NEW in v2: Workout modal (js/exercise.js) ================= -->
-  <div class="modal fade" id="workoutModal" tabindex="-1" aria-labelledby="workoutTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered">
-      <form class="modal-content" id="workoutForm" novalidate>
-        <div class="modal-header">
-          <h2 class="modal-title" id="workoutTitle">Log workout</h2>
-          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-        </div>
-        <div class="modal-body">
-          <input type="hidden" id="wId">
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <label class="form-label" for="wActivity">Activity</label>
-              <select class="form-select" id="wActivity"></select>
-            </div>
-            <div class="col-sm-6">
-              <label class="form-label" for="wName">Name</label>
-              <input class="form-control" type="text" id="wName" maxlength="60" required placeholder="e.g. Leg day">
-              <div class="invalid-feedback">Give the workout a name</div>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="wMinutes">Duration</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="wMinutes" min="1" max="600" step="1" required>
-                <span class="input-group-text">min</span>
-                <div class="invalid-feedback">Between 1 and 600 minutes</div>
-              </div>
-            </div>
-            <div class="col-6">
-              <label class="form-label" for="wKcal">Calories burned</label>
-              <div class="input-group has-validation">
-                <input class="form-control num" type="number" id="wKcal" min="0" max="3000" step="1" required>
-                <span class="input-group-text">kcal</span>
-                <div class="invalid-feedback">Between 0 and 3,000 kcal</div>
-              </div>
-            </div>
-            <div class="col-12 d-flex align-items-center gap-2 form-text m-0">
-              <span id="burnHint">Pick an activity and duration to get an estimate</span>
-              <button type="button" class="link-btn ms-auto" id="useBurnEstimate" hidden>Use estimate</button>
-            </div>
-          </div>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
-          <button type="submit" class="btn btn-accent" id="workoutSubmit">Add workout</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= NEW in v2: History modal (js/history.js) ================= -->
-  <div class="modal fade" id="historyModal" tabindex="-1" aria-labelledby="historyTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+  <!-- ================= Auth Modal (Log in / Sign up) ================= -->
+  <div class="modal fade" id="authModal" tabindex="-1" aria-labelledby="authTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered auth-dialog">
       <div class="modal-content">
-        <div class="modal-header">
-          <h2 class="modal-title" id="historyTitle">History</h2>
+        <div class="modal-header border-0 pb-0">
+          <div class="d-flex align-items-center gap-2">
+            <span class="app-tile app-tile-sm" aria-hidden="true"><i data-lucide="flame"></i></span>
+            <h2 class="modal-title" id="authTitle">Welcome back</h2>
+          </div>
           <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-        <div class="modal-body">
-          <p class="text-2 small mb-3" id="historyMeta"></p>
-          <div class="table-scroll">
-            <table class="history-table">
-              <thead>
-                <tr>
-                  <th scope="col">Day</th>
-                  <th scope="col">Food</th>
-                  <th scope="col">Exercise</th>
-                  <th scope="col">Net</th>
-                  <th scope="col">vs budget</th>
-                  <th scope="col"><span class="dot dot-protein"></span> P</th>
-                  <th scope="col"><span class="dot dot-carbs"></span> C</th>
-                  <th scope="col"><span class="dot dot-fat"></span> F</th>
-                  <th scope="col">Water</th>
-                </tr>
-              </thead>
-              <tbody id="historyBody"></tbody>
-            </table>
+        <div class="modal-body pt-2">
+          <p class="text-muted-fm small mb-3" id="authSub">Sign in to open your personal FitMacro tracker.</p>
+
+          <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+            <button type="button" class="is-active" id="tabLogin" role="tab" aria-selected="true">Log in</button>
+            <button type="button" id="tabSignup" role="tab" aria-selected="false">Create account</button>
           </div>
-        </div>
-      </div>
-    </div>
-  </div>
 
-  <!-- ================= Confirm modal (replaces window.confirm) ================= -->
-  <div class="modal fade" id="confirmModal" tabindex="-1" aria-labelledby="confirmTitle" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered modal-sm">
-      <div class="modal-content">
-        <div class="modal-body">
-          <h2 class="modal-title mb-2" id="confirmTitle">Are you sure</h2>
-          <p class="text-2 mb-0" id="confirmText"></p>
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-quiet" data-bs-dismiss="modal">Cancel</button>
-          <button type="button" class="btn btn-accent" id="confirmOk">Confirm</button>
-        </div>
-      </div>
-    </div>
-  </div>
+          <div class="auth-error" id="authError" role="alert" hidden></div>
 
-  <!-- ================= Floating buttons (v5) ================= -->
-  <div class="fab-stack">
-    <button type="button" class="fab fab-top" id="fabTop" aria-label="Back to top" tabindex="-1"><i data-lucide="arrow-up"></i></button>
-    <button type="button" class="fab fab-add" id="fabAdd" aria-label="Log food" tabindex="-1"><i data-lucide="plus"></i><span class="fab-label">Log food</span></button>
-  </div>
+          <!-- Log in form -->
+          <form id="loginForm" novalidate>
+            <div class="mb-3">
+              <label class="form-label" for="lEmail">Email</label>
+              <input class="form-control" type="email" id="lEmail" required autocomplete="email" placeholder="you@example.com">
+              <div class="invalid-feedback">Enter a valid email address</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="lPassword">Password</label>
+              <div class="input-group has-validation">
+                <input class="form-control" type="password" id="lPassword" required minlength="6" autocomplete="current-password" placeholder="At least 6 characters">
+                <button class="btn btn-quiet pass-toggle" type="button" data-toggle-pass="lPassword" aria-label="Show password"><i data-lucide="eye"></i></button>
+                <div class="invalid-feedback">Enter your password</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-dark-pill w-100 btn-lg-pill">Log in</button>
+          </form>
 
-  <!-- ================= Toast ================= -->
-  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
-    <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="4000">
-      <div class="toast-body">
-        <span id="toastText"></span>
-        <button type="button" class="link-btn ms-auto" id="toastUndo" hidden>Undo</button>
+          <!-- Create account form -->
+          <form id="signupForm" novalidate hidden>
+            <div class="mb-3">
+              <label class="form-label" for="sName">Your name</label>
+              <input class="form-control" type="text" id="sName" required minlength="2" maxlength="50" autocomplete="name" placeholder="e.g. Alex Kim">
+              <div class="invalid-feedback">Enter your name (at least 2 characters)</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="sEmail">Email</label>
+              <input class="form-control" type="email" id="sEmail" required autocomplete="email" placeholder="you@example.com">
+              <div class="invalid-feedback">Enter a valid email address</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="sPassword">Password</label>
+              <div class="input-group has-validation">
+                <input class="form-control" type="password" id="sPassword" required minlength="6" autocomplete="new-password" placeholder="At least 6 characters">
+                <button class="btn btn-quiet pass-toggle" type="button" data-toggle-pass="sPassword" aria-label="Show password"><i data-lucide="eye"></i></button>
+                <div class="invalid-feedback">Use at least 6 characters</div>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent w-100 btn-lg-pill">Create account</button>
+          </form>
+
+          <div class="auth-divider"><span>or</span></div>
+          <button type="button" class="btn btn-quiet w-100" data-demo-login>
+            <i data-lucide="play"></i>Continue with Demo account
+          </button>
+          <p class="auth-demo-note">Demo login: <code>demo@fitmacro.app</code> / <code>demo1234</code></p>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ================= Scripts ================= -->
-  <!-- Libraries (CDN, pinned versions) -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-
-  <!-- App modules. Plain scripts (not ES modules) so index.html works when opened
-       straight from disk via file://. Each file adds one namespace to window.FitMacro. -->
-  <script src="js/nutrition.js?v=5.4"></script>
-  <script src="js/presets.js?v=5.4"></script>
-  <script src="js/store.js?v=5.4"></script>
-  <script src="js/charts.js?v=5.4"></script>
-  <script src="js/ui.js?v=5.4"></script>
-  <!-- NEW in v2: one file per feature -->
-  <script src="js/water.js?v=5.4"></script>
-  <script src="js/exercise.js?v=5.4"></script>
-  <script src="js/history.js?v=5.4"></script>
-  <script src="js/progress.js?v=5.4"></script>
-  <script src="js/app.js?v=5.4"></script>
-  <!-- v4.3: scroll reveal, hero entrance, nav shadow -->
-  <script src="js/motion.js?v=5.4"></script>
+  <script src="js/auth.js?v=6.0"></script>
+  <script src="js/landing.js?v=6.0"></script>
+  <script src="js/motion.js?v=6.0"></script>
 </body>
 </html>

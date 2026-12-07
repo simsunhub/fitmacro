@@ -202,28 +202,38 @@
     try { return JSON.parse(localStorage.getItem(key)); } catch (e) { return null; }
   }
 
-  /* ---------- Persistence ---------- */
+  /* ---------- Persistence (scoped per user when auth.js is active) ---------- */
+  function activeKey() {
+    return FM.auth && FM.auth.storageKey ? FM.auth.storageKey() : STORAGE_KEY;
+  }
+
   function load() {
-    var saved = readJSON(STORAGE_KEY);
+    var key = activeKey();
+    var saved = readJSON(key);
     var legacy = readJSON(LEGACY_KEY_V1);
+    var user = FM.auth && FM.auth.currentUser ? FM.auth.currentUser() : null;
 
     if (saved && saved.version === 2 && saved.days) {
       state = normaliseV2(saved);
-    } else if (legacy && legacy.version === 1 && Array.isArray(legacy.entries)) {
+    } else if (!user && legacy && legacy.version === 1 && Array.isArray(legacy.entries)) {
       state = migrateV1(legacy);
       state.migratedFrom = 1; // read once by app.js to tell the user, never saved
+    } else if (user && !user.isDemo) {
+      state = emptyState(); // newly registered account starts clean
     } else {
-      state = demoState(); // first visit, or unreadable data
+      state = demoState(); // demo account or anonymous first visit
     }
     save();
-    try { localStorage.removeItem(LEGACY_KEY_V1); } catch (e) {}
+    if (!user) {
+      try { localStorage.removeItem(LEGACY_KEY_V1); } catch (e) {}
+    }
     return state;
   }
 
   function save() {
     try {
       var copy = { version: 2, profile: state.profile, days: state.days, weights: state.weights, favorites: state.favorites };
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
+      localStorage.setItem(activeKey(), JSON.stringify(copy));
     } catch (e) {
       // Private mode or full storage: the app keeps working for this session
     }
