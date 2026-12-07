@@ -26,6 +26,7 @@ The JS files are plain scripts rather than ES modules on purpose: browsers block
 | `js/water.js` | v2: water intake card (+250 / +500 ml, undo, reset, glass count) |
 | `js/exercise.js` | v2: workout log with MET-based calorie estimate |
 | `js/history.js` | v2: date picker and the history table of every logged day |
+| `js/progress.js` | v5: weight tracker with a trend chart, logging streaks and badges |
 | `js/motion.js` | v4.3: hero entrance, scroll reveal, chart and bar replay, nav shadow; v5: floating buttons. Respects reduced motion |
 | `js/app.js` | Event handling, forms and validation, food log search and filter, startup |
 
@@ -39,11 +40,13 @@ Everything lives under one `localStorage` key, `fitmacro-state`:
   profile: { age, gender, height, weight, activity, goal, custom, waterTargetMl },
   days: {
     "2026-11-29": { foods: [...], workouts: [...], water: [250, 500] }
-  }
+  },
+  weights: { "2026-11-29": 74.2 },               // v5: kg per date
+  favorites: [{ id, name, grams, kcal, protein, carbs, fat }]   // v5
 }
 ```
 
-Data saved by the first version (`fitmacro-state-v1`, one flat list of entries with a `date` each) is grouped into `days` on first load, the profile gets a 2.5 L water target, and the old key is removed. Unreadable data falls back to the demo week.
+Data saved by the first version (`fitmacro-state-v1`, one flat list of entries with a `date` each) is grouped into `days` on first load, the profile gets a 2.5 L water target, and the old key is removed. Unreadable data falls back to the demo week. The light/dark choice is saved separately under `fitmacro-theme`.
 
 ## Calculations
 
@@ -73,3 +76,7 @@ Each bar's track runs to 125% of the target, and a notch marks 100%. Under 90% i
 - Food log search by name and filter by meal
 - Reset all data, with a confirmation that says what will be deleted
 - Week strip for switching days, plus Back to today; data saved in `localStorage`
+- v5: weight tracker with a trend line; the newest weigh-in updates the profile weight
+- v5: logging streak, last-7-days strip and nine badges worked out from your data
+- v5: favourite foods (star any logged food) for one-tap adding in Quick add
+- v5: dark mode that follows the system setting until you pick one with the moon/sun button

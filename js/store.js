@@ -14,7 +14,9 @@
          workouts: [{ id, activity, name, minutes, kcal, createdAt }],   // NEW in v2
          water:    [250, 500, 250]                                       // NEW in v2 (ml per add)
        }
-     }
+     },
+     weights:   { "2026-12-07": 79.4 },                // NEW in v5: kg per date
+     favorites: [{ id, name, grams, kcal, protein, carbs, fat }]   // NEW in v5
    }
 
    Backward compatibility: v1 saved one flat `entries` array with a `date`
@@ -95,6 +97,26 @@
     return out;
   }
 
+  /* v5: weigh-ins and favourite foods */
+  function cleanWeights(w) {
+    var out = {};
+    Object.keys(w || {}).forEach(function (k) {
+      var kg = r1(w[k]);
+      if (isDateKey(k) && kg >= 20 && kg <= 400) out[k] = kg;
+    });
+    return out;
+  }
+  function cleanFavorite(f) {
+    var c = cleanFood(f);
+    return { id: c.id, name: c.name, grams: c.grams, kcal: c.kcal, protein: c.protein, carbs: c.carbs, fat: c.fat };
+  }
+  function cleanFavorites(list) {
+    return (Array.isArray(list) ? list : []).filter(function (f) { return f && f.name; }).map(cleanFavorite);
+  }
+  function sameFood(a, b) {
+    return a.name.trim().toLowerCase() === b.name.trim().toLowerCase() && num(a.grams) === num(b.grams);
+  }
+
   /* ---------- Demo data ---------- */
   function foodFromPreset(food, meal, servings) {
     var s = servings || 1;
@@ -132,11 +154,19 @@
       day.water = (FM.presets.DEMO_WATER[daysAgo] || []).slice();
       days[date] = day;
     });
-    return { version: 2, profile: profile, days: days };
+    // v5: two weeks of weigh-ins drifting down towards the profile weight
+    var weights = {};
+    for (var i = 13; i >= 0; i--) {
+      if (i % 2 && i !== 13) continue; // every other day, like a real log
+      weights[addDays(today, -i)] = i === 0 ? profile.weight : r1(profile.weight + i * 0.11 + (i % 3 ? 0.15 : -0.1));
+    }
+    var favorites = ["oats", "chicken"].map(function (id) { return FM.presets.food(id); })
+      .filter(Boolean).map(function (f) { return cleanFavorite(f); });
+    return { version: 2, profile: profile, days: days, weights: weights, favorites: favorites };
   }
 
   function emptyState() {
-    return { version: 2, profile: cleanProfile(null), days: {} };
+    return { version: 2, profile: cleanProfile(null), days: {}, weights: {}, favorites: [] };
   }
 
   /* ---------- Migration and validation ---------- */
@@ -149,7 +179,7 @@
       if (!days[e.date]) days[e.date] = blankDay();
       days[e.date].foods.push(cleanFood(e));
     });
-    return { version: 2, profile: cleanProfile(v1.profile), days: days };
+    return { version: 2, profile: cleanProfile(v1.profile), days: days, weights: {}, favorites: [] };
   }
 
   /** Repair a v2 object: drop bad keys, make sure each day has all three lists. */
@@ -164,7 +194,8 @@
         water: Array.isArray(d.water) ? d.water.map(num).filter(Boolean) : []
       };
     });
-    return { version: 2, profile: cleanProfile(s.profile), days: days };
+    return { version: 2, profile: cleanProfile(s.profile), days: days,
+      weights: cleanWeights(s.weights), favorites: cleanFavorites(s.favorites) };
   }
 
   function readJSON(key) {
@@ -191,7 +222,7 @@
 
   function save() {
     try {
-      var copy = { version: 2, profile: state.profile, days: state.days };
+      var copy = { version: 2, profile: state.profile, days: state.days, weights: state.weights, favorites: state.favorites };
       localStorage.setItem(STORAGE_KEY, JSON.stringify(copy));
     } catch (e) {
       // Private mode or full storage: the app keeps working for this session
@@ -321,6 +352,51 @@
     restoreWater: function (date, list) {
       day(date, true).water = list.slice();
       commit("water");
+    },
+
+    /* NEW in v5: weigh-ins (kg per date). Saving one also updates the profile weight
+       when it is the newest weigh-in, so calorie targets follow your weight. */
+    weights: function () { return state.weights; },
+    setWeight: function (date, kg) {
+      var old = state.weights[date];
+      state.weights[date] = r1(kg);
+      var newest = Object.keys(state.weights).sort().pop();
+      if (newest === date) state.profile.weight = r1(kg);
+      commit("weight");
+      return old;
+    },
+    removeWeight: function (date) {
+      var old = state.weights[date];
+      delete state.weights[date];
+      commit("weight");
+      return old;
+    },
+
+    /* NEW in v5: favourite foods for one-tap logging */
+    favorites: function () { return state.favorites; },
+    isFavorite: function (food) { return state.favorites.some(function (f) { return sameFood(f, food); }); },
+    /** Adds the food if it isn't a favourite yet, otherwise removes it. Returns true when added. */
+    toggleFavorite: function (food) {
+      var i = state.favorites.findIndex(function (f) { return sameFood(f, food); });
+      if (i >= 0) state.favorites.splice(i, 1);
+      else state.favorites.push(cleanFavorite(Object.assign({}, food, { id: null })));
+      commit("favorites");
+      return i < 0;
+    },
+    removeFavorite: function (id) {
+      var i = state.favorites.findIndex(function (f) { return f.id === id; });
+      if (i < 0) return null;
+      var f = state.favorites.splice(i, 1)[0];
+      commit("favorites");
+      return { item: f, index: i };
+    },
+    restoreFavorite: function (snap) {
+      state.favorites.splice(Math.min(snap.index, state.favorites.length), 0, snap.item);
+      commit("favorites");
+    },
+    addFavoriteFood: function (date, fav, meal) {
+      return addItem("foods", date, { meal: meal, name: fav.name, grams: fav.grams, kcal: fav.kcal,
+        protein: fav.protein, carbs: fav.carbs, fat: fav.fat });
     },
 
     /* Whole-day and whole-app actions */

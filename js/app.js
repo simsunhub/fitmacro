@@ -26,6 +26,7 @@
     FM.ui.render(view);
     FM.water.render(view.date);     // v2
     FM.exercise.render(view.date);  // v2
+    FM.progress.render(view.date);  // v5
   }
 
   function setDate(date) {
@@ -180,10 +181,55 @@
     if (!entry) return;
 
     if (action === "edit") openEntry(entry);
+    if (action === "favorite") {  // v5
+      var added = FM.store.toggleFavorite(entry);
+      notify(added ? "Saved " + entry.name + " to favorites" : "Removed " + entry.name + " from favorites");
+    }
     if (action === "delete") {
       var snap = FM.store.removeFood(date, entry.id);
       notify("Removed " + entry.name, function () { FM.store.restoreItem(snap); });
     }
+  }
+
+  /* v5: favourites in Quick add */
+  function onFavClick(evt) {
+    var btn = evt.target.closest("[data-action]");
+    var chip = evt.target.closest("[data-fav]");
+    if (!btn || !chip) return;
+    var fav = FM.store.favorites().find(function (f) { return f.id === chip.dataset.fav; });
+    if (!fav) return;
+    if (btn.dataset.action === "fav-add") {
+      var date = view.date, meal = selectedQuickMeal();
+      var e = FM.store.addFavoriteFood(date, fav, meal);
+      notify("Added " + fav.name + " to " + mealLabel(meal), function () { FM.store.removeFood(date, e.id); });
+    }
+    if (btn.dataset.action === "fav-remove") {
+      var snap = FM.store.removeFavorite(fav.id);
+      notify("Removed " + fav.name + " from favorites", function () { FM.store.restoreFavorite(snap); });
+    }
+  }
+
+  /* v5: light / dark theme. The <head> script sets it before paint; this flips and saves it. */
+  function syncThemeButton() {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    $("themeToggle").setAttribute("aria-pressed", String(dark));
+    $("themeToggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    var meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute("content", dark ? "#0c0c0d" : "#ffffff");
+  }
+  function toggleTheme() {
+    var root = document.documentElement;
+    var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    root.classList.add("theme-switching");
+    root.setAttribute("data-theme", next);
+    root.setAttribute("data-bs-theme", next);
+    try { localStorage.setItem("fitmacro-theme", next); } catch (e) {}
+    syncThemeButton();
+    // Charts read their colors from CSS variables, so rebuild them
+    FM.charts.destroy();
+    FM.progress.resetChart();
+    render();
+    setTimeout(function () { root.classList.remove("theme-switching"); }, 400);
   }
 
   function onPresetClick(evt) {
@@ -316,6 +362,8 @@
 
     $("foodLog").addEventListener("click", onLogClick);
     $("presetList").addEventListener("click", onPresetClick);
+    $("favList").addEventListener("click", onFavClick);  // v5
+    $("themeToggle").addEventListener("click", toggleTheme);  // v5
 
     $("entryForm").addEventListener("submit", submitEntry);
     $("ePreset").addEventListener("change", function () { applyPreset(this.value); });
@@ -419,6 +467,8 @@
     FM.water.init(context);
     FM.exercise.init(context);
     FM.history.init(context);
+    FM.progress.init(context);  // v5
+    syncThemeButton();
     render();
 
     if (state.migratedFrom === 1) {

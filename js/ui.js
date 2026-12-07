@@ -342,11 +342,38 @@
         "</div></div>" +
         '<div class="entry-kcal">' + fmt.format(e.kcal) + " <small>kcal</small></div>" +
         '<div class="entry-actions">' +
+          favButton(e, name) +
           '<button type="button" class="btn btn-ghost btn-icon" data-action="edit" aria-label="Edit ' + name + '"><i data-lucide="pencil"></i></button>' +
           '<button type="button" class="btn btn-ghost btn-icon btn-danger-hover" data-action="delete" aria-label="Delete ' + name + '"><i data-lucide="trash-2"></i></button>' +
         "</div>" +
       "</div>"
     );
+  }
+
+  /* v5: star that saves an entry as a favourite */
+  function favButton(e, name) {
+    var on = FM.store.isFavorite(e);
+    return '<button type="button" class="btn btn-ghost btn-icon btn-fav' + (on ? " is-on" : "") + '" data-action="favorite" aria-pressed="' + on + '" aria-label="' +
+      (on ? "Remove " + name + " from favorites" : "Save " + name + " as a favorite") + '"><i data-lucide="star"></i></button>';
+  }
+
+  /* v5: favourites row at the top of Quick add */
+  function renderFavorites() {
+    var favs = FM.store.favorites();
+    $("favCount").textContent = favs.length ? favs.length + " saved" : "";
+    $("favList").innerHTML = favs.length ? favs.map(function (f) {
+      var name = escapeHtml(f.name);
+      return (
+        '<div class="fav-chip" data-fav="' + f.id + '">' +
+          '<button type="button" class="fav-add" data-action="fav-add" aria-label="Add ' + name + ', ' + fmt.format(f.kcal) + ' kcal">' +
+            '<span class="food-thumb" aria-hidden="true">' + FM.presets.emojiFor(f.name) + "</span>" +
+            '<span class="min-w-0"><span class="preset-name">' + name + "</span>" +
+            '<span class="preset-sub">' + fmt.format(f.grams) + " g · " + fmt.format(f.kcal) + " kcal</span></span>" +
+          "</button>" +
+          '<button type="button" class="btn btn-ghost btn-icon fav-remove" data-action="fav-remove" aria-label="Remove ' + name + ' from favorites"><i data-lucide="x"></i></button>' +
+        "</div>"
+      );
+    }).join("") : '<p class="fav-empty"><i data-lucide="star"></i>Tap the star on any logged food to keep it here for one-tap adding.</p>';
   }
 
   /* ---------- Quick add ---------- */
@@ -390,6 +417,7 @@
     renderDay(view.date);
     renderSummary(t, totals, burned);
     renderSplit(t, totals);
+    renderFavorites();  // v5 (before renderLog, which draws the icons)
     renderLog(entries, view.search, view.filter);
     renderTrend(t, view.date, view.onPickDay);
   }
