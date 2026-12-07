@@ -240,9 +240,49 @@
     $("badgeCount").textContent = earned + " of " + BADGES.length + " badges";
   }
 
+  /* ---------- v5.2: "Small habits, real results" fan of cards ---------- */
+  function renderResults() {
+    if (!$("resultFan")) return;
+    var series = weightSeries();
+    if (series.length >= 2) {
+      var first = series[0], last = series[series.length - 1];
+      var diff = Math.round((last.kg - first.kg) * 10) / 10;
+      var days = Math.round((FM.store.parseKey(last.date) - FM.store.parseKey(first.date)) / 864e5);
+      $("rcWeightVal").textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + kgFmt.format(Math.abs(diff)) + " kg";
+      $("rcWeightSub").innerHTML = "in " + days + ' days<span class="rc-hide-sm"> · now ' + kgFmt.format(last.kg) + " kg</span>";
+      var kgs = series.map(function (p) { return p.kg; });
+      var min = Math.min.apply(null, kgs), max = Math.max.apply(null, kgs), span = max - min || 1;
+      var pts = kgs.map(function (kg, i) {
+        return [Math.round(i / (kgs.length - 1) * 196 + 2), Math.round(54 - (kg - min) / span * 48)];
+      });
+      var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
+      $("rcWeightSpark").innerHTML = '<path class="area" d="' + line + ' L198 60 L2 60 Z"/><path class="line" d="' + line + '"/>' +
+        '<circle cx="' + pts[pts.length - 1][0] + '" cy="' + pts[pts.length - 1][1] + '" r="4"/>';
+    } else {
+      $("rcWeightVal").textContent = series.length ? kgFmt.format(series[0].kg) + " kg" : "–";
+      $("rcWeightSub").textContent = "Log two weigh-ins to see a trend";
+      $("rcWeightSpark").innerHTML = "";
+    }
+
+    var s = stats();
+    $("rcStreakVal").textContent = s.current + (s.current === 1 ? " day" : " days");
+    $("rcStreakSub").textContent = "Best " + s.best + (s.best === 1 ? " day" : " days") + " · on target " + s.onTarget;
+    var today = FM.store.todayKey(), dots = "";
+    for (var i = 6; i >= 0; i--) dots += '<i class="' + (hasFood(FM.store.addDays(today, -i)) ? "on" : "") + '"></i>';
+    $("rcStreakDots").innerHTML = dots;
+
+    var earned = BADGES.filter(function (b) { return b.test(s); });
+    $("rcBadgeVal").textContent = earned.length + " / " + BADGES.length;
+    $("rcBadgeSub").textContent = earned.length ? "Latest: " + earned[earned.length - 1].name : "Earn your first one today";
+    $("rcBadgeIcons").innerHTML = earned.slice(-4).map(function (b) {
+      return '<span data-tone="' + b.tone + '"><i data-lucide="' + b.icon + '"></i></span>';
+    }).join("");
+  }
+
   function render(date) {
     renderWeight(date);
     renderStreaks();
+    renderResults();
     if (window.lucide) window.lucide.createIcons();
   }
 

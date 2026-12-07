@@ -18,7 +18,7 @@
 
   // Things that slide in as you scroll
   var REVEAL = [
-    ".block-head", ".feature", ".faq .accordion-item",
+    ".block-head", ".feature", ".result-fan", ".faq .accordion-item",
     ".site-footer .row > div", ".footer-word", ".footer-bottom"
   ];
 

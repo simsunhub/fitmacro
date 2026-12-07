@@ -1336,3 +1336,111 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 [data-theme="dark"] .modal-content, [data-theme="dark"] .dropdown-menu, [data-theme="dark"] .offcanvas { box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6); border: 1px solid var(--fm-border); }
 [data-theme="dark"] .form-control, [data-theme="dark"] .form-select { color: var(--fm-text); }
 [data-theme="dark"] .modal-backdrop.show { opacity: 0.7; }
+
+/* ---------- 16. Results fan (v5.2) ----------
+   Three cards fanned out like photos: left and right tilted, middle upright
+   and on top, thick white borders, big radius, soft shadow, dark pill CTA
+   overlapping the bottom. The cards show the user's own numbers. */
+.result-fan {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 0 40px;
+  min-height: 520px;
+}
+.result-card {
+  --rc-rot: 0deg;
+  --rc-y: 0px;
+  position: relative;
+  width: 300px;
+  height: 400px;
+  flex: none;
+  padding: 28px 26px;
+  border: 7px solid #fff;
+  border-radius: 34px;
+  color: #fff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.08), 0 24px 60px rgba(17, 17, 17, 0.18);
+  transform: translateY(var(--rc-y)) rotate(var(--rc-rot));
+  transition: transform 450ms var(--fm-ease), box-shadow 300ms var(--fm-ease);
+}
+.result-card::before {           /* soft light blob, like studio lighting */
+  content: "";
+  position: absolute;
+  inset: -40% -30% auto auto;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.22), transparent 65%);
+  pointer-events: none;
+}
+.rc-left  { --rc-rot: -11deg; --rc-y: 36px; margin-right: -36px; z-index: 1;
+  background: radial-gradient(120% 90% at 20% 10%, #1f6b3f 0%, #0f3a22 55%, #08170f 100%); }
+.rc-mid   { z-index: 2; height: 420px;
+  background: radial-gradient(120% 90% at 70% 0%, #3a3a40 0%, #1c1c20 55%, #0b0b0d 100%); }
+.rc-right { --rc-rot: 11deg; --rc-y: 36px; margin-left: -36px; z-index: 1;
+  background: radial-gradient(120% 90% at 80% 10%, #9a3412 0%, #4a1d0c 55%, #1a0b05 100%); }
+.rc-right { align-items: flex-end; text-align: right; }
+.rc-right .rc-badges { justify-content: flex-end; }
+.result-fan:hover .rc-left  { --rc-rot: -14deg; --rc-y: 30px; }
+.result-fan:hover .rc-right { --rc-rot: 14deg; --rc-y: 30px; }
+.result-card:hover { --rc-y: 10px; z-index: 3; box-shadow: 0 4px 10px rgba(17, 17, 17, 0.1), 0 36px 80px rgba(17, 17, 17, 0.25); }
+.rc-mid:hover { --rc-y: -10px; }
+
+.rc-icon {
+  width: 52px; height: 52px; border-radius: 16px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(6px);
+}
+.rc-icon .lucide { width: 26px; height: 26px; stroke-width: 2; color: #fff; }
+.rc-mid .rc-icon { background: linear-gradient(160deg, #fb8a3c 0%, var(--fm-accent) 55%, #ef6410 100%); border: 0; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.4); }
+.rc-mid .rc-icon .lucide { fill: #fff; }
+.rc-kicker { margin: auto 0 4px; font-size: 0.875rem; font-weight: 500; color: rgba(255, 255, 255, 0.7); }
+.rc-value { margin: 0; font-size: 3rem; font-weight: 700; letter-spacing: -0.045em; line-height: 1; }
+.rc-sub { margin: 8px 0 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.75); }
+.rc-spark { width: 100%; height: 64px; margin-top: 18px; overflow: visible; }
+.rc-spark .line { fill: none; stroke: #86efac; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.rc-spark .area { fill: rgba(134, 239, 172, 0.15); }
+.rc-spark circle { fill: #fff; stroke: #86efac; stroke-width: 3; }
+.rc-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 18px; }
+.rc-dots i { height: 34px; border-radius: 10px; background: rgba(255, 255, 255, 0.1); }
+.rc-dots i.on { background: linear-gradient(180deg, #fdba74, var(--fm-accent)); box-shadow: 0 6px 14px rgba(249, 115, 22, 0.35); }
+.rc-badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; min-height: 40px; }
+.rc-badges span { width: 40px; height: 40px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.14); }
+.rc-badges .lucide { width: 20px; height: 20px; stroke-width: 2; color: #fed7aa; }
+
+.result-cta { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); z-index: 4; box-shadow: 0 8px 20px rgba(17, 17, 17, 0.25); }
+.result-cta:active { transform: translateX(-50%) scale(0.97); }
+
+@media (max-width: 991.98px) {
+  .result-card { width: 250px; height: 340px; padding: 22px; }
+  .rc-mid { height: 360px; }
+  .rc-value { font-size: 2.5rem; }
+  .result-fan { min-height: 440px; }
+}
+@media (max-width: 767.98px) {
+  .result-fan { min-height: 0; padding: 12px 0 72px; }
+  .result-card { width: 136px; height: 212px; padding: 12px; border-width: 4px; border-radius: 22px; }
+  .rc-mid { height: 228px; }
+  .rc-left { margin-right: -26px; --rc-rot: -8deg; --rc-y: 18px; }
+  .rc-right { margin-left: -26px; --rc-rot: 8deg; --rc-y: 18px; }
+  .rc-icon { width: 34px; height: 34px; border-radius: 10px; }
+  .rc-icon .lucide { width: 18px; height: 18px; }
+  .rc-kicker { font-size: 0.6875rem; }
+  .rc-value { font-size: 1.375rem; }
+  .rc-sub { font-size: 0.625rem; margin-top: 4px; }
+  .rc-spark { height: 34px; margin-top: 8px; }
+  .rc-dots { gap: 3px; margin-top: 8px; }
+  .rc-dots i { height: 16px; border-radius: 5px; }
+  .rc-badges { gap: 4px; margin-top: 8px; min-height: 0; }
+  .rc-badges span { width: 22px; height: 22px; border-radius: 7px; }
+  .rc-badges span:nth-child(n+4) { display: none; }
+  .rc-hide-sm { display: none; }
+  .rc-badges .lucide { width: 13px; height: 13px; }
+}
+[data-theme="dark"] .result-card { border-color: #2a2a2e; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.55); }

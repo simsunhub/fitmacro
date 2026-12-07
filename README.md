@@ -79,4 +79,5 @@ Each bar's track runs to 125% of the target, and a notch marks 100%. Under 90% i
 - v5: weight tracker with a trend line; the newest weigh-in updates the profile weight
 - v5: logging streak, last-7-days strip and nine badges worked out from your data
 - v5: favourite foods (star any logged food) for one-tap adding in Quick add
+- v5.2: "Small habits, real results" section with three fanned cards built from your own weight, streak and badges
 - v5: dark mode that follows the system setting until you pick one with the moon/sun button
