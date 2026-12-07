@@ -4,7 +4,7 @@ A daily calorie and macro tracker built with HTML5, CSS3, Bootstrap 5 and vanill
 
 ## Look
 
-A landing-page style layout: pure white canvas, big tight-tracked Inter Tight headlines, an orange flame app tile, a dark pill "Log food" button, soft grey rounded feature cards each holding a white widget, rotated pastel macro tiles in the hero, outlined orange callouts around the macro donut, an FAQ accordion and a large footer wordmark. Body text is Inter with tabular numbers. The page animates gently: the hero pops in, macro tiles float, sections slide up as you scroll, bars and charts grow when their card appears, and cards lift on hover. All of it switches off when the system asks for reduced motion. All colors, radii and fonts are CSS variables at the top of `css/styles.css`.
+A landing-page style layout: pure white canvas, big tight-tracked Inter Tight headlines, an orange flame app tile, a dark pill "Log food" button, soft grey rounded feature cards each holding a white widget, rotated pastel macro tiles in the hero, outlined orange callouts around the macro donut, an FAQ accordion and a large footer wordmark. Every piece of text, from headlines to inputs and chart labels, uses the same Inter Tight typeface, with tabular numbers. The layout floats: the navigation is a glassy pill that hovers above the page and tightens as you scroll, feature cards lift on hover, and floating buttons (Log food, back to top) appear in the bottom-right corner once you scroll past the hero. The page animates gently: the hero pops in, macro tiles float, sections slide up as you scroll, bars and charts grow when their card appears, and cards lift on hover. All of it switches off when the system asks for reduced motion. All colors, radii and fonts are CSS variables at the top of `css/styles.css`.
 
 ## Run it
 
@@ -26,7 +26,7 @@ The JS files are plain scripts rather than ES modules on purpose: browsers block
 | `js/water.js` | v2: water intake card (+250 / +500 ml, undo, reset, glass count) |
 | `js/exercise.js` | v2: workout log with MET-based calorie estimate |
 | `js/history.js` | v2: date picker and the history table of every logged day |
-| `js/motion.js` | v4.3: hero entrance, scroll reveal, chart and bar replay, nav shadow. Respects reduced motion |
+| `js/motion.js` | v4.3: hero entrance, scroll reveal, chart and bar replay, nav shadow; v5: floating buttons. Respects reduced motion |
 | `js/app.js` | Event handling, forms and validation, food log search and filter, startup |
 
 ## Saved data (v2)

@@ -70,9 +70,10 @@
   --fm-notch: #111111;
 
   /* Type */
-  --fm-font: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --fm-display: "Inter Tight", "Inter", system-ui, sans-serif;
-  --fm-mono: "Inter", system-ui, sans-serif;   /* numbers use tabular-nums, not a mono face */
+  /* v5: one typeface everywhere — the header's Inter Tight */
+  --fm-font: "Inter Tight", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --fm-display: var(--fm-font);
+  --fm-mono: var(--fm-font);   /* numbers use tabular-nums, not a mono face */
 
   /* Shape + motion */
   --fm-radius-pill: 999px;
@@ -104,6 +105,9 @@
 
 /* ---------- 3. Base + layout ---------- */
 html, body { background: var(--fm-bg); }
+/* Form controls and buttons don't inherit the font in every browser */
+input, select, textarea, button, .btn, .form-control, .form-select,
+.dropdown-menu, .modal, .offcanvas, .toast, .tooltip, .popover { font-family: var(--fm-font); }
 body {
   color: var(--fm-text);
   font-family: var(--fm-font);
@@ -1107,3 +1111,85 @@ html.motion .footer-word.reveal.is-in { translate: 0 0; }
 .status-pill.status-chip[data-state="near"] .lucide { fill: var(--fm-near); }
 .status-pill.status-chip[data-state="over"] .lucide { fill: var(--fm-over); }
 .status-pill.status-chip[data-state="empty"] .lucide { fill: none; color: var(--fm-muted); }
+
+/* ---------- 13. Floating design (v5) ----------
+   The nav floats as a glassy pill, cards lift off the page, and a floating
+   button stack (log food + back to top) sits in the bottom-right corner. */
+header { position: sticky; top: 0; z-index: 1030; padding: max(10px, env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
+body::before { display: none; }
+.fm-nav {
+  position: relative;
+  top: 0;
+  pointer-events: auto;
+  max-width: 1200px;
+  margin: 0 auto;
+  border: 1px solid var(--fm-border);
+  border-radius: var(--fm-radius-pill);
+  background: rgba(255, 255, 255, 0.78);
+  box-shadow: 0 2px 6px rgba(17, 17, 17, 0.04), 0 10px 30px rgba(17, 17, 17, 0.07);
+  padding-block: 8px;
+  transition: max-width 350ms var(--fm-ease), box-shadow 250ms var(--fm-ease), background-color 250ms var(--fm-ease), padding 250ms var(--fm-ease);
+}
+.fm-nav .container-fluid { padding-left: 10px; padding-right: 8px; }
+.fm-nav.is-scrolled { max-width: 1040px; padding-block: 6px; background: rgba(255, 255, 255, 0.72); box-shadow: 0 4px 10px rgba(17, 17, 17, 0.05), 0 18px 44px rgba(17, 17, 17, 0.12); }
+section[id], div[id="water"], div[id="exercise"] { scroll-margin-top: 96px; }
+
+/* Cards float: soft shadow, lift on hover */
+.feature { box-shadow: 0 1px 2px rgba(17, 17, 17, 0.03), 0 8px 24px rgba(17, 17, 17, 0.04); transition: transform 300ms var(--fm-ease), box-shadow 300ms var(--fm-ease); }
+html.motion .feature.reveal {
+  transition: opacity 700ms var(--fm-ease), translate 700ms var(--fm-ease), transform 300ms var(--fm-ease), box-shadow 300ms var(--fm-ease);
+  transition-delay: var(--reveal-delay, 0ms), var(--reveal-delay, 0ms), 0s, 0s;
+}
+.feature:hover { transform: translateY(-6px); box-shadow: 0 4px 10px rgba(17, 17, 17, 0.05), 0 24px 48px rgba(17, 17, 17, 0.10); }
+.modal-content, .dropdown-menu, .offcanvas { box-shadow: 0 24px 64px rgba(17, 17, 17, 0.18); }
+
+/* Floating action buttons */
+.fab-stack {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 1040;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+  pointer-events: none;
+}
+.fab {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  min-width: 56px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: var(--fm-radius-pill);
+  background: var(--fm-ink);
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  box-shadow: 0 6px 14px rgba(17, 17, 17, 0.18), 0 18px 40px rgba(17, 17, 17, 0.18);
+  opacity: 0;
+  translate: 0 24px;
+  scale: 0.9;
+  visibility: hidden;
+  transition: opacity 300ms var(--fm-ease), translate 300ms var(--fm-ease), scale 300ms var(--fm-ease), background-color 150ms var(--fm-ease), visibility 0s linear 300ms;
+}
+.fab:hover { background: var(--fm-ink-hover); color: #fff; scale: 1.05; }
+.fab .lucide { width: 22px; height: 22px; transition: rotate 250ms var(--fm-ease); }
+.fab-add { background: linear-gradient(160deg, #fb8a3c 0%, var(--fm-accent) 55%, #ef6410 100%); }
+.fab-add:hover { background: linear-gradient(160deg, #f97316 0%, var(--fm-accent-hover) 100%); }
+.fab-add:hover .lucide { rotate: 90deg; }
+.fab-top { height: 44px; min-width: 44px; padding: 0; background: rgba(255, 255, 255, 0.85); color: var(--fm-text); border: 1px solid var(--fm-border); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 4px 10px rgba(17, 17, 17, 0.06), 0 12px 28px rgba(17, 17, 17, 0.10); }
+.fab-top:hover { background: #fff; color: var(--fm-accent-ink); }
+.fab-top .lucide { width: 20px; height: 20px; }
+.fab.is-shown { opacity: 1; translate: 0 0; scale: 1; visibility: visible; transition-delay: 0s; }
+html.motion .fab-add.is-shown { animation: fm-float 4.5s ease-in-out 600ms infinite; }
+@media (max-width: 575.98px) { .fab-add .fab-label { display: none; } .fab-add { padding: 0; } }
+@media print { .fab-stack { display: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .feature:hover { transform: none; }
+  .fab { translate: none; scale: 1; }
+}
