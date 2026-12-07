@@ -18,7 +18,7 @@
 
   // Things that slide in as you scroll
   var REVEAL = [
-    ".block-head", ".feature", ".faq .accordion-item",
+    ".block-head", ".feature", ".result-fan", ".faq .accordion-item",
     ".site-footer .row > div", ".footer-word", ".footer-bottom"
   ];
 
@@ -76,8 +76,33 @@
     onScroll();
   }
 
+  // v5: floating buttons appear once the hero has scrolled away
+  function setupFabs() {
+    var add = document.getElementById("fabAdd");
+    var top = document.getElementById("fabTop");
+    if (!add || !top) return;
+    add.addEventListener("click", function () {
+      var btn = document.getElementById("openAdd");
+      if (btn) btn.click();
+    });
+    top.addEventListener("click", function () {
+      window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    });
+    var onScroll = function () {
+      var y = window.scrollY;
+      [[add, y > 480], [top, y > 1200]].forEach(function (p) {
+        p[0].classList.toggle("is-shown", p[1]);
+        p[0].tabIndex = p[1] ? 0 : -1;
+        if (p[1]) p[0].removeAttribute("aria-hidden"); else p[0].setAttribute("aria-hidden", "true");
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  }
+
   function init() {
     setupNav();
+    setupFabs();
     if (reduce) return;
     root.classList.add("motion");
     setupReveal();
