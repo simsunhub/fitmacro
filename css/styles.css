@@ -768,24 +768,22 @@ body::before {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: var(--fm-surface-2);
-  color: var(--fm-text-2);
+  background: transparent;
   border: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
 }
-.food-thumb .lucide { width: 19px; height: 19px; stroke-width: 2; }
-.food-thumb.sm { width: 28px; height: 28px; border-radius: 8px; }
-.food-thumb.sm .lucide { width: 14px; height: 14px; stroke-width: 2; }
-.food-thumb.tone-peri { background: var(--fm-peri); color: var(--fm-protein); }
-.food-thumb.tone-mint { background: var(--fm-mint); color: var(--fm-carbs); }
-.food-thumb.tone-amber { background: var(--fm-amber); color: #d48806; }
-.food-thumb.tone-peach { background: var(--fm-peach); color: var(--fm-peach-ink); }
-.food-thumb.tone-sky { background: var(--fm-sky); color: var(--fm-water); }
-.food-thumb.tone-coral { background: var(--fm-coral); color: var(--fm-coral-ink); }
-[data-theme="dark"] .food-thumb.tone-amber { color: var(--fm-amber-ink); }
+.food-3d {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+.food-thumb.sm { width: 26px; height: 26px; border-radius: 8px; }
+.food-thumb.sm .food-3d { width: 22px; height: 22px; }
+.fav-add .food-thumb .food-3d { width: 28px; height: 28px; }
 .entry-name { font-weight: 600; overflow-wrap: anywhere; }
 .entry-sub { font-size: 0.8125rem; color: var(--fm-muted); }
 .entry-macros { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }

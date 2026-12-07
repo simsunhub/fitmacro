@@ -281,8 +281,7 @@
         '<div class="meal-empty">Nothing logged yet<button type="button" class="link-btn" data-action="add-to" data-meal="' +
         meal.id + '">Add food</button></div>';
       var tiles = all.slice(0, 4).map(function (e) {
-        var meta = FM.presets.iconMetaFor(e.name);
-        return '<span class="food-thumb sm tone-' + meta.tone + '" aria-hidden="true"><i data-lucide="' + meta.icon + '"></i></span>';
+        return '<span class="food-thumb sm" aria-hidden="true"><img class="food-3d" src="' + FM.presets.imgFor(e.name) + '" alt="" loading="lazy" decoding="async"></span>';
       }).join("");
       return (
         '<div class="meal-group">' +
@@ -325,10 +324,9 @@
 
   function entryRow(e, q) {
     var name = escapeHtml(e.name);
-    var meta = FM.presets.iconMetaFor(e.name);
     return (
       '<div class="entry" data-id="' + e.id + '">' +
-        '<span class="food-thumb tone-' + meta.tone + '" aria-hidden="true"><i data-lucide="' + meta.icon + '"></i></span>' +
+        '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.imgFor(e.name) + '" alt="" loading="lazy" decoding="async"></span>' +
         '<div class="min-w-0"><div class="entry-name">' + highlight(e.name, q) + "</div>" +
         '<div class="entry-sub">' + fmt.format(e.grams) + " g serving</div>" +
         '<div class="entry-macros">' +
@@ -359,11 +357,10 @@
     $("favCount").textContent = favs.length ? favs.length + " saved" : "";
     $("favList").innerHTML = favs.length ? favs.map(function (f) {
       var name = escapeHtml(f.name);
-      var meta = FM.presets.iconMetaFor(f.name);
       return (
         '<div class="fav-chip" data-fav="' + f.id + '">' +
           '<button type="button" class="fav-add" data-action="fav-add" aria-label="Add ' + name + ', ' + fmt.format(f.kcal) + ' kcal">' +
-            '<span class="food-thumb tone-' + meta.tone + '" aria-hidden="true"><i data-lucide="' + meta.icon + '"></i></span>' +
+            '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.imgFor(f.name) + '" alt="" loading="lazy" decoding="async"></span>' +
             '<span class="min-w-0"><span class="preset-name">' + name + "</span>" +
             '<span class="preset-sub">' + fmt.format(f.grams) + " g · " + fmt.format(f.kcal) + " kcal</span></span>" +
           "</button>" +
@@ -379,7 +376,7 @@
       var f = FM.presets.food(id);
       return (
         '<button type="button" class="preset" data-food="' + f.id + '" aria-label="Add ' + f.name + ', ' + f.kcal + ' kcal">' +
-          '<span class="food-thumb tone-' + f.tone + '" aria-hidden="true"><i data-lucide="' + f.icon + '"></i></span>' +
+          '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.FLUENT_BASE + f.img + '" alt="" loading="lazy" decoding="async"></span>' +
           '<span class="min-w-0"><span class="preset-name">' + f.name + "</span>" +
           '<span class="preset-sub">' + f.serving + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
           '<span class="preset-kcal">' + f.kcal + " kcal</span>" +

@@ -36,7 +36,7 @@
       var sub = w.minutes + " min" + (act.id !== "other" && act.name !== w.name ? " · " + act.name : "");
       return (
         '<div class="workout" data-id="' + w.id + '">' +
-          '<span class="food-thumb tone-' + act.tone + '" aria-hidden="true"><i data-lucide="' + act.icon + '"></i></span>' +
+          '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.activityImg(act) + '" alt="" loading="lazy" decoding="async"></span>' +
           '<div class="min-w-0"><div class="entry-name">' + name + "</div>" +
           '<div class="entry-sub">' + FM.ui.escapeHtml(sub) + "</div></div>" +
           '<div class="entry-kcal">' + fmt.format(w.kcal) + " kcal</div>" +
