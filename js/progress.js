@@ -118,7 +118,7 @@
       // Going the way your goal wants is green, the other way is coral
       var good = goal === "cut" ? diff <= 0 : goal === "bulk" ? diff >= 0 : Math.abs(diff) <= 1;
       pill.hidden = false;
-      pill.className = "tag " + (diff === 0 ? "tag-neutral" : good ? "tag-positive" : "tag-negative");
+      pill.className = "pill " + (diff === 0 ? "pill-peri" : good ? "pill-mint" : "pill-coral");
       pill.innerHTML = '<i data-lucide="' + (diff < 0 ? "trending-down" : diff > 0 ? "trending-up" : "minus") + '"></i>' +
         (diff > 0 ? "+" : diff < 0 ? "−" : "") + kgFmt.format(Math.abs(diff)) + " kg in " + days + " days";
     } else {
@@ -143,7 +143,6 @@
     if (series.length < 2) { if (chart) { chart.destroy(); chart = null; } return; }
 
     var accent = cssVar("--fm-accent");
-    var mono = { family: cssVar("--fm-mono") || "monospace", size: 11 };
     var kgs = series.map(function (p) { return p.kg; });
     var min = Math.min.apply(null, kgs), max = Math.max.apply(null, kgs);
     var pad = Math.max(0.5, (max - min) * 0.25);
@@ -156,24 +155,24 @@
           var area = c.chart.chartArea;
           if (!area) return "transparent";
           var g = c.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-          g.addColorStop(0, cssVar("--fm-accent-fade") || "rgba(200,82,26,.16)");
-          g.addColorStop(1, "rgba(200,82,26,0)");
+          g.addColorStop(0, cssVar("--fm-accent-fade") || "rgba(249,115,22,.25)");
+          g.addColorStop(1, "rgba(249,115,22,0)");
           return g;
         },
         fill: true,
-        tension: 0.3,
-        borderWidth: 2,
+        tension: 0.35,
+        borderWidth: 2.5,
         pointRadius: series.length > 14 ? 0 : 3,
         pointHoverRadius: 5,
         pointBackgroundColor: cssVar("--fm-surface"),
         pointBorderColor: accent,
-        pointBorderWidth: 1.5
+        pointBorderWidth: 2
       }]
     };
     var options = {
       responsive: true,
       maintainAspectRatio: false,
-      animation: { duration: 360 },
+      animation: { duration: 500 },
       interaction: { mode: "index", intersect: false },
       plugins: {
         legend: { display: false },
@@ -183,17 +182,15 @@
           bodyColor: cssVar("--fm-text-2"),
           borderColor: cssVar("--fm-border-strong"),
           borderWidth: 1, padding: 10, cornerRadius: 8, displayColors: false,
-          titleFont: { family: cssVar("--fm-font"), weight: "500", size: 12 },
-          bodyFont: mono,
           callbacks: { label: function (c) { return kgFmt.format(c.parsed.y) + " kg"; } }
         }
       },
       scales: {
-        x: { grid: { display: false }, border: { display: false }, ticks: { color: cssVar("--fm-muted"), font: mono, maxTicksLimit: 6, maxRotation: 0 } },
+        x: { grid: { display: false }, border: { display: false }, ticks: { color: cssVar("--fm-muted"), maxTicksLimit: 6, maxRotation: 0 } },
         y: {
           suggestedMin: min - pad, suggestedMax: max + pad,
           grid: { color: cssVar("--fm-border") }, border: { display: false },
-          ticks: { color: cssVar("--fm-muted"), font: mono, maxTicksLimit: 4, callback: function (v) { return kgFmt.format(v); } }
+          ticks: { color: cssVar("--fm-muted"), maxTicksLimit: 4, callback: function (v) { return kgFmt.format(v); } }
         }
       }
     };
@@ -214,7 +211,7 @@
     $("streakTarget").textContent = fmt.format(s.onTarget);
     $("streakTargetUnit").textContent = s.onTarget === 1 ? "day" : "days";
 
-    // Last 7 days as bars: logged, on target, or empty
+    // Last 7 days as dots: logged, on target, or empty
     var today = FM.store.todayKey();
     var target = FM.nutrition.targets(FM.store.get().profile).kcal;
     var dots = "";
@@ -243,7 +240,7 @@
     $("badgeCount").textContent = earned + " of " + BADGES.length + " badges";
   }
 
-  /* ---------- Progress overview cards ---------- */
+  /* ---------- v5.2: "Small habits, real results" fan of cards ---------- */
   function renderResults() {
     if (!$("rcWeightVal")) return;
     var series = weightSeries();
@@ -252,7 +249,7 @@
       var diff = Math.round((last.kg - first.kg) * 10) / 10;
       var days = Math.round((FM.store.parseKey(last.date) - FM.store.parseKey(first.date)) / 864e5);
       $("rcWeightVal").textContent = (diff > 0 ? "+" : diff < 0 ? "−" : "") + kgFmt.format(Math.abs(diff)) + " kg";
-      $("rcWeightSub").innerHTML = "in " + days + " days · now " + kgFmt.format(last.kg) + " kg";
+      $("rcWeightSub").innerHTML = "in " + days + ' days<span class="rc-hide-sm"> · now ' + kgFmt.format(last.kg) + " kg</span>";
       var kgs = series.map(function (p) { return p.kg; });
       var min = Math.min.apply(null, kgs), max = Math.max.apply(null, kgs), span = max - min || 1;
       var pts = kgs.map(function (kg, i) {
@@ -260,7 +257,7 @@
       });
       var line = pts.map(function (p, i) { return (i ? "L" : "M") + p[0] + " " + p[1]; }).join(" ");
       $("rcWeightSpark").innerHTML = '<path class="area" d="' + line + ' L198 60 L2 60 Z"/><path class="line" d="' + line + '"/>' +
-        '<circle cx="' + pts[pts.length - 1][0] + '" cy="' + pts[pts.length - 1][1] + '" r="3.5"/>';
+        '<circle cx="' + pts[pts.length - 1][0] + '" cy="' + pts[pts.length - 1][1] + '" r="4"/>';
     } else {
       $("rcWeightVal").textContent = series.length ? kgFmt.format(series[0].kg) + " kg" : "–";
       $("rcWeightSub").textContent = "Log two weigh-ins to see a trend";
@@ -278,7 +275,7 @@
     $("rcBadgeVal").textContent = earned.length + " / " + BADGES.length;
     $("rcBadgeSub").textContent = earned.length ? "Latest: " + earned[earned.length - 1].name : "Earn your first one today";
     $("rcBadgeIcons").innerHTML = earned.slice(-4).map(function (b) {
-      return '<span data-tone="' + b.tone + '" title="' + b.name + '"><i data-lucide="' + b.icon + '"></i></span>';
+      return '<span data-tone="' + b.tone + '"><i data-lucide="' + b.icon + '"></i></span>';
     }).join("");
   }
 
@@ -286,7 +283,7 @@
     renderWeight(date);
     renderStreaks();
     renderResults();
-    FM.ui.icons();
+    if (window.lucide) window.lucide.createIcons();
   }
 
   /** Used when the theme changes: chart colors come from CSS variables. */
