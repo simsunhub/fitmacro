@@ -765,19 +765,27 @@ body::before {
   border-top: 1px solid var(--fm-border);
 }
 .food-thumb {
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: var(--fm-surface);
-  border: 1px solid var(--fm-border);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: var(--fm-surface-2);
+  color: var(--fm-text-2);
+  border: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.375rem;
-  line-height: 1;
   flex: none;
 }
-.food-thumb.sm { width: 30px; height: 30px; font-size: 1rem; }
+.food-thumb .lucide { width: 19px; height: 19px; stroke-width: 2; }
+.food-thumb.sm { width: 28px; height: 28px; border-radius: 8px; }
+.food-thumb.sm .lucide { width: 14px; height: 14px; stroke-width: 2; }
+.food-thumb.tone-peri { background: var(--fm-peri); color: var(--fm-protein); }
+.food-thumb.tone-mint { background: var(--fm-mint); color: var(--fm-carbs); }
+.food-thumb.tone-amber { background: var(--fm-amber); color: #d48806; }
+.food-thumb.tone-peach { background: var(--fm-peach); color: var(--fm-peach-ink); }
+.food-thumb.tone-sky { background: var(--fm-sky); color: var(--fm-water); }
+.food-thumb.tone-coral { background: var(--fm-coral); color: var(--fm-coral-ink); }
+[data-theme="dark"] .food-thumb.tone-amber { color: var(--fm-amber-ink); }
 .entry-name { font-weight: 600; overflow-wrap: anywhere; }
 .entry-sub { font-size: 0.8125rem; color: var(--fm-muted); }
 .entry-macros { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
@@ -850,7 +858,6 @@ mark { background: var(--fm-accent-soft); color: var(--fm-accent-ink); padding: 
   transition: background-color 150ms var(--fm-ease);
 }
 .preset:hover { background: var(--fm-surface-3); }
-.preset .food-thumb { background: var(--fm-surface-3); }
 .preset-name { font-weight: 600; font-size: 0.875rem; display: block; }
 .preset-sub { font-size: 0.75rem; color: var(--fm-muted); }
 .preset-kcal { font-size: 0.8125rem; font-weight: 600; color: var(--fm-text-2); }
@@ -907,7 +914,6 @@ mark { background: var(--fm-accent-soft); color: var(--fm-accent-ink); padding: 
   padding: 8px 0;
   border-top: 1px solid var(--fm-border);
 }
-.workout .food-thumb { width: 40px; height: 40px; font-size: 1.25rem; background: var(--fm-surface-3); }
 .workout-list .meal-empty { border-bottom: 0; }
 
 /* ---------- 10. Forms, modals, history, toast ---------- */
@@ -1199,7 +1205,8 @@ html.motion .fab-add.is-shown { animation: fm-float 4.5s ease-in-out 600ms infin
 }
 .fav-chip:hover { translate: 0 -2px; box-shadow: var(--fm-shadow); }
 .fav-add { display: inline-flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0 8px 0 0; color: var(--fm-text); text-align: left; border-radius: var(--fm-radius-pill); }
-.fav-add .food-thumb { width: 36px; height: 36px; font-size: 1.1rem; background: var(--fm-surface-2); }
+.fav-add .food-thumb { width: 34px; height: 34px; border-radius: 10px; }
+.fav-add .food-thumb .lucide { width: 16px; height: 16px; }
 .fav-add .preset-name { font-size: 0.8125rem; }
 .fav-remove.btn-icon { width: 28px; height: 28px; }
 .fav-remove .lucide { width: 14px; height: 14px; }

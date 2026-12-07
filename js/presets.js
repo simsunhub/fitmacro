@@ -14,18 +14,18 @@
   ];
 
   var FOODS = [
-    { id: "oats", emoji: "🥣", name: "Rolled oats", serving: "80 g dry", grams: 80, kcal: 303, protein: 10.5, carbs: 54, fat: 5.3 },
-    { id: "yogurt", emoji: "🥛", name: "Greek yogurt, 2%", serving: "170 g tub", grams: 170, kcal: 146, protein: 17, carbs: 7, fat: 4 },
-    { id: "banana", emoji: "🍌", name: "Banana", serving: "1 medium", grams: 118, kcal: 105, protein: 1.3, carbs: 27, fat: 0.4 },
-    { id: "eggs", emoji: "🥚", name: "Whole eggs", serving: "2 large", grams: 100, kcal: 143, protein: 12.6, carbs: 0.7, fat: 9.5 },
-    { id: "toast", emoji: "🍞", name: "Wholegrain toast", serving: "2 slices", grams: 70, kcal: 172, protein: 8.4, carbs: 29, fat: 2.4 },
-    { id: "chicken", emoji: "🍗", name: "Chicken breast, grilled", serving: "150 g", grams: 150, kcal: 248, protein: 46.5, carbs: 0, fat: 5.4 },
-    { id: "rice", emoji: "🍚", name: "White rice, cooked", serving: "200 g", grams: 200, kcal: 260, protein: 5.4, carbs: 56, fat: 0.6 },
-    { id: "salmon", emoji: "🐟", name: "Salmon fillet, baked", serving: "150 g", grams: 150, kcal: 309, protein: 33, carbs: 0, fat: 19 },
-    { id: "potato", emoji: "🍠", name: "Sweet potato, baked", serving: "150 g", grams: 150, kcal: 135, protein: 3, carbs: 31, fat: 0.2 },
-    { id: "broccoli", emoji: "🥦", name: "Broccoli, steamed", serving: "100 g", grams: 100, kcal: 35, protein: 2.4, carbs: 7, fat: 0.4 },
-    { id: "whey", emoji: "🥤", name: "Whey protein shake", serving: "1 scoop in water", grams: 30, kcal: 120, protein: 24, carbs: 3, fat: 1.5 },
-    { id: "almonds", emoji: "🥜", name: "Almonds", serving: "small handful", grams: 30, kcal: 174, protein: 6.4, carbs: 6.5, fat: 15 }
+    { id: "oats", icon: "wheat", tone: "amber", name: "Rolled oats", serving: "80 g dry", grams: 80, kcal: 303, protein: 10.5, carbs: 54, fat: 5.3 },
+    { id: "yogurt", icon: "cup-soda", tone: "peri", name: "Greek yogurt, 2%", serving: "170 g tub", grams: 170, kcal: 146, protein: 17, carbs: 7, fat: 4 },
+    { id: "banana", icon: "apple", tone: "mint", name: "Banana", serving: "1 medium", grams: 118, kcal: 105, protein: 1.3, carbs: 27, fat: 0.4 },
+    { id: "eggs", icon: "egg", tone: "amber", name: "Whole eggs", serving: "2 large", grams: 100, kcal: 143, protein: 12.6, carbs: 0.7, fat: 9.5 },
+    { id: "toast", icon: "sandwich", tone: "amber", name: "Wholegrain toast", serving: "2 slices", grams: 70, kcal: 172, protein: 8.4, carbs: 29, fat: 2.4 },
+    { id: "chicken", icon: "drumstick", tone: "peri", name: "Chicken breast, grilled", serving: "150 g", grams: 150, kcal: 248, protein: 46.5, carbs: 0, fat: 5.4 },
+    { id: "rice", icon: "utensils", tone: "mint", name: "White rice, cooked", serving: "200 g", grams: 200, kcal: 260, protein: 5.4, carbs: 56, fat: 0.6 },
+    { id: "salmon", icon: "fish", tone: "peri", name: "Salmon fillet, baked", serving: "150 g", grams: 150, kcal: 309, protein: 33, carbs: 0, fat: 19 },
+    { id: "potato", icon: "carrot", tone: "amber", name: "Sweet potato, baked", serving: "150 g", grams: 150, kcal: 135, protein: 3, carbs: 31, fat: 0.2 },
+    { id: "broccoli", icon: "salad", tone: "mint", name: "Broccoli, steamed", serving: "100 g", grams: 100, kcal: 35, protein: 2.4, carbs: 7, fat: 0.4 },
+    { id: "whey", icon: "cup-soda", tone: "peri", name: "Whey protein shake", serving: "1 scoop in water", grams: 30, kcal: 120, protein: 24, carbs: 3, fat: 1.5 },
+    { id: "almonds", icon: "nut", tone: "amber", name: "Almonds", serving: "small handful", grams: 30, kcal: 174, protein: 6.4, carbs: 6.5, fat: 15 }
   ];
 
   /** Six foods shown in the Quick add card; all of them appear in the modal. */
@@ -71,18 +71,17 @@
   ];
 
   /* --------------------------------------------------------------------
-     NEW in v2: exercise presets.
-     MET values from the 2011 Compendium of Physical Activities.
+     Exercise presets (MET values from 2011 Compendium of Physical Activities)
      -------------------------------------------------------------------- */
   var ACTIVITIES = [
-    { id: "strength", emoji: "🏋️", name: "Strength training", met: 5.0 },
-    { id: "run", emoji: "🏃", name: "Running, 10 km/h", met: 9.8 },
-    { id: "cycle", emoji: "🚴", name: "Cycling, moderate", met: 7.5 },
-    { id: "walk", emoji: "🚶", name: "Brisk walk", met: 4.3 },
-    { id: "hiit", emoji: "⚡", name: "HIIT circuit", met: 8.0 },
-    { id: "swim", emoji: "🏊", name: "Swimming laps", met: 7.0 },
-    { id: "yoga", emoji: "🧘", name: "Yoga", met: 2.5 },
-    { id: "other", emoji: "💪", name: "Other", met: 0 }
+    { id: "strength", icon: "dumbbell", tone: "coral", name: "Strength training", met: 5.0 },
+    { id: "run", icon: "footprints", tone: "peach", name: "Running, 10 km/h", met: 9.8 },
+    { id: "cycle", icon: "bike", tone: "sky", name: "Cycling, moderate", met: 7.5 },
+    { id: "walk", icon: "footprints", tone: "mint", name: "Brisk walk", met: 4.3 },
+    { id: "hiit", icon: "zap", tone: "amber", name: "HIIT circuit", met: 8.0 },
+    { id: "swim", icon: "waves", tone: "sky", name: "Swimming laps", met: 7.0 },
+    { id: "yoga", icon: "heart-pulse", tone: "peri", name: "Yoga", met: 2.5 },
+    { id: "other", icon: "activity", tone: "peach", name: "Other", met: 0 }
   ];
 
   /** Demo workouts, same day order as DEMO_DAYS: [activityId, minutes]. */
@@ -112,29 +111,37 @@
   var GLASS_ML = 250;
 
   /* --------------------------------------------------------------------
-     v3: food emoji. Presets carry their own; anything typed in gets one
-     from the first keyword it contains, or a plate as the fallback.
+     Unified Lucide icon + soft tint tone for foods.
      -------------------------------------------------------------------- */
-  var EMOJI_KEYWORDS = [
-    ["salad", "🥗"], ["soup", "🍲"], ["pasta", "🍝"], ["spaghetti", "🍝"], ["noodle", "🍜"], ["ramen", "🍜"],
-    ["pizza", "🍕"], ["burger", "🍔"], ["sandwich", "🥪"], ["wrap", "🌯"], ["burrito", "🌯"], ["taco", "🌮"],
-    ["sushi", "🍣"], ["salmon", "🐟"], ["tuna", "🐟"], ["fish", "🐟"], ["shrimp", "🍤"], ["steak", "🥩"],
-    ["beef", "🥩"], ["chicken", "🍗"], ["turkey", "🍗"], ["egg", "🥚"], ["omelet", "🍳"], ["pancake", "🥞"],
-    ["oat", "🥣"], ["cereal", "🥣"], ["porridge", "🥣"], ["granola", "🥣"], ["rice", "🍚"], ["bread", "🍞"],
-    ["toast", "🍞"], ["bagel", "🥯"], ["croissant", "🥐"], ["potato", "🥔"], ["fries", "🍟"], ["avocado", "🥑"],
-    ["broccoli", "🥦"], ["carrot", "🥕"], ["corn", "🌽"], ["tomato", "🍅"], ["apple", "🍎"], ["banana", "🍌"],
-    ["orange", "🍊"], ["berry", "🫐"], ["strawberr", "🍓"], ["grape", "🍇"], ["mango", "🥭"], ["cheese", "🧀"],
-    ["yogurt", "🥛"], ["yoghurt", "🥛"], ["milk", "🥛"], ["shake", "🥤"], ["smoothie", "🥤"], ["protein", "🥤"],
-    ["donut", "🍩"], ["chocolate", "🍫"], ["cookie", "🍪"], ["cake", "🍰"], ["ice cream", "🍨"],
-    ["coffee", "☕"], ["latte", "☕"], ["juice", "🧃"], ["almond", "🥜"], ["peanut", "🥜"], ["nut", "🥜"],
-    ["tea", "🍵"]
+  var ICON_KEYWORDS = [
+    ["salad", "salad", "mint"], ["soup", "soup", "peach"], ["pasta", "wheat", "amber"], ["spaghetti", "wheat", "amber"],
+    ["noodle", "wheat", "amber"], ["ramen", "soup", "peach"], ["pizza", "pizza", "peach"], ["burger", "sandwich", "peach"],
+    ["sandwich", "sandwich", "amber"], ["wrap", "sandwich", "amber"], ["burrito", "sandwich", "amber"], ["taco", "sandwich", "amber"],
+    ["sushi", "fish", "peri"], ["salmon", "fish", "peri"], ["tuna", "fish", "peri"], ["fish", "fish", "peri"], ["shrimp", "fish", "peri"],
+    ["steak", "beef", "coral"], ["beef", "beef", "coral"], ["chicken", "drumstick", "peri"], ["turkey", "drumstick", "peri"],
+    ["egg", "egg", "amber"], ["omelet", "egg", "amber"], ["pancake", "wheat", "amber"], ["oat", "wheat", "amber"],
+    ["cereal", "wheat", "amber"], ["porridge", "wheat", "amber"], ["granola", "wheat", "amber"], ["rice", "utensils", "mint"],
+    ["bread", "sandwich", "amber"], ["toast", "sandwich", "amber"], ["bagel", "sandwich", "amber"], ["croissant", "sandwich", "amber"],
+    ["potato", "carrot", "amber"], ["fries", "carrot", "amber"], ["avocado", "salad", "mint"], ["broccoli", "salad", "mint"],
+    ["carrot", "carrot", "peach"], ["corn", "wheat", "amber"], ["tomato", "apple", "coral"], ["apple", "apple", "mint"],
+    ["banana", "apple", "mint"], ["orange", "apple", "peach"], ["berry", "apple", "peri"], ["strawberr", "apple", "coral"],
+    ["grape", "apple", "peri"], ["mango", "apple", "amber"], ["cheese", "utensils", "amber"], ["yogurt", "cup-soda", "peri"],
+    ["yoghurt", "cup-soda", "peri"], ["milk", "cup-soda", "sky"], ["shake", "cup-soda", "peri"], ["smoothie", "cup-soda", "mint"],
+    ["protein", "cup-soda", "peri"], ["donut", "cookie", "peach"], ["chocolate", "cookie", "amber"], ["cookie", "cookie", "amber"],
+    ["cake", "cookie", "peach"], ["ice cream", "cookie", "sky"], ["coffee", "coffee", "amber"], ["latte", "coffee", "amber"],
+    ["juice", "cup-soda", "peach"], ["almond", "nut", "amber"], ["peanut", "nut", "amber"], ["nut", "nut", "amber"],
+    ["tea", "coffee", "mint"]
   ];
 
-  function emojiFor(name) {
+  function iconMetaFor(name) {
     var n = String(name || "").toLowerCase();
-    for (var i = 0; i < FOODS.length; i++) if (FOODS[i].name.toLowerCase() === n) return FOODS[i].emoji;
-    for (var j = 0; j < EMOJI_KEYWORDS.length; j++) if (n.indexOf(EMOJI_KEYWORDS[j][0]) !== -1) return EMOJI_KEYWORDS[j][1];
-    return "🍽️";
+    for (var i = 0; i < FOODS.length; i++) {
+      if (FOODS[i].name.toLowerCase() === n) return { icon: FOODS[i].icon, tone: FOODS[i].tone };
+    }
+    for (var j = 0; j < ICON_KEYWORDS.length; j++) {
+      if (n.indexOf(ICON_KEYWORDS[j][0]) !== -1) return { icon: ICON_KEYWORDS[j][1], tone: ICON_KEYWORDS[j][2] };
+    }
+    return { icon: "utensils", tone: "peach" };
   }
 
   function activity(id) {
@@ -169,7 +176,7 @@
     GLASS_ML: GLASS_ML,
     food: food,
     activity: activity,
-    emojiFor: emojiFor,
+    iconMetaFor: iconMetaFor,
     mealForNow: mealForNow
   };
 })(window.FitMacro = window.FitMacro || {});
