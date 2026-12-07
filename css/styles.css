@@ -1444,3 +1444,33 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
   .rc-badges .lucide { width: 13px; height: 13px; }
 }
 [data-theme="dark"] .result-card { border-color: #2a2a2e; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4), 0 24px 60px rgba(0, 0, 0, 0.55); }
+
+/* v5.3: real photos behind the result cards (Unsplash), with a dark fade at
+   the bottom so the numbers stay readable. If a photo can't load it removes
+   itself and the gradient card underneath shows instead. */
+.result-card > * { position: relative; z-index: 1; }
+.result-card > .rc-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 25%;
+  transition: scale 600ms var(--fm-ease);
+}
+.result-card:has(.rc-photo)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15) 0%, rgba(0, 0, 0, 0) 30%, rgba(0, 0, 0, 0.55) 62%, rgba(0, 0, 0, 0.88) 100%);
+  pointer-events: none;
+}
+.result-card:has(.rc-photo)::before { display: none; }
+.result-card:hover > .rc-photo { scale: 1.05; }
+.rc-left .rc-photo { object-position: 45% 20%; }
+.rc-right .rc-photo { object-position: 60% 35%; }
+.rc-value, .rc-sub, .rc-kicker { text-shadow: 0 1px 12px rgba(0, 0, 0, 0.35); }
+.results-credit { text-align: center; margin: 12px 0 0; font-size: 0.75rem; color: var(--fm-muted); }
+.results-credit a { color: inherit; }

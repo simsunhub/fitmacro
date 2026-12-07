@@ -24,7 +24,7 @@
 
   <!-- Bootstrap 5 (CDN) + our styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=5.2">
+  <link rel="stylesheet" href="css/styles.css?v=5.3">
 </head>
 <body>
 
@@ -362,6 +362,7 @@
       </div>
       <div class="result-fan" id="resultFan">
         <article class="result-card rc-left" aria-labelledby="rcWeightVal">
+          <img class="rc-photo" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Woman holding battle ropes in a gym" loading="lazy" decoding="async" onerror="this.remove()">
           <span class="rc-icon" aria-hidden="true"><i data-lucide="scale"></i></span>
           <p class="rc-kicker">Weight</p>
           <p class="rc-value" id="rcWeightVal">–</p>
@@ -369,6 +370,7 @@
           <svg class="rc-spark" id="rcWeightSpark" viewBox="0 0 200 60" preserveAspectRatio="none" aria-hidden="true"></svg>
         </article>
         <article class="result-card rc-mid" aria-labelledby="rcStreakVal">
+          <img class="rc-photo" src="https://images.unsplash.com/photo-1577221084712-45b0445d2b00?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Man in a hoodie showing his training results" loading="lazy" decoding="async" onerror="this.remove()">
           <span class="rc-icon" aria-hidden="true"><i data-lucide="flame"></i></span>
           <p class="rc-kicker">Logging streak</p>
           <p class="rc-value" id="rcStreakVal">0 days</p>
@@ -376,6 +378,7 @@
           <div class="rc-dots" id="rcStreakDots" aria-hidden="true"></div>
         </article>
         <article class="result-card rc-right" aria-labelledby="rcBadgeVal">
+          <img class="rc-photo" src="https://images.unsplash.com/photo-1772450014622-1c209d012c2e?auto=format&amp;fit=crop&amp;w=700&amp;q=75" alt="Woman lifting a barbell in a gym" loading="lazy" decoding="async" onerror="this.remove()">
           <span class="rc-icon" aria-hidden="true"><i data-lucide="award"></i></span>
           <p class="rc-kicker">Badges</p>
           <p class="rc-value" id="rcBadgeVal">0 / 9</p>
@@ -384,6 +387,7 @@
         </article>
         <a class="btn btn-dark-pill btn-lg-pill result-cta" href="#progress">See your progress</a>
       </div>
+      <p class="results-credit">Photos from <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a>. The numbers on the cards are yours.</p>
     </section>
 
     <!-- ================= v5. Progress: weight, streaks, badges (js/progress.js) ================= -->
@@ -849,18 +853,18 @@
 
   <!-- App modules. Plain scripts (not ES modules) so index.html works when opened
        straight from disk via file://. Each file adds one namespace to window.FitMacro. -->
-  <script src="js/nutrition.js?v=5.2"></script>
-  <script src="js/presets.js?v=5.2"></script>
-  <script src="js/store.js?v=5.2"></script>
-  <script src="js/charts.js?v=5.2"></script>
-  <script src="js/ui.js?v=5.2"></script>
+  <script src="js/nutrition.js?v=5.3"></script>
+  <script src="js/presets.js?v=5.3"></script>
+  <script src="js/store.js?v=5.3"></script>
+  <script src="js/charts.js?v=5.3"></script>
+  <script src="js/ui.js?v=5.3"></script>
   <!-- NEW in v2: one file per feature -->
-  <script src="js/water.js?v=5.2"></script>
-  <script src="js/exercise.js?v=5.2"></script>
-  <script src="js/history.js?v=5.2"></script>
-  <script src="js/progress.js?v=5.2"></script>
-  <script src="js/app.js?v=5.2"></script>
+  <script src="js/water.js?v=5.3"></script>
+  <script src="js/exercise.js?v=5.3"></script>
+  <script src="js/history.js?v=5.3"></script>
+  <script src="js/progress.js?v=5.3"></script>
+  <script src="js/app.js?v=5.3"></script>
   <!-- v4.3: scroll reveal, hero entrance, nav shadow -->
-  <script src="js/motion.js?v=5.2"></script>
+  <script src="js/motion.js?v=5.3"></script>
 </body>
 </html>
