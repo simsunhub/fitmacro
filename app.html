@@ -24,14 +24,13 @@
 
   <!-- Bootstrap 5 (CDN) + our styles -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
-  <link rel="stylesheet" href="css/styles.css?v=6.1">
+  <link rel="stylesheet" href="css/styles.css?v=6.4">
   <script src="js/auth.js?v=6.0"></script>
   <script>if (window.FitMacro && FitMacro.auth) FitMacro.auth.requireAuth();</script>
 </head>
-<body>
+<body class="app-shell">
 
-  <!-- ================= Navigation =================
-       App tile + name on the left, section links in the center, dark pill on the right -->
+  <!-- ================= Navigation ================= -->
   <header>
     <nav class="navbar fm-nav" aria-label="Main">
       <div class="container-fluid flex-nowrap">
@@ -39,14 +38,13 @@
           <span class="app-tile app-tile-sm" aria-hidden="true"><i data-lucide="flame"></i></span>FitMacro
         </a>
 
-        <div class="nav-links d-none d-lg-flex mx-auto">
-          <a href="#summary">Today</a>
-          <a href="#log">Meals</a>
-          <a href="#move">Workouts</a>
-          <a href="#move">Water</a>
-          <a href="#progress">Progress</a>
-          <a href="#faq">FAQ</a>
-          <button type="button" data-action="history">History</button>
+        <div class="app-tabs d-none d-lg-flex mx-auto" role="tablist" aria-label="Dashboard sections">
+          <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-tab="today"><i data-lucide="layout-dashboard"></i>Today</button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="meals"><i data-lucide="utensils"></i>Meals</button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="move"><i data-lucide="activity"></i>Move &amp; Water</button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="progress"><i data-lucide="trending-up"></i>Progress</button>
+          <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="faq"><i data-lucide="help-circle"></i>FAQ</button>
+          <button type="button" class="app-tab" data-action="history"><i data-lucide="calendar-days"></i>History</button>
         </div>
 
         <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0">
@@ -86,31 +84,36 @@
     </nav>
   </header>
 
-  <main id="top">
+  <!-- Mobile pill tabs -->
+  <div class="mobile-tabs d-lg-none" role="tablist" aria-label="Dashboard sections">
+    <button type="button" class="app-tab is-active" role="tab" aria-selected="true" data-tab="today"><i data-lucide="layout-dashboard"></i>Today</button>
+    <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="meals"><i data-lucide="utensils"></i>Meals</button>
+    <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="move"><i data-lucide="activity"></i>Move &amp; Water</button>
+    <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="progress"><i data-lucide="trending-up"></i>Progress</button>
+    <button type="button" class="app-tab" role="tab" aria-selected="false" data-tab="faq"><i data-lucide="help-circle"></i>FAQ</button>
+  </div>
 
-    <!-- ================= Hero =================
-         App tile, status chip, big headline, two actions, and floating macro
-         tiles that show today's real numbers (rendered by ui.js) -->
-    <section class="hero">
-      <span class="app-tile app-tile-lg" aria-hidden="true"><i data-lucide="flame"></i></span>
-      <div class="hero-chips" id="heroChips" aria-live="polite"></div>
-      <h1><span id="heroDay">Today's</span> <span class="hl">calories</span>, counted</h1>
-      <p id="heroSub">Log meals, workouts and water, and see what is left for the day.</p>
-      <div class="hero-actions">
-        <button class="btn btn-dark-pill btn-lg-pill" type="button" id="heroAdd"><i data-lucide="plus"></i>Log food</button>
-        <button class="btn btn-quiet btn-lg-pill" type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel"><i data-lucide="user-round"></i>Profile &amp; targets</button>
-      </div>
-      <div class="macro-tiles" id="macroTiles" aria-label="Today's totals"><!-- rendered by ui.js --></div>
-    </section>
+  <main id="top" class="app-main">
 
-    <!-- ================= 1. Track your day =================
-         Four grey feature cards, each with a white widget on top and a title
-         + description underneath -->
-    <section class="block" id="summary" aria-labelledby="summaryTitle">
-      <div class="block-head">
-        <h2 id="summaryTitle">Track your day</h2>
-        <p>Your target comes from your profile. Every meal, workout and glass of water updates it straight away.</p>
-      </div>
+    <!-- ================= VIEW 1: Today ================= -->
+    <div class="app-view is-active" data-view="today">
+      <section class="dash-head">
+        <div class="dash-head-top">
+          <div>
+            <div class="hero-chips dash-chips" id="heroChips" aria-live="polite"></div>
+            <h1 class="dash-title">Hello, <span id="dashUserName">there</span> · <span id="heroDay" class="hl">Today’s</span> overview</h1>
+            <p class="dash-sub" id="heroSub">Log meals, workouts and water, and see what is left for the day.</p>
+          </div>
+          <div class="dash-actions">
+            <button class="btn btn-dark-pill" type="button" id="heroAdd"><i data-lucide="plus"></i>Log food</button>
+            <button class="btn btn-quiet" type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel"><i data-lucide="user-round"></i>Profile &amp; targets</button>
+          </div>
+        </div>
+        <div class="macro-tiles dash-macro-tiles" id="macroTiles" aria-label="Today's totals"><!-- rendered by ui.js --></div>
+      </section>
+
+      <section class="block app-block" id="summary" aria-labelledby="summaryTitle">
+        <h2 class="visually-hidden" id="summaryTitle">Track your day</h2>
 
       <div class="row g-3">
         <!-- Calorie intake + week strip (date switcher) -->
@@ -232,9 +235,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- ================= 2. Log every bite =================
-         Food log (search, filter, edit, delete) with a quick add card below it -->
+    <!-- ================= VIEW 2: Meals ================= -->
+    <div class="app-view" data-view="meals" hidden>
     <section class="block" id="log" aria-labelledby="logTitle">
       <div class="block-head">
         <h2 id="logTitle">Log every bite</h2>
@@ -300,8 +304,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- ================= 3. Move and hydrate ================= -->
+    <!-- ================= VIEW 3: Move & Water ================= -->
+    <div class="app-view" data-view="move" hidden>
     <section class="block" id="move" aria-labelledby="moveTitle">
       <div class="block-head">
         <h2 id="moveTitle">Move and hydrate</h2>
@@ -360,30 +366,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- ================= Results: three clean fanned photo cards ================= -->
-    <section class="block results" id="results" aria-labelledby="resultsTitle">
-      <div class="block-head">
-        <h2 id="resultsTitle">People who got results.</h2>
-        <p>Real people. Real data. Real progress. Simple, consistent tracking makes every goal measurable.</p>
-      </div>
-      <div class="result-fan" id="resultFan">
-        <figure class="result-card rc-left">
-          <img class="rc-photo" src="https://images.unsplash.com/photo-1548690312-e3b507d8c110?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Woman holding battle ropes in a gym" loading="lazy" decoding="async">
-        </figure>
-        <figure class="result-card rc-mid">
-          <img class="rc-photo" src="https://images.unsplash.com/photo-1577221084712-45b0445d2b00?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Man showing his training results" loading="lazy" decoding="async">
-        </figure>
-        <figure class="result-card rc-right">
-          <img class="rc-photo" src="https://images.unsplash.com/photo-1772450014622-1c209d012c2e?auto=format&amp;fit=crop&amp;w=700&amp;q=80" alt="Woman lifting a barbell in a gym" loading="lazy" decoding="async">
-        </figure>
-      </div>
-      <div class="results-action">
-        <a class="btn btn-dark-pill btn-lg-pill" href="#progress">See your progress</a>
-      </div>
-    </section>
-
-    <!-- ================= v5. Progress: weight, streaks, badges (js/progress.js) ================= -->
+    <!-- ================= VIEW 4: Progress ================= -->
+    <div class="app-view" data-view="progress" hidden>
     <section class="block" id="progress" aria-labelledby="progressTitle">
       <div class="block-head">
         <h2 id="progressTitle">Watch your progress</h2>
@@ -450,8 +436,10 @@
         </div>
       </div>
     </section>
+    </div>
 
-    <!-- ================= 4. FAQ (Bootstrap accordion) ================= -->
+    <!-- ================= VIEW 5: FAQ ================= -->
+    <div class="app-view" data-view="faq" hidden>
     <section class="block block-narrow" id="faq" aria-labelledby="faqTitle">
       <div class="block-head">
         <h2 id="faqTitle">Questions about the numbers</h2>
@@ -487,7 +475,7 @@
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">Where is my data saved?</button>
           </h3>
           <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Everything is saved in this browser's localStorage, one entry per date (YYYY-MM-DD). Nothing is sent to a server, so your log stays on this device and in this browser only.</div>
+            <div class="accordion-body">Everything is saved in this browser's localStorage under your account key, one entry per date (YYYY-MM-DD). Nothing is sent to a server, so your log stays on this device and in this browser only.</div>
           </div>
         </div>
         <div class="accordion-item">
@@ -495,46 +483,18 @@
             <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false" aria-controls="faq5">How do I start over?</button>
           </h3>
           <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqList">
-            <div class="accordion-body">Use the menu (three dots) at the top. Reset demo data brings back the sample week. Reset all data deletes everything and starts you with an empty log. Both ask you to confirm first.</div>
+            <div class="accordion-body">Use your account menu at the top right. Load demo week brings back the sample week. Reset all data deletes everything and starts you with an empty log. Both ask you to confirm first.</div>
           </div>
         </div>
       </div>
     </section>
+    </div>
   </main>
 
-  <!-- ================= Footer: links + giant wordmark ================= -->
-  <footer class="site-footer">
-    <div class="footer-inner">
-      <div class="row g-4">
-        <div class="col-12 col-md-5">
-          <span class="app-tile app-tile-md" aria-hidden="true"><i data-lucide="flame"></i></span>
-          <p class="footer-name">FitMacro</p>
-          <p class="footer-tag">Calories and macros, one day at a time</p>
-        </div>
-        <nav class="col-6 col-md-3" aria-label="Sections">
-          <p class="footer-col-title">Sections</p>
-          <a href="#summary" class="is-current">Today</a>
-          <a href="#log">Meals</a>
-          <a href="#move">Workouts &amp; water</a>
-          <a href="#results">Results</a>
-          <a href="#progress">Progress</a>
-          <a href="#faq">FAQ</a>
-        </nav>
-        <div class="col-6 col-md-4">
-          <p class="footer-col-title">Your data</p>
-          <button type="button" data-bs-toggle="offcanvas" data-bs-target="#profilePanel">Profile &amp; targets</button>
-          <button type="button" data-action="history">History</button>
-          <button type="button" data-action="reset-demo">Reset demo data</button>
-          <button type="button" data-action="reset-all">Reset all data</button>
-        </div>
-      </div>
-      <p class="footer-word" aria-hidden="true">Eat with intent</p>
-      <div class="footer-bottom">
-        <span>© 2026 FitMacro · Web Technologies course project</span>
-        <span>Bootstrap 5 · Chart.js · Lucide</span>
-      </div>
-    </div>
-    <span class="footer-flame" aria-hidden="true"><i data-lucide="flame"></i></span>
+  <!-- ================= Compact app footer ================= -->
+  <footer class="app-footer">
+    <span>© 2026 FitMacro · Web Technologies course project</span>
+    <span>HTML5 · CSS3 · Bootstrap 5 · Chart.js</span>
   </footer>
 
   <!-- ================= Profile offcanvas ================= -->
@@ -856,7 +816,7 @@
   <script src="js/exercise.js?v=6.0"></script>
   <script src="js/history.js?v=6.0"></script>
   <script src="js/progress.js?v=6.0"></script>
-  <script src="js/app.js?v=6.0"></script>
+  <script src="js/app.js?v=6.4"></script>
   <!-- v4.3: scroll reveal, hero entrance, nav shadow -->
   <script src="js/motion.js?v=6.0"></script>
 </body>

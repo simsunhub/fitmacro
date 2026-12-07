@@ -450,9 +450,42 @@
       });
     });
 
+    // Dashboard tab navigation (Today / Meals / Move & Water / Progress / FAQ)
+    document.querySelectorAll("[data-tab]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchTab(btn.dataset.tab);
+      });
+    });
+
     // Default quick-add meal follows the time of day
     var q = document.querySelector('input[name="quickMeal"][value="' + FM.presets.mealForNow() + '"]');
     if (q) q.checked = true;
+  }
+
+  function switchTab(tab, skipScroll) {
+    var views = document.querySelectorAll("[data-view]");
+    if (!views.length) return;
+    var valid = Array.prototype.some.call(views, function (v) { return v.dataset.view === tab; });
+    var target = valid ? tab : "today";
+
+    views.forEach(function (v) {
+      var active = v.dataset.view === target;
+      v.hidden = !active;
+      v.classList.toggle("is-active", active);
+      if (active) {
+        v.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("is-in"); });
+      }
+    });
+    document.querySelectorAll("[data-tab]").forEach(function (b) {
+      var active = b.dataset.tab === target;
+      b.classList.toggle("is-active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+
+    try { history.replaceState(null, "", "#" + target); } catch (e) {}
+    if (!skipScroll) window.scrollTo({ top: 0, behavior: "smooth" });
+    // Re-render so Chart.js canvases inside newly shown tabs size cleanly
+    requestAnimationFrame(function () { render(); });
   }
 
   function syncAccountUI() {
@@ -461,6 +494,7 @@
     if ($("userName")) $("userName").textContent = u.name;
     if ($("userEmail")) $("userEmail").textContent = u.email;
     if ($("userInitials")) $("userInitials").textContent = FM.auth.initials(u.name);
+    if ($("dashUserName")) $("dashUserName").textContent = u.name.split(/\s+/)[0] || u.name;
   }
 
   function start() {
@@ -487,6 +521,9 @@
     FM.progress.init(context);  // v5
     syncThemeButton();
     render();
+
+    var hashTab = (window.location.hash || "").replace("#", "");
+    switchTab(hashTab || "today", true);
 
     if (state.migratedFrom === 1) {
       delete state.migratedFrom;
