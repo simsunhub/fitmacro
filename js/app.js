@@ -215,7 +215,7 @@
     $("themeToggle").setAttribute("aria-pressed", String(dark));
     $("themeToggle").setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", dark ? "#0c0c0d" : "#ffffff");
+    if (meta) meta.setAttribute("content", dark ? "#161513" : "#f7f4ee");
   }
   function toggleTheme() {
     var root = document.documentElement;

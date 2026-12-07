@@ -36,10 +36,10 @@
       var sub = w.minutes + " min" + (act.id !== "other" && act.name !== w.name ? " · " + act.name : "");
       return (
         '<div class="workout" data-id="' + w.id + '">' +
-          '<span class="food-thumb" aria-hidden="true">' + act.emoji + "</span>" +
+          '<span class="food-thumb" aria-hidden="true"><i data-lucide="' + act.icon + '"></i></span>' +
           '<div class="min-w-0"><div class="entry-name">' + name + "</div>" +
-          '<div class="entry-sub">' + FM.ui.escapeHtml(sub) + "</div></div>" +
-          '<div class="entry-kcal">' + fmt.format(w.kcal) + " kcal</div>" +
+          '<div class="entry-sub mono">' + FM.ui.escapeHtml(sub) + "</div></div>" +
+          '<div class="entry-kcal num">' + fmt.format(w.kcal) + " <small>kcal</small></div>" +
           '<div class="entry-actions">' +
             '<button type="button" class="btn btn-ghost btn-icon" data-action="edit-workout" aria-label="Edit ' + name + '"><i data-lucide="pencil"></i></button>' +
             '<button type="button" class="btn btn-ghost btn-icon btn-danger-hover" data-action="delete-workout" aria-label="Delete ' + name + '"><i data-lucide="trash-2"></i></button>' +

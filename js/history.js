@@ -48,7 +48,7 @@
         "<td>" + g(t.kcal) + "</td>" +
         "<td>" + (burned ? g(burned) : "–") + "</td>" +
         "<td>" + g(t.kcal - burned) + "</td>" +
-        '<td><span class="pill vs" data-state="' + state + '">' + vs + "</span></td>" +
+        '<td><span class="tag vs" data-state="' + state + '">' + vs + "</span></td>" +
         "<td>" + g(t.protein) + "</td>" +
         "<td>" + g(t.carbs) + "</td>" +
         "<td>" + g(t.fat) + "</td>" +
