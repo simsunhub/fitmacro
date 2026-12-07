@@ -73,11 +73,17 @@
     var user = FM.auth.currentUser();
     var guest = $("navGuest");
     var authed = $("navAuthed");
+    var heroGuest = $("heroGuestActions");
+    var heroAuthed = $("heroAuthedActions");
     if (guest) { guest.hidden = !!user; guest.classList.toggle("d-none", !!user); }
     if (authed) { authed.hidden = !user; authed.classList.toggle("d-none", !user); }
+    if (heroGuest) { heroGuest.hidden = !!user; heroGuest.classList.toggle("d-none", !!user); }
+    if (heroAuthed) { heroAuthed.hidden = !user; heroAuthed.classList.toggle("d-none", !user); }
     if (user && $("landingUserInitials")) {
       $("landingUserInitials").textContent = FM.auth.initials(user.name);
     }
+    var resCta = $("resultsCta");
+    if (resCta) resCta.textContent = user ? "Open tracker" : "Start your log";
   }
 
   function bind() {

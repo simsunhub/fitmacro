@@ -79,9 +79,12 @@
       </div>
       <h1>Your daily <span class="hl">calories</span>, counted</h1>
       <p>Log meals, macros, workouts, water and weight in one calm dashboard. Create an account to save your own targets and daily history.</p>
-      <div class="hero-actions">
+      <div class="hero-actions" id="heroGuestActions">
         <button class="btn btn-dark-pill btn-lg-pill" type="button" data-auth="signup"><i data-lucide="user-plus"></i>Get started free</button>
         <button class="btn btn-quiet btn-lg-pill" type="button" data-demo-login><i data-lucide="play"></i>Try demo account</button>
+      </div>
+      <div class="hero-actions d-none" id="heroAuthedActions" hidden>
+        <a class="btn btn-dark-pill btn-lg-pill" href="app.html"><i data-lucide="arrow-right"></i>Open tracker</a>
       </div>
       <div class="macro-tiles" aria-label="Sample daily targets">
         <div class="macro-tile">
@@ -303,7 +306,7 @@
         </figure>
       </div>
       <div class="results-action">
-        <button class="btn btn-dark-pill btn-lg-pill" type="button" data-auth="signup">Start your log</button>
+        <button class="btn btn-dark-pill btn-lg-pill" type="button" id="resultsCta" data-auth="signup">Start your log</button>
       </div>
     </section>
 
@@ -450,7 +453,7 @@
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
   <script src="js/auth.js?v=6.0"></script>
-  <script src="js/landing.js?v=6.2"></script>
+  <script src="js/landing.js?v=6.3"></script>
   <script src="js/motion.js?v=6.0"></script>
 </body>
 </html>
