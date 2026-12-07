@@ -105,6 +105,7 @@
 
 /* ---------- 3. Base + layout ---------- */
 html, body { background: var(--fm-bg); }
+[hidden] { display: none !important; }
 /* Form controls and buttons don't inherit the font in every browser */
 input, select, textarea, button, .btn, .form-control, .form-select,
 .dropdown-menu, .modal, .offcanvas, .toast, .tooltip, .popover { font-family: var(--fm-font); }

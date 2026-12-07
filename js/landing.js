@@ -73,8 +73,8 @@
     var user = FM.auth.currentUser();
     var guest = $("navGuest");
     var authed = $("navAuthed");
-    if (guest) guest.hidden = !!user;
-    if (authed) authed.hidden = !user;
+    if (guest) { guest.hidden = !!user; guest.classList.toggle("d-none", !!user); }
+    if (authed) { authed.hidden = !user; authed.classList.toggle("d-none", !user); }
     if (user && $("landingUserInitials")) {
       $("landingUserInitials").textContent = FM.auth.initials(user.name);
     }
