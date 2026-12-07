@@ -1335,8 +1335,8 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
   height: 368px;
   flex: none;
   margin: 0;
-  border: 7px solid #ffffff;
-  border-radius: 28px;
+  border: 3px solid #ffffff;
+  border-radius: 26px;
   overflow: hidden;
   background: var(--fm-surface-2);
   box-shadow: 0 2px 6px rgba(17, 17, 17, 0.08), 0 20px 50px rgba(17, 17, 17, 0.16);
@@ -1401,12 +1401,12 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 }
 
 @media (max-width: 991.98px) {
-  .result-card { width: 232px; height: 308px; border-width: 6px; border-radius: 24px; }
+  .result-card { width: 232px; height: 308px; border-width: 3px; border-radius: 22px; }
   .rc-mid { height: 320px; }
 }
 @media (max-width: 767.98px) {
   .result-fan { padding: 12px 0 24px; }
-  .result-card { width: 132px; height: 184px; border-width: 4px; border-radius: 18px; }
+  .result-card { width: 132px; height: 184px; border-width: 2px; border-radius: 16px; }
   .rc-mid { height: 196px; }
   .rc-left { transform: translate(0, 14px) rotate(-8deg); margin-right: -24px; }
   .rc-right { transform: translate(0, 14px) rotate(8deg); margin-left: -24px; }
