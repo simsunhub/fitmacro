@@ -153,15 +153,16 @@
       '<span class="status-pill status-chip" data-state="' + state + '"><i data-lucide="' + statusIcon + '"></i>' + STATUS_TEXT[state] + "</span>" +
       '<span class="pill pill-peach"><i data-lucide="flame"></i>' + fmt.format(eaten) + " kcal eaten</span>";
 
-    // v4: floating pastel tiles with today's protein, carbs, fat and water
+    // v4: floating pastel tiles with today's protein, carbs, fat and water (3D Fluent icons)
+    var base = FM.presets.FLUENT_BASE;
     var tiles = [
-      { cls: "protein", icon: "drumstick", value: g(totals.protein) + "g", label: "Protein" },
-      { cls: "carbs", icon: "wheat", value: g(totals.carbs) + "g", label: "Carbs" },
-      { cls: "fat", icon: "droplet", value: g(totals.fat) + "g", label: "Fat" },
-      { cls: "water", icon: "glass-water", value: FM.water.litres(FM.store.waterFor(currentDate)) + " L", label: "Water" }
+      { cls: "protein", img: base + "Poultry%20leg/3D/poultry_leg_3d.png", value: g(totals.protein) + "g", label: "Protein" },
+      { cls: "carbs", img: base + "Sheaf%20of%20rice/3D/sheaf_of_rice_3d.png", value: g(totals.carbs) + "g", label: "Carbs" },
+      { cls: "fat", img: base + "Avocado/3D/avocado_3d.png", value: g(totals.fat) + "g", label: "Fat" },
+      { cls: "water", img: base + "Droplet/3D/droplet_3d.png", value: FM.water.litres(FM.store.waterFor(currentDate)) + " L", label: "Water" }
     ];
     $("macroTiles").innerHTML = tiles.map(function (x) {
-      return '<div class="macro-tile"><span class="tile-icon tile-' + x.cls + '"><i data-lucide="' + x.icon + '"></i></span>' +
+      return '<div class="macro-tile"><span class="tile-icon tile-' + x.cls + '"><img class="icon-3d" src="' + x.img + '" alt="" loading="lazy" decoding="async"></span>' +
         "<span><b>" + x.value + '</b><span class="lbl">' + x.label + "</span></span></div>";
     }).join("");
 
@@ -219,7 +220,12 @@
     // runs from the middle of that segment on the ring to the label.
     // Geometry (px from the donut centre) must match .donut-wrap in styles.css.
     var R = 90, RING = R * (1 + 0.74) / 2, GAP = 22, MIN_DY = 50, MAX_Y = 115;
-    var icons_ = { protein: "drumstick", carbs: "wheat", fat: "droplet" };
+    var base = FM.presets.FLUENT_BASE;
+    var imgs = {
+      protein: base + "Poultry%20leg/3D/poultry_leg_3d.png",
+      carbs: base + "Sheaf%20of%20rice/3D/sheaf_of_rice_3d.png",
+      fat: base + "Avocado/3D/avocado_3d.png"
+    };
     var acc = 0;
     var spots = MACROS.map(function (m) {
       var frac = sum > 0 ? kcal[m.id] / sum : 1 / 3;
@@ -245,7 +251,7 @@
       var share = sum > 0 ? Math.round((kcal[m.id] / sum) * 100) + "%" : "0%";
       return (
         '<div class="callout callout-' + m.id + " is-" + p.side + '" style="--y:' + p.labelY.toFixed(1) + 'px">' +
-          '<span class="pill pill-outline"><span class="callout-thumb tile-' + m.id + '"><i data-lucide="' + icons_[m.id] + '"></i></span>' +
+          '<span class="pill pill-outline"><span class="callout-thumb tile-' + m.id + '"><img class="icon-3d" src="' + imgs[m.id] + '" alt="" loading="lazy" decoding="async"></span>' +
           '<span class="callout-text"><b>' + g(totals[m.id]) + " g</b><small>" + m.label + " · " + share + "</small></span></span>" +
         "</div>"
       );

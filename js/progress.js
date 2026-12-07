@@ -81,16 +81,17 @@
   }
 
   var BADGES = [
-    { id: "first", icon: "sparkles", tone: "peach", name: "First bite", desc: "Log your first food", test: function (s) { return s.foods >= 1; } },
-    { id: "streak3", icon: "flame", tone: "peach", name: "On a roll", desc: "3-day logging streak", test: function (s) { return s.best >= 3; } },
-    { id: "streak7", icon: "calendar-check", tone: "peach", name: "Full week", desc: "7-day logging streak", test: function (s) { return s.best >= 7; } },
-    { id: "streak30", icon: "crown", tone: "amber", name: "Habit made", desc: "30-day logging streak", test: function (s) { return s.best >= 30; } },
-    { id: "target", icon: "target", tone: "mint", name: "Bullseye", desc: "5 days within 10% of budget", test: function (s) { return s.onTarget >= 5; } },
-    { id: "protein", icon: "beef", tone: "peri", name: "Protein pro", desc: "Hit protein on 3 days", test: function (s) { return s.proteinDays >= 3; } },
-    { id: "water", icon: "glass-water", tone: "sky", name: "Hydrated", desc: "Reach your water target", test: function (s) { return s.hydrated >= 1; } },
-    { id: "active", icon: "dumbbell", tone: "coral", name: "Mover", desc: "Log 5 workouts", test: function (s) { return s.workouts >= 5; } },
-    { id: "weigh", icon: "scale", tone: "mint", name: "Check-in", desc: "Log 5 weigh-ins", test: function (s) { return s.weighIns >= 5; } }
+    { id: "first", img: "Sparkles/3D/sparkles_3d.png", tone: "peach", name: "First bite", desc: "Log your first food", test: function (s) { return s.foods >= 1; } },
+    { id: "streak3", img: "Fire/3D/fire_3d.png", tone: "peach", name: "On a roll", desc: "3-day logging streak", test: function (s) { return s.best >= 3; } },
+    { id: "streak7", img: "Calendar/3D/calendar_3d.png", tone: "peach", name: "Full week", desc: "7-day logging streak", test: function (s) { return s.best >= 7; } },
+    { id: "streak30", img: "Crown/3D/crown_3d.png", tone: "amber", name: "Habit made", desc: "30-day logging streak", test: function (s) { return s.best >= 30; } },
+    { id: "target", img: "Bullseye/3D/bullseye_3d.png", tone: "mint", name: "Bullseye", desc: "5 days within 10% of budget", test: function (s) { return s.onTarget >= 5; } },
+    { id: "protein", img: "Cut%20of%20meat/3D/cut_of_meat_3d.png", tone: "peri", name: "Protein pro", desc: "Hit protein on 3 days", test: function (s) { return s.proteinDays >= 3; } },
+    { id: "water", img: "Droplet/3D/droplet_3d.png", tone: "sky", name: "Hydrated", desc: "Reach your water target", test: function (s) { return s.hydrated >= 1; } },
+    { id: "active", img: "Flexed%20biceps/Default/3D/flexed_biceps_3d_default.png", tone: "coral", name: "Mover", desc: "Log 5 workouts", test: function (s) { return s.workouts >= 5; } },
+    { id: "weigh", img: "Balance%20scale/3D/balance_scale_3d.png", tone: "mint", name: "Check-in", desc: "Log 5 weigh-ins", test: function (s) { return s.weighIns >= 5; } }
   ];
+  var LOCKED_IMG = "Locked/3D/locked_3d.png";
 
   /* ---------- Weight card ---------- */
   function weightSeries() {
@@ -225,12 +226,14 @@
     $("streakWeek").innerHTML = dots;
 
     var earned = 0;
+    var base = FM.presets.FLUENT_BASE;
     $("badgeGrid").innerHTML = BADGES.map(function (b) {
       var got = b.test(s);
       if (got) earned++;
+      var src = base + (got ? b.img : LOCKED_IMG);
       return (
         '<li class="badge-fm' + (got ? " is-earned" : "") + '" data-tone="' + b.tone + '">' +
-          '<span class="badge-icon" aria-hidden="true"><i data-lucide="' + (got ? b.icon : "lock") + '"></i></span>' +
+          '<span class="badge-icon" aria-hidden="true"><img class="icon-3d" src="' + src + '" alt="" loading="lazy" decoding="async"></span>' +
           '<span class="badge-name">' + b.name + "</span>" +
           '<span class="badge-desc">' + b.desc + "</span>" +
           '<span class="visually-hidden">' + (got ? "earned" : "not earned yet") + "</span>" +

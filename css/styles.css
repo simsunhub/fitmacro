@@ -784,6 +784,10 @@ body::before {
 .food-thumb.sm { width: 26px; height: 26px; border-radius: 8px; }
 .food-thumb.sm .food-3d { width: 22px; height: 22px; }
 .fav-add .food-thumb .food-3d { width: 28px; height: 28px; }
+.tile-icon .icon-3d { width: 24px; height: 24px; object-fit: contain; display: block; }
+.callout-thumb .icon-3d { width: 18px; height: 18px; object-fit: contain; display: block; }
+.badge-icon .icon-3d { width: 24px; height: 24px; object-fit: contain; display: block; }
+.badge-fm:not(.is-earned) .badge-icon .icon-3d { opacity: 0.45; filter: grayscale(0.8); }
 .entry-name { font-weight: 600; overflow-wrap: anywhere; }
 .entry-sub { font-size: 0.8125rem; color: var(--fm-muted); }
 .entry-macros { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
