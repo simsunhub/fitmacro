@@ -2062,3 +2062,8 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
   .macro-tile:nth-child(even) { border-left: 1px solid var(--fm-border); }
   .macro-tile:nth-child(n+3) { border-top: 1px solid var(--fm-border); }
 }
+/* v7.9: same pastel Food / Exercise tiles on the landing page (no ids there) */
+.equation > .eq-term:nth-of-type(2) { background: var(--fm-peach); }
+.equation > .eq-term:nth-of-type(2) dt { color: var(--fm-peach-ink); }
+.equation > .eq-term:nth-of-type(3) { background: var(--fm-amber); }
+.equation > .eq-term:nth-of-type(3) dt { color: var(--fm-amber-ink); }
