@@ -81,6 +81,8 @@
     if (heroAuthed) { heroAuthed.hidden = !user; heroAuthed.classList.toggle("d-none", !user); }
     if (user && $("landingUserInitials")) {
       $("landingUserInitials").textContent = FM.auth.initials(user.name);
+      if ($("landingUserName")) $("landingUserName").textContent = user.name;
+      if ($("landingUserEmail")) $("landingUserEmail").textContent = user.email;
     }
     var resCta = $("resultsCta");
     if (resCta) resCta.textContent = user ? "Open tracker" : "Start your log";
