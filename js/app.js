@@ -519,6 +519,7 @@
     FM.exercise.init(context);
     FM.history.init(context);
     FM.progress.init(context);  // v5
+    if (FM.stats) FM.stats.init();  // v7.3
     syncThemeButton();
     render();
 
