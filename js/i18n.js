@@ -246,7 +246,7 @@
     "Use estimate": "Tahmini kullan", "Add workout": "Antrenman ekle", "Edit workout": "Antrenmanı düzenle",
 
     // History, confirm, toasts
-    "Day": "Gün", "Net": "Net", "vs budget": "bütçeye göre", "P": "P", "C": "K", "F": "Y",
+    "Day": "Gün", "Net": "Net", "vs budget": "bütçeye göre",
     "Nothing logged yet. Days appear here once you log food, a workout or water.":
       "Henüz kayıt yok. Yemek, antrenman veya su kaydettiğinde günler burada görünür.",
     "Are you sure": "Emin misin", "Are you sure?": "Emin misin?", "Confirm": "Onayla",
@@ -283,6 +283,7 @@
   function swapWords(s) {
     var out = s;
     WORDS.forEach(function (w) { if (out.indexOf(w[0]) !== -1) out = out.split(w[0]).join(w[1]); });
+    out = out.replace(/, then ([+−])(\d+)% for your goal/, ", ardından hedefin için $1%$2");
     out = out.replace(MONTH_DAY_RE, "$2 $1");          // "Dec 15" → "15 Dec"
     out = out.replace(DATE_RE, function (m) { return ALL_DATE[m]; });
     out = out.replace(/ · P (\d+) C (\d+) F (\d+)/, " · P $1 K $2 Y $3");
@@ -312,10 +313,12 @@
     [/^Protein (\d+)%$/, "Protein %$1"], [/^Carbs (\d+)%$/, "Karbonhidrat %$1"], [/^Fat (\d+)%$/, "Yağ %$1"],
     [new RegExp("^avg " + N + " kcal before today$"), "bugünden önce ort. $1 kcal"],
     [/^· (.+)$/, function (m) { return "· " + translate(m[1]); }],
+    [/^Protein ([\d.]+) g per kg, fat (\d+)% of calories, carbs fill the rest$/, "Protein kg başına $1 g, yağ kalorinin %$2'si, karbonhidrat kalanı doldurur"],
+    [/^Your grams add up to ([\d,]+) kcal \(goal suggests ([\d,]+)\)$/, "Gramların toplam $1 kcal ediyor (hedefin önerisi: $2)"],
     [/^(\d+) entries$/, "$1 kayıt"], [/^(\d+) items$/, "$1 öğe"], [/^(\d+) saved$/, "$1 kayıtlı"],
     [new RegExp("^" + N + " g serving$"), "$1 g porsiyon"],
     [/^(\d+)g protein$/, "$1 g protein"], [/^(\d+)g carbs$/, "$1 g karbonhidrat"], [/^(\d+)g fat$/, "$1 g yağ"],
-    [/^(\d+)% hydrated$/, "%$1 su hedefi"],
+    [/^(\d+)% hydrated$/, "Su %$1"],
     [/^(\d+) of (\d+) glasses$/, "$2 bardaktan $1"], [/^(\d+) glasses of (\d+) ml$/, "$2 ml'lik $1 bardak"],
     [/^(\d+) min$/, "$1 dk"],
     [/^(\d+) of (\d+) badges$/, "$2 rozetten $1"],
@@ -392,7 +395,13 @@
     if (!p || SKIP[p.tagName] || p.closest("[data-no-i18n]")) return;
     var cur = node.nodeValue, st = textState.get(node);
     if (st && cur === st.out) return;
-    var orig = cur, out = translate(orig);
+    var orig = cur, out = translate(orig), core = orig.trim();
+    // single letters need context: macro initials in table heads, weekday initials Mon→Sun
+    if (lang === "tr" && /^[A-Z]$/.test(core)) {
+      if (p.closest("th")) out = orig.replace(core, { C: "K", F: "Y" }[core] || core);
+      var day = p.closest(".streak-week[data-week='mon'] .streak-day");
+      if (day) out = orig.replace(core, "PSÇPCCP".charAt([].indexOf.call(day.parentNode.children, day)) || core);
+    }
     textState.set(node, { orig: orig, out: out });
     if (out !== cur) node.nodeValue = out;
   }

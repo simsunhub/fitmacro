@@ -221,6 +221,9 @@
       var d = FM.store.addDays(today, -i);
       var st = onTarget(d, target) ? "hit" : hasFood(d) ? "logged" : "empty";
       var day = FM.store.parseKey(d).toLocaleDateString("en-US", { weekday: "narrow" });
+      if (FM.i18n && FM.i18n.lang() === "tr") {   // v8.3: Turkish initial (Pzt → P, Çar → Ç)
+        day = FM.i18n.t(FM.store.parseKey(d).toLocaleDateString("en-US", { weekday: "short" })).charAt(0);
+      }
       var word = st === "hit" ? "on target" : st === "logged" ? "logged" : "nothing logged";
       dots += '<span class="streak-day" data-state="' + st + '" title="' + shortDate(d) + ": " + word + '"><i></i><b>' + day + "</b></span>";
     }

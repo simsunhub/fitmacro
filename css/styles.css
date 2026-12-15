@@ -2109,3 +2109,56 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
 .lang-switch button:hover { color: var(--fm-ink, #1c1917); }
 .lang-switch button.is-active { background: var(--fm-ink, #1c1917); color: #fff; }
 [data-theme="dark"] .lang-switch button.is-active { background: #fff; color: #1c1917; }
+
+/* ---------- 23. Longer (Turkish) labels fit everywhere (v8.3) ---------- */
+/* Hero targets strip: items grow to fit their label instead of equal fixed widths */
+.macro-tile, html.motion .macro-tile { flex: 1 0 auto; padding-inline: 14px; }
+.macro-tile, .macro-tile * { white-space: nowrap; }
+@media (max-width: 575.98px) {
+  .macro-tile span.lbl { font-size: 0.75rem; }
+}
+/* Tracker nav: buttons never wrap; get compact before the row overflows */
+.fm-nav .btn, .lang-switch button { white-space: nowrap; }
+@media (max-width: 1279.98px) {
+  #openAdd span { display: none !important; }
+  #openAdd { padding-inline: 12px; }
+}
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .app-tabs .app-tab .lucide { display: none; }
+  .app-tabs .app-tab { padding-inline: 10px; }
+}
+/* the tracker nav holds six tabs, so it keeps its full width when scrolled */
+.fm-nav:has(.app-tabs).is-scrolled { max-width: 1200px; }
+@media (max-width: 429.98px) {
+  .fm-nav [data-bs-target="#profilePanel"].btn-icon { display: none !important; }
+  .fm-nav .container-fluid { gap: 8px; }
+  .fm-nav .d-flex.gap-2 { gap: 6px !important; }
+  .lang-switch button { padding: 5px 8px; }
+}
+@media (max-width: 379.98px) {
+  .lang-switch button { padding: 5px 6px; }
+  .fm-nav .brand { gap: 6px; }
+}
+/* profile and entry dialogs: three-up gram inputs keep room for the number */
+.offcanvas .input-group-text, .modal .input-group-text { padding-inline: 9px; }
+.offcanvas .input-group > .form-control, .modal .input-group > .form-control { padding-inline: 10px; min-width: 0; }
+/* Goal − Food + Exercise = Left stays on one row on phones */
+@media (max-width: 575.98px) {
+  html .equation { flex-wrap: nowrap; gap: 4px; }
+  html .equation .eq-term { flex: 1 1 0; min-width: 0; padding: 7px 8px; }
+  html .equation .eq-term dt { font-size: 0.6875rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html .equation .eq-term dd { font-size: 1rem; }
+  html .equation .eq-op { font-size: 0.75rem; }
+}
+/* card header pills ("On track", "Su %80") never break into two lines */
+.card-head > :last-child:not(:first-child) { white-space: nowrap; flex: none; }
+.card-head h3, .card-head .card-title { min-width: 0; }
+/* small phones: stat hero header and macro chips with long labels */
+.gc-label { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.stat-hero-head > div { min-width: 0; }
+@media (max-width: 399.98px) {
+  .stat-hero-head { gap: 8px; }
+  .stat-hero-head h2, .stat-hero-head h3 { font-size: 1.375rem; }
+  .gc-label { font-size: 0.6875rem; }
+  .gc-value b { font-size: 0.9375rem; }
+}
