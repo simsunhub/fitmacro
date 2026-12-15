@@ -2217,3 +2217,7 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
   #navGuest .btn-dark-pill .lucide { display: none; }
   #navGuest .btn-dark-pill { padding-inline: 14px; }
 }
+.ci-phone { background: #16a34a; }
+.ci-tiktok { background: #111; }
+[data-theme="dark"] .ci-tiktok { background: #3f3f46; }
+@media (min-width: 992px) { .contact-form textarea { min-height: 250px; } }

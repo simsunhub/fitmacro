@@ -1,5 +1,5 @@
 /* ==========================================================================
-   contact.js — v8.5 "Get in touch" section and social links
+   contact.js — v8.6 "Get in touch" section and social links
    --------------------------------------------------------------------------
    Fill in CONTACT below. Any entry left empty is hidden on the page, both
    in the contact card and in the footer icons. The form has no server: it
@@ -9,31 +9,39 @@
 (function (FM) {
   "use strict";
 
+  // v8.6: template values. Replace them with real ones; a "#" link keeps a
+  // row visible but goes nowhere, an empty string hides the row.
   var CONTACT = {
-    email: "",                                          // e.g. hello@example.com
-    instagram: "",                                      // handle without @
-    telegram: "",                                       // handle without @
-    linkedin: "",                                       // full profile URL
-    youtube: "",                                        // full channel URL
-    github: "https://github.com/simsunhub/fitmacro"     // full URL
+    email: "hello@example.com",                                   // real address here
+    phone: { text: "+90 500 000 00 00", href: "#" },             // e.g. "tel:+905000000000"
+    instagram: { text: "@fitmacro", href: "#" },                  // e.g. "https://instagram.com/yourname"
+    telegram: { text: "@fitmacro", href: "#" },                   // e.g. "https://t.me/yourname"
+    tiktok: { text: "@fitmacro", href: "#" },
+    youtube: { text: "FitMacro", href: "#" },
+    linkedin: { text: "FitMacro", href: "#" }
   };
   FM.CONTACT = CONTACT;   // FM.contact.render() re-draws after a change
 
-  var ICONS = { email: "mail", instagram: "instagram", telegram: "send", linkedin: "linkedin", youtube: "youtube", github: "github" };
-  var NAMES = { email: "Email", instagram: "Instagram", telegram: "Telegram", linkedin: "LinkedIn", youtube: "YouTube", github: "GitHub" };
+  var ICONS = { email: "mail", phone: "phone", instagram: "instagram", telegram: "send", tiktok: "music-2", youtube: "youtube", linkedin: "linkedin" };
+  var NAMES = { email: "Email", phone: "Phone", instagram: "Instagram", telegram: "Telegram", tiktok: "TikTok", youtube: "YouTube", linkedin: "LinkedIn" };
 
   function clean(v) { return String(v || "").trim().replace(/^@/, ""); }
 
   /** href + visible text for one entry, or null when it is empty. */
   function linkFor(key) {
-    var v = clean(CONTACT[key]);
+    var v = CONTACT[key];
+    if (v && typeof v === "object") return v.text ? { href: v.href || "#", text: v.text, dead: !v.href || v.href === "#" } : null;
+    v = clean(v);
     if (!v) return null;
-    switch (key) {
-      case "email": return { href: "mailto:" + v, text: v };
-      case "instagram": return { href: "https://instagram.com/" + v, text: "@" + v };
-      case "telegram": return { href: "https://t.me/" + v, text: "@" + v };
-      default: return { href: v, text: v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") };
-    }
+    if (key === "email") return { href: "mailto:" + v, text: v };
+    if (key === "phone") return { href: "tel:" + v.replace(/[^\d+]/g, ""), text: v };
+    return { href: v, text: v.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "") };
+  }
+
+  /** template links ("#") stay put instead of jumping to the top of the page */
+  function wire(a, l) {
+    a.href = l.href;
+    if (l.dead) { a.removeAttribute("target"); a.addEventListener("click", function (e) { e.preventDefault(); }); }
   }
 
   function t(s) { return FM.i18n ? FM.i18n.t(s) : s; }
@@ -43,8 +51,7 @@
       var l = linkFor(li.getAttribute("data-contact"));
       li.hidden = !l;
       if (!l) return;
-      var a = li.querySelector("a");
-      a.href = l.href;
+      wire(li.querySelector("a"), l);
       li.querySelector("[data-contact-text]").textContent = l.text;
     });
   }
@@ -54,12 +61,13 @@
     if (!box) return;
     box.innerHTML = "";
     Object.keys(ICONS).forEach(function (key) {
+      if (key === "phone") return;          // footer row holds email + social only
       var l = linkFor(key);
       if (!l) return;
       var a = document.createElement("a");
       a.className = "social-icon si-" + key;
-      a.href = l.href;
-      if (key !== "email") { a.target = "_blank"; a.rel = "noopener"; }
+      if (key !== "email" && key !== "phone") { a.target = "_blank"; a.rel = "noopener"; }
+      wire(a, l);
       a.setAttribute("aria-label", NAMES[key]);
       a.title = NAMES[key];
       a.innerHTML = '<i data-lucide="' + ICONS[key] + '"></i>';
