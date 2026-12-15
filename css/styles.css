@@ -2027,3 +2027,9 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 .fav-block .widget-label { color: var(--fm-amber-ink); }
 [data-theme="dark"] .fav-block { background: rgba(245, 158, 11, 0.12); }
 [data-theme="dark"] .fav-block .widget-label { color: #fcd34d; }
+
+/* v7.6: badge icons stand on their own, no colored square behind them */
+.badge-fm .badge-icon,
+.badge-fm.is-earned[data-tone] .badge-icon,
+[data-theme="dark"] .badge-fm.is-earned[data-tone] .badge-icon { background: none; box-shadow: none; width: 40px; height: 40px; }
+.badge-icon .icon-3d { width: 34px; height: 34px; }
