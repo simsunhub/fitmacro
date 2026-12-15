@@ -82,8 +82,7 @@
     var top = document.getElementById("fabTop");
     if (!add || !top) return;
     add.addEventListener("click", function () {
-      var btn = document.getElementById("openAdd");
-      if (btn) btn.click();
+      if (window.FitMacro && window.FitMacro.openAddFood) window.FitMacro.openAddFood();
     });
     top.addEventListener("click", function () {
       window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
