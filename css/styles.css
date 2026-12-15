@@ -2033,3 +2033,32 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 .badge-fm.is-earned[data-tone] .badge-icon,
 [data-theme="dark"] .badge-fm.is-earned[data-tone] .badge-icon { background: none; box-shadow: none; width: 40px; height: 40px; }
 .badge-icon .icon-3d { width: 34px; height: 34px; }
+
+/* ---------- 21. Modest hero targets (v7.8) ----------
+   The four sample targets under the hero become one quiet strip: no tilt,
+   no floating, no colored squares, small icons and thin dividers. */
+.macro-tiles {
+  display: flex; flex-wrap: nowrap; gap: 0;
+  width: fit-content; max-width: 100%;
+  margin: 36px auto 0; padding: 6px;
+  background: var(--fm-surface); border: 1px solid var(--fm-border);
+  border-radius: 20px; box-shadow: none;
+}
+.macro-tile, html.motion .macro-tile {
+  transform: none !important; animation: none !important;
+  min-width: 0; gap: 10px; padding: 8px 20px 8px 14px;
+  background: none; border: 0; border-radius: 0; box-shadow: none;
+}
+.macro-tile + .macro-tile { border-left: 1px solid var(--fm-border); }
+.macro-tile:hover { scale: none; }
+.macro-tile .tile-icon { width: 24px; height: 24px; background: none; border-radius: 0; }
+.macro-tile .tile-icon img { width: 22px; height: 22px; }
+.macro-tile b { font-size: 1rem; font-weight: 600; }
+.macro-tile span.lbl { font-size: 0.75rem; }
+@media (max-width: 575.98px) {
+  .macro-tiles { display: grid; grid-template-columns: 1fr 1fr; padding: 4px; }
+  .macro-tile { padding: 10px 12px; }
+  .macro-tile + .macro-tile { border-left: 0; }
+  .macro-tile:nth-child(even) { border-left: 1px solid var(--fm-border); }
+  .macro-tile:nth-child(n+3) { border-top: 1px solid var(--fm-border); }
+}
