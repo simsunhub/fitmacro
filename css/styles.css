@@ -1803,3 +1803,150 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
    without the tile behind it */
 .app-tile.app-tile-bare { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
 .app-tile.app-tile-bare img { object-fit: contain; }
+
+/* ---------- 18. "Your stats" cards (v7.3) ----------
+   Top of the Today view: a big orange calorie gauge (half ring, striped part =
+   calories earned back from exercise) and four small white cards, each with a
+   colored icon, a big number and a tiny chart. Rendered by js/stats.js. */
+.stat-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 16px;
+  margin-top: 26px;
+}
+.stat-hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--fm-radius-card);
+  padding: 26px 26px 22px;
+  color: #fff;
+  background: radial-gradient(120% 90% at 100% 0%, #fdba74 0%, rgba(253, 186, 116, 0) 55%),
+              linear-gradient(160deg, #fb8a3c 0%, #f97316 45%, #ea580c 100%);
+  box-shadow: 0 18px 40px -18px rgba(234, 88, 12, 0.55);
+}
+.stat-hero[data-state="over"] { background: linear-gradient(160deg, #f87171 0%, #ef4444 50%, #dc2626 100%); }
+.stat-hero-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.stat-hero h2 { font-size: clamp(1.75rem, 2.6vw, 2.25rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1; margin: 0 0 6px; color: #fff; }
+.stat-hero-head p { margin: 0; font-size: 0.875rem; color: rgba(255, 255, 255, 0.82); }
+.stat-hero-pill {
+  flex: none; padding: 7px 14px; border-radius: var(--fm-radius-pill);
+  background: #fff; color: #c2410c; font-weight: 700; font-size: 0.8125rem; white-space: nowrap;
+}
+.stat-hero[data-state="over"] .stat-hero-pill { color: #b91c1c; }
+.gauge { position: relative; max-width: 330px; margin: 14px auto 0; }
+.gauge-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.gauge-svg path { fill: none; stroke-width: 30; stroke-linecap: round; }
+.gauge-svg .g-track { stroke: rgba(255, 255, 255, 0.2); }
+.gauge-svg .g-eaten { stroke: #fff; transition: stroke-dasharray 0.6s var(--fm-ease); }
+.gauge-svg .g-knob { fill: #fff; stroke: #f97316; stroke-width: 4; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.18)); }
+.stat-hero[data-state="over"] .g-knob { stroke: #dc2626; }
+.gauge-center { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; line-height: 1.1; }
+.gauge-center b { display: block; font-size: clamp(2.25rem, 4vw, 2.85rem); font-weight: 700; letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.gauge-center span { font-size: 0.9375rem; color: rgba(255, 255, 255, 0.85); }
+.gauge-legend { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0 18px; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.85); }
+.gauge-legend .hatch {
+  width: 18px; height: 10px; border-radius: 4px; flex: none;
+  background: repeating-linear-gradient(130deg, rgba(255,255,255,.9) 0 2px, rgba(255,255,255,.22) 2px 6px);
+}
+.gauge-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.gauge-chip { padding: 12px 12px 11px; border-radius: 18px; background: rgba(255, 255, 255, 0.16); backdrop-filter: blur(6px); min-width: 0; }
+.gc-label { display: block; font-size: 0.8125rem; color: rgba(255, 255, 255, 0.85); }
+.gc-value { display: block; margin-top: 2px; font-size: 0.8125rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: rgba(255, 255, 255, 0.85); }
+.gc-value b { font-size: 1.0625rem; color: #fff; font-variant-numeric: tabular-nums; }
+.gc-bar { display: block; height: 5px; margin-top: 8px; border-radius: 99px; background: rgba(255, 255, 255, 0.25); overflow: hidden; }
+.gc-bar span { display: block; height: 100%; border-radius: inherit; background: #fff; transition: width 0.6s var(--fm-ease); }
+
+.stat-small { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.stat-card {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  min-height: 0; padding: 22px 22px 20px; text-align: left;
+  border: 0; border-radius: var(--fm-radius-card);
+  background: var(--fm-surface); color: var(--fm-text);
+  box-shadow: var(--fm-shadow);
+  transition: transform 0.25s var(--fm-ease), box-shadow 0.25s var(--fm-ease);
+}
+.stat-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(17, 17, 17, 0.18); }
+.stat-card:focus-visible { outline: 3px solid rgba(249, 115, 22, 0.45); outline-offset: 2px; }
+.stat-head { display: flex; align-items: center; gap: 9px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.01em; }
+.stat-head .lucide { width: 22px; height: 22px; stroke-width: 2.4; }
+.stat-water .stat-head .lucide { color: #0ea5e9; fill: #0ea5e9; }
+.stat-move .stat-head .lucide { color: #f59e0b; }
+.stat-weight .stat-head .lucide { color: #16a34a; }
+.stat-streak .stat-head .lucide { color: #f97316; fill: #fdba74; }
+.stat-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.stat-fig { min-width: 0; line-height: 1.05; }
+.stat-fig b { display: block; font-size: clamp(1.75rem, 2.4vw, 2.1rem); font-weight: 700; letter-spacing: -0.035em; font-variant-numeric: tabular-nums; }
+.stat-fig small { display: block; margin-top: 6px; font-size: 0.9375rem; color: var(--fm-muted); white-space: nowrap; }
+.stat-viz { flex: none; display: block; }
+
+.mini-ring { display: block; width: 76px; height: 76px; }
+.mini-ring circle { fill: none; stroke-width: 9; stroke-linecap: round; }
+.ring-water .r-track { stroke: #e0f2fe; }
+.ring-water .r-fill { stroke: #0ea5e9; transition: stroke-dasharray 0.6s var(--fm-ease); }
+
+.mini-bars { display: block; width: 88px; height: 64px; }
+.bars-move .b-off { fill: #fde9c4; }
+.bars-move .b-on { fill: #f59e0b; }
+
+.mini-line { display: block; width: 116px; height: 64px; color: #22c55e; overflow: visible; }
+.mini-line .l-line { fill: none; stroke: #16a34a; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.mini-line .l-empty { fill: none; stroke: var(--fm-track); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 2 6; }
+
+.mini-days { display: flex; gap: 5px; align-items: flex-end; }
+.mini-days span { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.mini-days i { display: block; width: 9px; height: 34px; border-radius: 99px; background: #ffedd5; }
+.mini-days .on i { background: linear-gradient(180deg, #fdba74, #f97316); }
+.mini-days .now i { height: 46px; box-shadow: 0 0 0 2px var(--fm-surface), 0 0 0 3.5px #f97316; }
+.mini-days small { font-size: 0.625rem; color: var(--fm-muted); line-height: 1; }
+
+[data-theme="dark"] .ring-water .r-track { stroke: rgba(14, 165, 233, 0.22); }
+[data-theme="dark"] .bars-move .b-off { fill: rgba(245, 158, 11, 0.25); }
+[data-theme="dark"] .mini-days i { background: rgba(249, 115, 22, 0.2); }
+[data-theme="dark"] .stat-card:hover { box-shadow: 0 14px 30px -14px rgba(0, 0, 0, 0.6); }
+
+@media (max-width: 991.98px) {
+  .stat-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 575.98px) {
+  .stat-small { gap: 12px; }
+  .stat-card { padding: 18px 16px 16px; gap: 14px; justify-content: flex-start; }
+  .stat-body { flex-direction: column; align-items: flex-start; }
+  .stat-hero { padding: 22px 18px 18px; }
+  .gauge-chips { gap: 6px; }
+  .gauge-chip { padding: 10px 9px; }
+  .gc-value { font-size: 0.75rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stat-card, .gauge-svg .g-eaten, .gc-bar span, .ring-water .r-fill { transition: none; }
+}
+
+/* ---------- 19. Card headers (v7.4) ----------
+   Every app card now opens like the "Your stats" cards: a colored icon and a
+   short title on the left, an optional pill or button on the right, the
+   numbers big and dark, and the old explanation as a small grey note at the
+   bottom. */
+.feature { gap: 16px; padding: 22px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; min-height: 34px; }
+.card-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.card-title h3, .quick-head h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; color: var(--fm-text); }
+.card-title .lucide, .quick-head h3 .lucide { flex: none; width: 24px; height: 24px; stroke-width: 2.4; }
+.card-intake .lucide, .card-trend .lucide { color: #f97316; }
+.card-budget .lucide { color: #ef4444; }
+.card-split .lucide { color: var(--fm-protein); }
+.card-log .lucide { color: #16a34a; }
+.quick-head h3 .lucide { color: #f59e0b; fill: #fde68a; }
+.card-water .lucide { color: #0ea5e9; fill: #0ea5e9; }
+.card-move .card-title .lucide { color: #f59e0b; }
+.card-weight .lucide { color: #16a34a; }
+.card-streak .lucide { color: #f97316; fill: #fdba74; }
+.card-head .btn .lucide { width: 16px; height: 16px; }
+.card-note { margin: 0; padding: 14px 2px 0; border-top: 1px solid var(--fm-border); color: var(--fm-muted); font-size: 0.8125rem; line-height: 1.45; }
+/* the widget inside a card no longer needs its own frame */
+.feature > .feature-stage > .widget, .feature > .widget { padding: 4px 2px 0; background: none; box-shadow: none; border: 0; }
+/* big numbers: dark ink, like the reference */
+.water-figure .water-amount, .exercise-total .num { color: var(--fm-text); font-weight: 700; }
+.intake-figure .eaten { color: var(--fm-text); }
+@media (max-width: 575.98px) {
+  .feature { padding: 18px 16px; }
+  .card-title h3, .quick-head h3 { font-size: 1.0625rem; }
+}

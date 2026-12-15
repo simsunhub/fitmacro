@@ -143,7 +143,7 @@
     canvas.parentElement.hidden = series.length < 2;
     if (series.length < 2) { if (chart) { chart.destroy(); chart = null; } return; }
 
-    var accent = cssVar("--fm-accent");
+    var accent = "#16a34a";  // v7.4: weight line is green, like the Weight stat card
     var kgs = series.map(function (p) { return p.kg; });
     var min = Math.min.apply(null, kgs), max = Math.max.apply(null, kgs);
     var pad = Math.max(0.5, (max - min) * 0.25);
@@ -156,8 +156,8 @@
           var area = c.chart.chartArea;
           if (!area) return "transparent";
           var g = c.chart.ctx.createLinearGradient(0, area.top, 0, area.bottom);
-          g.addColorStop(0, cssVar("--fm-accent-fade") || "rgba(249,115,22,.25)");
-          g.addColorStop(1, "rgba(249,115,22,0)");
+          g.addColorStop(0, "rgba(34,197,94,.28)");   // v7.4: weight is green, as on the stat card
+          g.addColorStop(1, "rgba(34,197,94,0)");
           return g;
         },
         fill: true,

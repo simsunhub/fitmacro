@@ -118,9 +118,9 @@
           data: values,
           backgroundColor: colors,
           hoverBackgroundColor: hover,
-          borderRadius: { topLeft: 4, topRight: 4 },
-          borderSkipped: "bottom",
-          maxBarThickness: 28,
+          borderRadius: 14,           // v7.4: capsule bars like the stat cards
+          borderSkipped: false,
+          maxBarThickness: 34,
           categoryPercentage: 0.7,
           order: 2
         },

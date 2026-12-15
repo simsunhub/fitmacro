@@ -153,18 +153,8 @@
       '<span class="status-pill status-chip" data-state="' + state + '"><i data-lucide="' + statusIcon + '"></i>' + STATUS_TEXT[state] + "</span>" +
       '<span class="pill pill-peach"><i data-lucide="flame"></i>' + fmt.format(eaten) + " kcal eaten</span>";
 
-    // v4: floating pastel tiles with today's protein, carbs, fat and water (3D Fluent icons)
-    var base = FM.presets.FLUENT_BASE;
-    var tiles = [
-      { cls: "protein", img: base + "Poultry%20leg/3D/poultry_leg_3d.png", value: g(totals.protein) + "g", label: "Protein" },
-      { cls: "carbs", img: base + "Sheaf%20of%20rice/3D/sheaf_of_rice_3d.png", value: g(totals.carbs) + "g", label: "Carbs" },
-      { cls: "fat", img: base + "Avocado/3D/avocado_3d.png", value: g(totals.fat) + "g", label: "Fat" },
-      { cls: "water", img: base + "Droplet/3D/droplet_3d.png", value: FM.water.litres(FM.store.waterFor(currentDate)) + " L", label: "Water" }
-    ];
-    $("macroTiles").innerHTML = tiles.map(function (x) {
-      return '<div class="macro-tile"><span class="tile-icon tile-' + x.cls + '"><img class="icon-3d" src="' + x.img + '" alt="" loading="lazy" decoding="async"></span>' +
-        "<span><b>" + x.value + '</b><span class="lbl">' + x.label + "</span></span></div>";
-    }).join("");
+    // v7.3: "Your stats" cards (gauge + water, exercise, weight, streak)
+    if (FM.stats) FM.stats.render(currentDate, t, totals, burned);
 
     setMeter($("calMeter"), eaten, budget, state);
     renderMacroRows(t, totals);
