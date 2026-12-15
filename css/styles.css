@@ -2067,3 +2067,24 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 .equation > .eq-term:nth-of-type(2) dt { color: var(--fm-peach-ink); }
 .equation > .eq-term:nth-of-type(3) { background: var(--fm-amber); }
 .equation > .eq-term:nth-of-type(3) dt { color: var(--fm-amber-ink); }
+
+/* v8.0: hero targets as one tidy, compact pill: icon, value and label on
+   one line, equal widths, visible thin dividers */
+.macro-tiles { padding: 4px; border-radius: 999px; margin-top: 28px; }
+.macro-tile, html.motion .macro-tile {
+  flex: 1 1 0; justify-content: center; gap: 7px;
+  padding: 7px 16px; white-space: nowrap;
+}
+.macro-tile > span:last-child { display: inline-flex; align-items: baseline; gap: 5px; }
+html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong); }
+.macro-tile .tile-icon { width: 18px; height: 18px; }
+.macro-tile .tile-icon img { width: 18px; height: 18px; }
+.macro-tile b { display: inline; font-size: 0.9375rem; font-weight: 600; line-height: 1; }
+.macro-tile span.lbl { font-size: 0.8125rem; line-height: 1; }
+@media (max-width: 575.98px) {
+  .macro-tiles { border-radius: 18px; }
+  html .macro-tile, html.motion .macro-tile { justify-content: flex-start; padding: 9px 12px; }
+  html .macro-tile + .macro-tile { border-left: 0; }
+  html .macro-tile:nth-child(even) { border-left: 1px solid var(--fm-border-strong); }
+  html .macro-tile:nth-child(n+3) { border-top: 1px solid var(--fm-border-strong); }
+}
