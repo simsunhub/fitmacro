@@ -4,6 +4,8 @@
    ========================================================================== */
 (function (FM) {
   "use strict";
+  // v8.2: translate chart text (canvas is not reached by i18n.js)
+  var tr = function (x) { return FM.i18n ? FM.i18n.t(x) : x; };
 
   var donut = null;
   var trend = null;
@@ -15,8 +17,8 @@
 
   /** Short weekday label for a date key, e.g. "Mon". */
   function dayLabel(key, todayKey) {
-    if (key === todayKey) return "Today";
-    return FM.store.parseKey(key).toLocaleDateString("en-US", { weekday: "short" });
+    if (key === todayKey) return tr("Today");
+    return tr(FM.store.parseKey(key).toLocaleDateString("en-US", { weekday: "short" }));
   }
 
   function baseFont() {
@@ -53,7 +55,7 @@
     var empty = sum <= 0;
 
     var data = {
-      labels: empty ? ["Nothing logged"] : ["Protein", "Carbs", "Fat"],
+      labels: (empty ? ["Nothing logged"] : ["Protein", "Carbs", "Fat"]).map(tr),
       datasets: [{
         data: empty ? [1] : kcal.map(Math.round),
         backgroundColor: empty ? [cssVar("--fm-track")] :
@@ -193,13 +195,13 @@
           callbacks: {
             title: function (items) {
               var d = days[items[0].dataIndex];
-              return FM.store.parseKey(d.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" });
+              return tr(FM.store.parseKey(d.date).toLocaleDateString("en-US", { weekday: "long", month: "short", day: "numeric" }));
             },
             label: function (ctx) {
-              if (ctx.dataset.type === "line") return " Target " + fmt.format(ctx.parsed.y) + " kcal";
+              if (ctx.dataset.type === "line") return " " + tr("Target") + " " + fmt.format(ctx.parsed.y) + " kcal";
               var diff = ctx.parsed.y - targetKcal;
               var rel = diff > 0 ? fmt.format(diff) + " over" : fmt.format(-diff) + " under";
-              return " Eaten " + fmt.format(ctx.parsed.y) + " kcal (" + rel + ")";
+              return " " + tr("Eaten") + " " + fmt.format(ctx.parsed.y) + " kcal (" + tr(rel) + ")";
             }
           }
         })
