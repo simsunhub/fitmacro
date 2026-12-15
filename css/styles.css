@@ -2094,3 +2094,18 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
 .step-card { gap: 6px; }
 .step-card .feature-copy { border-top: 0; padding: 0; }
 .step-card .step-num { width: auto; height: auto; justify-content: flex-start; background: none; box-shadow: none; border-radius: 0; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--fm-accent); }
+
+/* ---------- 22. Language switch (v8.2) ---------- */
+.lang-switch {
+  display: inline-flex; align-items: center; gap: 2px; padding: 3px;
+  border-radius: 999px; background: var(--fm-surface-2, #f5f5f4);
+}
+.lang-switch button {
+  border: 0; background: transparent; color: var(--fm-muted);
+  font: inherit; font-size: 0.75rem; font-weight: 700; letter-spacing: 0.02em;
+  padding: 5px 10px; border-radius: 999px; line-height: 1; cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.lang-switch button:hover { color: var(--fm-ink, #1c1917); }
+.lang-switch button.is-active { background: var(--fm-ink, #1c1917); color: #fff; }
+[data-theme="dark"] .lang-switch button.is-active { background: #fff; color: #1c1917; }

@@ -100,7 +100,8 @@
   }
 
   function shortDate(key) {
-    return FM.store.parseKey(key).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    var out = FM.store.parseKey(key).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+    return FM.i18n ? FM.i18n.t(out) : out;   // v8.2 (chart axis labels)
   }
 
   function renderWeight(date) {
