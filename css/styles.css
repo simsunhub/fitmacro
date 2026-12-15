@@ -1950,3 +1950,80 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
   .feature { padding: 18px 16px; }
   .card-title h3, .quick-head h3 { font-size: 1.0625rem; }
 }
+
+/* ---------- 20. Card insides follow the stat cards (v7.5) ----------
+   Soft filled tiles instead of outlined boxes, thick capsule bars on a pale
+   track of their own color, and the same mini charts as the top cards. */
+.meter { height: 12px; background: color-mix(in srgb, var(--fill) 16%, transparent); }
+.meter-lg { height: 16px; }
+.meter[data-state="empty"] { background: var(--fm-surface-2); }
+
+/* Calorie budget: pastel tiles, bigger numbers */
+.eq-term { border: 0; border-radius: 18px; padding: 10px 16px; background: var(--fm-surface-2); }
+.eq-term dd { font-size: 1.25rem; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.eq-term:has(#calEaten) { background: var(--fm-peach); }
+.eq-term:has(#calEaten) dt { color: var(--fm-peach-ink); }
+.eq-term:has(#calBurned) { background: var(--fm-amber); }
+.eq-term:has(#calBurned) dt { color: var(--fm-amber-ink); }
+.eq-result { background: var(--fm-mint); }
+
+/* Daily intake: calories by meal as capsule bars */
+.meal-split { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--fm-border); }
+.ms-bars { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
+.ms-col { display: flex; flex-direction: column; align-items: center; gap: 6px; min-width: 0; }
+.ms-val { font-size: 0.8125rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.ms-track { position: relative; width: 100%; max-width: 46px; height: 84px; border-radius: 16px; background: var(--fm-surface-2); overflow: hidden; }
+.ms-fill { position: absolute; left: 0; right: 0; bottom: 0; border-radius: 16px; background: #fdba74; transition: height 0.6s var(--fm-ease); }
+.ms-col.is-top .ms-fill { background: linear-gradient(180deg, #fb923c, #ea580c); }
+.ms-label { font-size: 0.75rem; color: var(--fm-muted); }
+
+/* Water and exercise: number on the left, mini chart on the right */
+.figure-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.figure-row > p { margin: 0; }
+.figure-viz { flex: none; }
+.glass-row { gap: 6px; }
+.glass { width: 12px; height: 30px; border-radius: 99px; border: 0; background: var(--fm-sky); }
+.glass.is-full { background: #0ea5e9; }
+.glass.is-part { background: linear-gradient(to top, #0ea5e9 50%, var(--fm-sky) 50%); }
+.meter-water, .meter-water[data-state="done"] { --fill: #0ea5e9; }
+
+/* Food log and quick add: soft tiles, no outlines */
+.meal-group, .meal-group + .meal-group { border: 0; box-shadow: none; background: var(--fm-surface-3); border-radius: 22px; }
+[data-theme="dark"] .meal-group { background: var(--fm-surface-2); }
+.meal-group + .meal-group { margin-top: 10px; }
+.meal-head h3 { font-size: 1.0625rem; font-weight: 600; }
+.preset { background: var(--fm-surface-3); border-radius: 20px; padding: 10px 12px; }
+[data-theme="dark"] .preset { background: var(--fm-surface-2); }
+.quick-card .preset-list { row-gap: 10px; }
+.workout { border-top: 0; margin-top: 8px; padding: 10px 12px; border-radius: 20px; background: var(--fm-surface-3); }
+[data-theme="dark"] .workout { background: var(--fm-surface-2); }
+
+/* Streak week: vertical capsules like the Streak stat card */
+.streak-day i { width: 12px; max-width: none; height: 36px; border-radius: 99px; background: var(--fm-peach); }
+[data-theme="dark"] .streak-day i { background: rgba(249, 115, 22, 0.2); }
+.streak-day[data-state="logged"] i { background: #fdba74; }
+.streak-day[data-state="hit"] i { background: linear-gradient(180deg, #fdba74, #f97316); }
+
+/* Badges: filled tiles */
+.badge-fm, .badge-fm.is-earned { border: 0; box-shadow: none; background: var(--fm-surface-3); border-radius: 20px; }
+[data-theme="dark"] .badge-fm, [data-theme="dark"] .badge-fm.is-earned { background: var(--fm-surface-2); }
+.badge-fm:not(.is-earned) { opacity: 0.55; }
+
+/* History: each day is a rounded row */
+.history-table { border-collapse: separate; border-spacing: 0 6px; }
+.history-table th, .history-table td { border-bottom: 0; }
+.history-table tbody th, .history-table tbody td { background: var(--fm-surface-3); }
+[data-theme="dark"] .history-table tbody th, [data-theme="dark"] .history-table tbody td { background: var(--fm-surface-2); }
+.history-table tbody tr > :first-child { border-radius: 14px 0 0 14px; }
+.history-table tbody tr > :last-child { border-radius: 0 14px 14px 0; }
+.history-table tbody tr.is-current > * { background: var(--fm-accent-soft); }
+[data-theme="dark"] .history-table tbody tr.is-current > * { background: rgba(249, 115, 22, 0.18); }
+.modal-content { border-radius: var(--fm-radius-card); }
+.preset:hover { background: var(--fm-surface-2); }
+[data-theme="dark"] .preset:hover { background: var(--fm-border-strong); }
+/* cards match the stat cards: no outline, same 28px corners */
+.feature { border: 0; border-radius: var(--fm-radius-card); }
+.fav-block { border: 0; border-radius: 22px; background: var(--fm-amber); }
+.fav-block .widget-label { color: var(--fm-amber-ink); }
+[data-theme="dark"] .fav-block { background: rgba(245, 158, 11, 0.12); }
+[data-theme="dark"] .fav-block .widget-label { color: #fcd34d; }
