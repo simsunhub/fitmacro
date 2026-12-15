@@ -1061,8 +1061,7 @@ html.motion:not(.motion-entered) .hero > :nth-child(3) { animation-delay: 220ms;
 html.motion:not(.motion-entered) .hero > :nth-child(4) { animation-delay: 320ms; }
 html.motion:not(.motion-entered) .hero > :nth-child(5) { animation-delay: 420ms; }
 html.motion:not(.motion-entered) .hero > :nth-child(6) { animation-delay: 520ms; }
-html.motion .hero .app-tile-lg { animation: fm-pop 650ms var(--fm-ease) both, fm-glow 3.2s ease-in-out 1s infinite; }
-html.motion .hero .app-tile-lg .lucide { animation: fm-flicker 2.4s ease-in-out 1s infinite; transform-origin: 50% 90%; }
+html.motion .hero .app-tile-lg { animation: fm-pop 650ms var(--fm-ease) both, fm-logo-glow 3.2s ease-in-out 1s infinite; }
 
 /* Macro tiles bob gently, each on its own beat */
 html.motion .macro-tile { animation: fm-float 5s ease-in-out infinite; }
@@ -1788,3 +1787,14 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 
 
 
+
+/* ---------- 17. Apple logo (v7.1) ----------
+   The app tile holds the apple logo (img/logo.svg): a white apple on the
+   same orange gradient the flame tile used, so it brings its own colors. */
+@keyframes fm-logo-glow { 0%, 100% { box-shadow: 0 10px 24px rgba(249,115,22,.25); } 50% { box-shadow: 0 14px 36px rgba(249,115,22,.45); } }
+.app-tile { background: none; padding: 0; overflow: hidden; box-shadow: 0 1px 2px rgba(194, 65, 12, 0.25); }
+.app-tile img { display: block; width: 100%; height: 100%; }
+.app-tile-sm { border-radius: 7px; }
+.app-tile-md { border-radius: 10px; }
+.app-tile-lg { border-radius: 17px; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.25); }
+.footer-flame img { display: block; width: 150px; height: auto; }
