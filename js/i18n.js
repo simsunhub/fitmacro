@@ -102,8 +102,9 @@
     "Your email app opens with the message ready to send. Nothing is stored on this site.":
       "E-posta uygulaman mesaj gönderilmeye hazır şekilde açılır. Bu sitede hiçbir şey saklanmaz.",
     "Find us": "Bizi bulun",
-    "FitMacro is a Web Technologies course project. Source code is on GitHub.":
-      "FitMacro bir Web Teknolojileri dersi projesidir. Kaynak kodu GitHub'da.",
+    "We usually reply within a day. Follow us for recipes, tips and updates.":
+      "Genellikle bir gün içinde yanıt veririz. Tarifler, ipuçları ve haberler için bizi takip et.",
+    "Phone": "Telefon",
     "message from": "mesaj:", "Your email app should open now.": "E-posta uygulaman şimdi açılmalı.",
 
     // Auth dialog
