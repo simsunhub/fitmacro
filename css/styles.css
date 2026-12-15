@@ -2088,3 +2088,9 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
   html .macro-tile:nth-child(even) { border-left: 1px solid var(--fm-border-strong); }
   html .macro-tile:nth-child(n+3) { border-top: 1px solid var(--fm-border-strong); }
 }
+
+/* v8.1: "How it works" steps without the divider line; the number is plain
+   orange text above the title, no box around it */
+.step-card { gap: 6px; }
+.step-card .feature-copy { border-top: 0; padding: 0; }
+.step-card .step-num { width: auto; height: auto; justify-content: flex-start; background: none; box-shadow: none; border-radius: 0; font-size: 1.5rem; letter-spacing: -0.02em; color: var(--fm-accent); }
