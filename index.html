@@ -25,7 +25,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg?v=7.1">
   <link rel="apple-touch-icon" href="img/logo.png?v=7.1">
-  <link rel="stylesheet" href="css/styles.css?v=8.4">
+  <link rel="stylesheet" href="css/styles.css?v=8.5">
 </head>
 <body>
 
@@ -42,6 +42,7 @@
           <a href="#how">How it works</a>
           <a href="#results">Results</a>
           <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
         </div>
 
         <div class="d-flex align-items-center gap-2 ms-auto ms-lg-0">
@@ -346,29 +347,87 @@
         </div>
       </div>
     </section>
+
+    <!-- ================= 5. Contact & social (v8.5) ================= -->
+    <section class="block" id="contact" aria-labelledby="contactTitle">
+      <div class="block-head">
+        <h2 id="contactTitle">Get in touch</h2>
+        <p>Questions, ideas or feedback about FitMacro? Send a message or follow along on social media.</p>
+      </div>
+      <div class="row g-3">
+        <div class="col-12 col-lg-7">
+          <article class="feature contact-card">
+            <header class="card-head card-contact"><span class="card-title"><i data-lucide="mail"></i><h3>Send a message</h3></span></header>
+            <form id="contactForm" class="contact-form" novalidate>
+              <div class="row g-3">
+                <div class="col-12 col-sm-6">
+                  <label class="form-label" for="cName">Your name</label>
+                  <input class="form-control" type="text" id="cName" autocomplete="name" placeholder="e.g. Alex Kim" required minlength="2">
+                  <div class="invalid-feedback">Enter your name (at least 2 characters)</div>
+                </div>
+                <div class="col-12 col-sm-6">
+                  <label class="form-label" for="cEmail">Email</label>
+                  <input class="form-control" type="email" id="cEmail" autocomplete="email" placeholder="you@example.com" required>
+                  <div class="invalid-feedback">Enter a valid email address</div>
+                </div>
+                <div class="col-12">
+                  <label class="form-label" for="cMessage">Message</label>
+                  <textarea class="form-control" id="cMessage" rows="4" placeholder="How can we help?" required minlength="10"></textarea>
+                  <div class="invalid-feedback">Write at least 10 characters</div>
+                </div>
+                <div class="col-12 d-flex flex-wrap align-items-center gap-3">
+                  <button class="btn btn-dark-pill" type="submit"><i data-lucide="send"></i><span>Send message</span></button>
+                  <span class="contact-status" id="contactStatus" role="status"></span>
+                </div>
+              </div>
+            </form>
+            <p class="card-note">Your email app opens with the message ready to send. Nothing is stored on this site.</p>
+          </article>
+        </div>
+        <div class="col-12 col-lg-5">
+          <article class="feature contact-card">
+            <header class="card-head card-social"><span class="card-title"><i data-lucide="at-sign"></i><h3>Find us</h3></span></header>
+            <ul class="contact-list">
+              <li data-contact="email"><a class="contact-row" href="#"><span class="contact-icon ci-mail"><i data-lucide="mail"></i></span><span><small>Email</small><b data-contact-text></b></span></a></li>
+              <li data-contact="instagram"><a class="contact-row" href="#" target="_blank" rel="noopener"><span class="contact-icon ci-instagram"><i data-lucide="instagram"></i></span><span><small>Instagram</small><b data-contact-text></b></span></a></li>
+              <li data-contact="telegram"><a class="contact-row" href="#" target="_blank" rel="noopener"><span class="contact-icon ci-telegram"><i data-lucide="send"></i></span><span><small>Telegram</small><b data-contact-text></b></span></a></li>
+              <li data-contact="linkedin"><a class="contact-row" href="#" target="_blank" rel="noopener"><span class="contact-icon ci-linkedin"><i data-lucide="linkedin"></i></span><span><small>LinkedIn</small><b data-contact-text></b></span></a></li>
+              <li data-contact="youtube"><a class="contact-row" href="#" target="_blank" rel="noopener"><span class="contact-icon ci-youtube"><i data-lucide="youtube"></i></span><span><small>YouTube</small><b data-contact-text></b></span></a></li>
+              <li data-contact="github"><a class="contact-row" href="#" target="_blank" rel="noopener"><span class="contact-icon ci-github"><i data-lucide="github"></i></span><span><small>GitHub</small><b data-contact-text></b></span></a></li>
+            </ul>
+            <p class="card-note">FitMacro is a Web Technologies course project. Source code is on GitHub.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ================= Footer ================= -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="row g-4">
-        <div class="col-12 col-md-5">
+        <div class="col-12 col-md-4">
           <span class="app-tile app-tile-bare app-tile-md" aria-hidden="true"><img src="img/logo-mark.svg?v=7.2" alt=""></span>
           <p class="footer-name">FitMacro</p>
           <p class="footer-tag">Calories and macros, one day at a time</p>
         </div>
-        <nav class="col-6 col-md-3" aria-label="Sections">
+        <nav class="col-6 col-md-2" aria-label="Sections">
           <p class="footer-col-title">Sections</p>
           <a href="#features" class="is-current">Features</a>
           <a href="#how">How it works</a>
           <a href="#results">Results</a>
           <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
         </nav>
-        <div class="col-6 col-md-4">
+        <div class="col-6 col-md-3">
           <p class="footer-col-title">Account</p>
           <button type="button" data-auth="login">Log in</button>
           <button type="button" data-auth="signup">Create account</button>
           <button type="button" data-demo-login>Try demo account</button>
+        </div>
+        <div class="col-12 col-md-3">
+          <p class="footer-col-title">Follow us</p>
+          <div class="social-icons" id="footerSocial"></div>
         </div>
       </div>
       <p class="footer-word" aria-hidden="true">Eat with intent</p>
@@ -455,9 +514,10 @@
   <!-- ================= Scripts ================= -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
-  <script src="js/i18n.js?v=8.3"></script>
+  <script src="js/i18n.js?v=8.5"></script>
   <script src="js/auth.js?v=6.0"></script>
   <script src="js/landing.js?v=7.7"></script>
+  <script src="js/contact.js?v=8.5"></script>
   <script src="js/motion.js?v=6.0"></script>
 </body>
 </html>
