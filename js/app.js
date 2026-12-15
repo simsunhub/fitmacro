@@ -357,7 +357,8 @@
       r.addEventListener("change", function () { view.filter = this.value; FM.ui.render(view); });
     });
     $("nextDay").addEventListener("click", function () { setDate(FM.store.addDays(view.date, 1)); });
-    $("openAdd").addEventListener("click", function () { openEntry(null, selectedQuickMeal()); });
+    // v8.7: the nav "Log food" button is gone; the hero button and the floating + open the dialog
+    FM.openAddFood = function () { openEntry(null, selectedQuickMeal()); };
     $("heroAdd").addEventListener("click", function () { openEntry(null, selectedQuickMeal()); });  // v4 hero button
 
     $("foodLog").addEventListener("click", onLogClick);
