@@ -1919,3 +1919,34 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 @media (prefers-reduced-motion: reduce) {
   .stat-card, .gauge-svg .g-eaten, .gc-bar span, .ring-water .r-fill { transition: none; }
 }
+
+/* ---------- 19. Card headers (v7.4) ----------
+   Every app card now opens like the "Your stats" cards: a colored icon and a
+   short title on the left, an optional pill or button on the right, the
+   numbers big and dark, and the old explanation as a small grey note at the
+   bottom. */
+.feature { gap: 16px; padding: 22px; }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 0 2px; min-height: 34px; }
+.card-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.card-title h3, .quick-head h3 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 1.1875rem; font-weight: 600; letter-spacing: -0.015em; color: var(--fm-text); }
+.card-title .lucide, .quick-head h3 .lucide { flex: none; width: 24px; height: 24px; stroke-width: 2.4; }
+.card-intake .lucide, .card-trend .lucide { color: #f97316; }
+.card-budget .lucide { color: #ef4444; }
+.card-split .lucide { color: var(--fm-protein); }
+.card-log .lucide { color: #16a34a; }
+.quick-head h3 .lucide { color: #f59e0b; fill: #fde68a; }
+.card-water .lucide { color: #0ea5e9; fill: #0ea5e9; }
+.card-move .card-title .lucide { color: #f59e0b; }
+.card-weight .lucide { color: #16a34a; }
+.card-streak .lucide { color: #f97316; fill: #fdba74; }
+.card-head .btn .lucide { width: 16px; height: 16px; }
+.card-note { margin: 0; padding: 14px 2px 0; border-top: 1px solid var(--fm-border); color: var(--fm-muted); font-size: 0.8125rem; line-height: 1.45; }
+/* the widget inside a card no longer needs its own frame */
+.feature > .feature-stage > .widget, .feature > .widget { padding: 4px 2px 0; background: none; box-shadow: none; border: 0; }
+/* big numbers: dark ink, like the reference */
+.water-figure .water-amount, .exercise-total .num { color: var(--fm-text); font-weight: 700; }
+.intake-figure .eaten { color: var(--fm-text); }
+@media (max-width: 575.98px) {
+  .feature { padding: 18px 16px; }
+  .card-title h3, .quick-head h3 { font-size: 1.0625rem; }
+}
