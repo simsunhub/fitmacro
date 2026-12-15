@@ -93,6 +93,19 @@
     "Create account": "Hesap oluştur", "Eat with intent": "Bilinçli beslen",
     "© 2026 FitMacro · Web Technologies course project": "© 2026 FitMacro · Web Teknolojileri dersi projesi",
 
+    // Contact (v8.5)
+    "Contact": "İletişim", "Get in touch": "Bize ulaşın", "Follow us": "Bizi takip edin",
+    "Questions, ideas or feedback about FitMacro? Send a message or follow along on social media.":
+      "FitMacro hakkında soru, fikir veya geri bildirimin mi var? Mesaj gönder ya da sosyal medyada takip et.",
+    "Send a message": "Mesaj gönder", "Message": "Mesaj", "How can we help?": "Nasıl yardımcı olabiliriz?",
+    "Write at least 10 characters": "En az 10 karakter yaz", "Send message": "Mesajı gönder",
+    "Your email app opens with the message ready to send. Nothing is stored on this site.":
+      "E-posta uygulaman mesaj gönderilmeye hazır şekilde açılır. Bu sitede hiçbir şey saklanmaz.",
+    "Find us": "Bizi bulun",
+    "FitMacro is a Web Technologies course project. Source code is on GitHub.":
+      "FitMacro bir Web Teknolojileri dersi projesidir. Kaynak kodu GitHub'da.",
+    "message from": "mesaj:", "Your email app should open now.": "E-posta uygulaman şimdi açılmalı.",
+
     // Auth dialog
     "Welcome back": "Tekrar hoş geldin",
     "Sign in to open your personal FitMacro tracker.": "Kişisel FitMacro takibini açmak için giriş yap.",
