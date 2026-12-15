@@ -102,9 +102,10 @@
     var labels = days.map(function (d) { return dayLabel(d.date, todayKey); });
     var values = days.map(function (d) { return Math.round(d.kcal); });
     var accent = cssVar("--fm-accent");
-    var quiet = cssVar("--fm-track");
+    var quiet = document.documentElement.dataset.theme === "dark" ? "rgba(249,115,22,0.35)" : "#fed7aa";  // v7.5: pale orange
     var colors = days.map(function (d) { return d.date === selectedKey ? accent : quiet; });
-    var hover = days.map(function (d) { return d.date === selectedKey ? accent : cssVar("--fm-border-strong"); });
+    var hover = days.map(function (d) { return d.date === selectedKey ? accent : "#fdba74"; });
+    var yMax = Math.max(Math.ceil((targetKcal * 1.2) / 500) * 500, Math.max.apply(null, values.concat([0])));
     var grid = cssVar("--fm-border");
     var tick = cssVar("--fm-muted");
     var notch = cssVar("--fm-notch");
@@ -121,8 +122,23 @@
           borderRadius: 14,           // v7.4: capsule bars like the stat cards
           borderSkipped: false,
           maxBarThickness: 34,
+          grouped: false,
           categoryPercentage: 0.7,
           order: 2
+        },
+        {
+          // v7.5: a pale full-height capsule behind each day, like the reference
+          type: "bar",
+          label: "Track",
+          data: days.map(function () { return yMax; }),
+          backgroundColor: cssVar("--fm-surface-2"),
+          hoverBackgroundColor: cssVar("--fm-surface-2"),
+          borderRadius: 14,
+          borderSkipped: false,
+          maxBarThickness: 34,
+          categoryPercentage: 0.7,
+          grouped: false,
+          order: 3
         },
         {
           type: "line",
@@ -153,12 +169,13 @@
       scales: {
         x: {
           grid: { display: false },
-          border: { color: grid },
+          border: { display: false },
           ticks: { color: tick, font: baseFont() }
         },
         y: {
           beginAtZero: true,
-          suggestedMax: Math.ceil((targetKcal * 1.2) / 500) * 500,
+          max: yMax,
+          display: false,
           grid: { color: grid },
           border: { display: false },
           ticks: {
@@ -172,6 +189,7 @@
       plugins: {
         legend: { display: false },
         tooltip: Object.assign(tooltipStyle(), {
+          filter: function (item) { return item.dataset.label !== "Track"; },
           callbacks: {
             title: function (items) {
               var d = days[items[0].dataIndex];

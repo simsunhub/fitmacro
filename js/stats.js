@@ -211,7 +211,35 @@
     ].join("");
 
     host.innerHTML = big + '<div class="stat-small">' + small + "</div>";
+    renderCardViz(date, eaten, ml, waterTarget, burnedWeek);
     if (window.lucide) window.lucide.createIcons();
+  }
+
+  /* v7.5: the same mini charts inside the cards further down */
+  var MEALS = [
+    { id: "breakfast", label: "Breakfast" },
+    { id: "lunch", label: "Lunch" },
+    { id: "dinner", label: "Dinner" },
+    { id: "snack", label: "Snacks" }
+  ];
+  function renderCardViz(date, eaten, ml, waterTarget, burnedWeek) {
+    var wr = $("waterRing"); if (wr) wr.innerHTML = ring(ml, waterTarget, "ring-water");
+    var mb = $("moveBars"); if (mb) mb.innerHTML = bars(burnedWeek, 6, "bars-move");
+    var host = $("mealSplit"); if (!host) return;
+    var foods = FM.store.foodsFor(date);
+    var kcal = MEALS.map(function (m) {
+      return Math.round(foods.filter(function (f) { return f.meal === m.id; })
+        .reduce(function (s, f) { return s + (Number(f.kcal) || 0); }, 0));
+    });
+    var max = Math.max.apply(null, kcal.concat([1]));
+    var top = kcal.indexOf(Math.max.apply(null, kcal));
+    host.innerHTML = '<p class="widget-label m-0"><b>By meal</b></p><div class="ms-bars">' + MEALS.map(function (m, i) {
+      var h = kcal[i] > 0 ? Math.max(12, Math.round((kcal[i] / max) * 100)) : 0;
+      return '<div class="ms-col' + (kcal[i] > 0 && i === top ? " is-top" : "") + '">' +
+        '<span class="ms-val">' + (kcal[i] ? fmt.format(kcal[i]) : "–") + "</span>" +
+        '<span class="ms-track"><span class="ms-fill" style="height:' + h + '%"></span></span>' +
+        '<span class="ms-label">' + m.label + "</span></div>";
+    }).join("") + "</div>";
   }
 
   function init() {
