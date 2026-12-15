@@ -2162,3 +2162,16 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
   .gc-label { font-size: 0.6875rem; }
   .gc-value b { font-size: 0.9375rem; }
 }
+/* input + unit addon join cleanly (has-validation groups kept their inner corners) */
+.input-group > .form-control:not(:last-child),
+.input-group > .form-select:not(:last-child) { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+.input-group > .input-group-text:last-child {
+  border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important;
+  border-top-right-radius: var(--fm-radius-control); border-bottom-right-radius: var(--fm-radius-control);
+  margin-left: -1px;
+}
+.input-group > .input-group-text:first-child {
+  border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important;
+  border-top-left-radius: var(--fm-radius-control); border-bottom-left-radius: var(--fm-radius-control);
+}
+.input-group > .input-group-text:first-child + .form-control { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
