@@ -1798,3 +1798,8 @@ html.theme-switching, html.theme-switching * { transition: background-color 350m
 .app-tile-md { border-radius: 10px; }
 .app-tile-lg { border-radius: 17px; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.25); }
 .footer-flame img { display: block; width: 150px; height: auto; }
+
+/* v7.2: the nav, footer and app header show the orange apple on its own,
+   without the tile behind it */
+.app-tile.app-tile-bare { background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.app-tile.app-tile-bare img { object-fit: contain; }
