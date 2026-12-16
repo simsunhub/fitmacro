@@ -39,6 +39,13 @@
   var context = {
     getDate: function () { return view.date; },
     setDate: setDate,
+    /** Opens a day on the Today tab (used by the history table) */
+    openDay: function (date) {
+      setDate(date);
+      switchTab("today");
+      var label = FM.store.parseKey(view.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+      notify("Opened " + label);
+    },
     notify: function (text, undo) { notify(text, undo); }
   };
 
@@ -233,9 +240,15 @@
   }
 
   function onPresetClick(evt) {
-    var btn = evt.target.closest("[data-food]");
-    if (!btn) return;
-    var food = FM.presets.food(btn.dataset.food);
+    var row = evt.target.closest("[data-food]");
+    if (!row) return;
+    var food = FM.presets.food(row.dataset.food);
+    if (evt.target.closest("[data-action='preset-fav']")) {
+      // Save the quick-add item as a favourite (or take it off again)
+      var added = FM.store.toggleFavorite(FM.store.presetAsFood(food));
+      notify(added ? "Saved " + food.name + " to favorites" : "Removed " + food.name + " from favorites");
+      return;
+    }
     var meal = selectedQuickMeal();
     var date = view.date;
     var e = FM.store.addPresetFood(date, food, meal);
