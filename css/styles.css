@@ -1106,7 +1106,7 @@ html.motion .footer-word.reveal.is-in { translate: 0 0; }
 /* ---------- 13. Floating design (v5) ----------
    The nav floats as a glassy pill, cards lift off the page, and a floating
    button stack (log food + back to top) sits in the bottom-right corner. */
-header { position: sticky; top: 0; z-index: 1030; padding: max(10px, env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
+body > header { position: sticky; top: 0; z-index: 1030; padding: max(10px, env(safe-area-inset-top, 0px)) 12px 0; pointer-events: none; }
 body::before { display: none; }
 .fm-nav {
   position: relative;
