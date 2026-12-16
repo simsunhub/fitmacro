@@ -93,8 +93,10 @@
     $("historyBody").addEventListener("click", function (evt) {
       var btn = evt.target.closest("[data-date]");
       if (!btn) return;
-      ctx.setDate(btn.dataset.date);
       modal.hide();
+      // Open the picked day on the Today tab so the change is visible
+      if (ctx.openDay) ctx.openDay(btn.dataset.date);
+      else ctx.setDate(btn.dataset.date);
     });
 
     // Keep the table current if data changes while it is open

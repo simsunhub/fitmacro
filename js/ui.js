@@ -363,23 +363,42 @@
           '<button type="button" class="btn btn-ghost btn-icon fav-remove" data-action="fav-remove" aria-label="Remove ' + name + ' from favorites"><i data-lucide="x"></i></button>' +
         "</div>"
       );
-    }).join("") : '<p class="fav-empty"><i data-lucide="star"></i>Tap the star on any logged food to keep it here for one-tap adding.</p>';
+    }).join("") : '<p class="fav-empty"><i data-lucide="star"></i>Tap the star on any food to keep it here for one-tap adding.</p>';
   }
 
   /* ---------- Quick add ---------- */
   function renderPresets() {
     $("presetList").innerHTML = FM.presets.QUICK_IDS.map(function (id) {
       var f = FM.presets.food(id);
+      var on = FM.store.isFavorite(f);
+      // The row is a div so it can hold two buttons: add (whole row) and a star (save as favourite).
       return (
-        '<button type="button" class="preset" data-food="' + f.id + '" aria-label="Add ' + f.name + ', ' + f.kcal + ' kcal">' +
-          '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.FLUENT_BASE + f.img + '" alt="" loading="lazy" decoding="async"></span>' +
-          '<span class="min-w-0"><span class="preset-name">' + f.name + "</span>" +
-          '<span class="preset-sub">' + f.serving + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
-          '<span class="preset-kcal">' + f.kcal + " kcal</span>" +
-          '<span class="preset-plus" aria-hidden="true"><i data-lucide="plus"></i></span>' +
-        "</button>"
+        '<div class="preset" data-food="' + f.id + '">' +
+          '<button type="button" class="preset-main" data-action="preset-add" aria-label="Add ' + f.name + ', ' + f.kcal + ' kcal">' +
+            '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.FLUENT_BASE + f.img + '" alt="" loading="lazy" decoding="async"></span>' +
+            '<span class="min-w-0"><span class="preset-name">' + f.name + "</span>" +
+            '<span class="preset-sub">' + f.serving + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
+            '<span class="preset-kcal">' + f.kcal + " kcal</span>" +
+            '<span class="preset-plus" aria-hidden="true"><i data-lucide="plus"></i></span>' +
+          "</button>" +
+          '<button type="button" class="btn btn-ghost btn-icon btn-fav preset-star' + (on ? " is-on" : "") + '" data-action="preset-fav" aria-pressed="' + on + '" aria-label="' +
+            (on ? "Remove " + f.name + " from favorites" : "Save " + f.name + " as a favorite") + '"><i data-lucide="star"></i></button>' +
+        "</div>"
       );
     }).join("");
+  }
+
+  /** Keeps the quick-add stars in step with the favourites, without redrawing the rows. */
+  function syncPresetStars() {
+    document.querySelectorAll("#presetList .preset").forEach(function (row) {
+      var f = FM.presets.food(row.dataset.food);
+      var star = row.querySelector(".preset-star");
+      if (!f || !star) return;
+      var on = FM.store.isFavorite(f);
+      star.classList.toggle("is-on", on);
+      star.setAttribute("aria-pressed", String(on));
+      star.setAttribute("aria-label", on ? "Remove " + f.name + " from favorites" : "Save " + f.name + " as a favorite");
+    });
   }
 
   /* ---------- 7-day trend ---------- */
@@ -408,6 +427,7 @@
     renderSummary(t, totals, burned);
     renderSplit(t, totals);
     renderFavorites();  // v5 (before renderLog, which draws the icons)
+    syncPresetStars();  // v8.8
     renderLog(entries, view.search, view.filter);
     renderTrend(t, view.date, view.onPickDay);
   }

@@ -328,6 +328,8 @@
 
     /* Foods */
     addFood: function (date, data) { return addItem("foods", date, data); },
+    /** The food a quick-add preset logs, without saving it (used for favourites). */
+    presetAsFood: function (food) { return foodFromPreset(food, null, 1); },
     addPresetFood: function (date, food, meal) { return addItem("foods", date, foodFromPreset(food, meal, 1)); },
     updateFood: function (date, id, data) { return updateItem("foods", date, id, data); },
     removeFood: function (date, id) { return removeItem("foods", date, id); },

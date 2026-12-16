@@ -367,6 +367,7 @@
     [/^Saved changes to (.+)$/, function (m) { return w(m[1]) + " güncellendi"; }],
     [/^Saved (.+) to favorites$/, function (m) { return w(m[1]) + " favorilere eklendi"; }],
     [/^Removed (.+) from favorites$/, function (m) { return w(m[1]) + " favorilerden çıkarıldı"; }],
+    [/^Opened (.+)$/, function (m) { return w(m[1]) + " açıldı"; }],
     [/^Removed (.+)$/, function (m) { return w(m[1]) + " kaldırıldı"; }],
     [/^Saved ([\d.,]+) kg$/, "$1 kg kaydedildi"],
     [/^Took back (\d+) ml of water$/, "$1 ml su geri alındı"],
