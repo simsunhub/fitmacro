@@ -270,6 +270,31 @@
     "Yes. Use EN / TR in the top bar to switch between English and Turkish, and the moon button for dark mode. Both choices are remembered in this browser.":
       "Evet. İngilizce ve Türkçe arasında geçmek için üst çubuktaki EN / TR'yi, karanlık mod için ay düğmesini kullan. İki seçim de bu tarayıcıda hatırlanır.",
 
+    // v8.13: forgot password / recovery code
+    "Forgot password?": "Şifreni mi unuttun?",
+    "Recovery code": "Kurtarma kodu",
+    "New password": "Yeni şifre",
+    "Set new password": "Yeni şifreyi kaydet",
+    "Back to log in": "Girişe dön",
+    "Enter the 8-character code you saved": "Kaydettiğin 8 karakterli kodu gir",
+    "FitMacro has no server, so it can't email you a link. Your data lives only in this browser.": "FitMacro'nun sunucusu yok, bu yüzden sana e-posta ile bağlantı gönderemez. Verilerin yalnızca bu tarayıcıda durur.",
+    "Copy code": "Kodu kopyala",
+    "Copied": "Kopyalandı",
+    "Write it down or save it somewhere safe. It's the only way to reset your password if you forget it, and it won't be shown again.": "Bir yere yaz ya da güvenli bir yerde sakla. Şifreni unutursan sıfırlamanın tek yolu bu ve bir daha gösterilmeyecek.",
+    "I saved it, open my tracker": "Kaydettim, takibimi aç",
+    "Save your recovery code": "Kurtarma kodunu kaydet",
+    "Reset your password": "Şifreni sıfırla",
+    "Your account is ready. Keep this code to reset your password later.": "Hesabın hazır. Şifreni ileride sıfırlamak için bu kodu sakla.",
+    "Enter your email, the recovery code you saved at sign-up, and a new password.": "E-postanı, kayıtta kaydettiğin kurtarma kodunu ve yeni bir şifre gir.",
+    "No account with this email in this browser.": "Bu tarayıcıda bu e-postayla bir hesap yok.",
+    "The demo account password is demo1234.": "Demo hesabının şifresi demo1234.",
+    "This account has no recovery code. It was created before codes existed.": "Bu hesabın kurtarma kodu yok. Kodlar eklenmeden önce oluşturulmuş.",
+    "That recovery code doesn't match this account.": "Bu kurtarma kodu bu hesapla eşleşmiyor.",
+    "If you forget your password, this code lets you set a new one from the log-in window. Making a new code turns the old one off.": "Şifreni unutursan bu kodla giriş penceresinden yeni bir şifre belirleyebilirsin. Yeni kod oluşturmak eskisini geçersiz kılar.",
+    "Save it somewhere safe. It won't be shown again.": "Güvenli bir yerde sakla. Bir daha gösterilmeyecek.",
+    "Make new code": "Yeni kod oluştur",
+    "Done": "Tamam",
+
     // Profile panel
     "About you": "Senin hakkında", "Age": "Yaş", "yrs": "yaş", "Gender": "Cinsiyet",
     "Male": "Erkek", "Female": "Kadın", "Height": "Boy", "Activity level": "Aktivite düzeyi",

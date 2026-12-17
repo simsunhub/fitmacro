@@ -500,6 +500,34 @@
       });
     });
 
+    // Recovery code (password reset without a server)
+    var recoveryModal = new bootstrap.Modal($("recoveryModal"));
+    var me = FM.auth && FM.auth.currentUser();
+    if (me && me.isDemo && $("recoveryItem")) $("recoveryItem").hidden = true;
+    document.querySelectorAll("[data-action='recovery']").forEach(function (b) {
+      b.addEventListener("click", function () {
+        $("recoveryShow").hidden = true;
+        $("recoveryMake").hidden = false;
+        $("recoveryClose").textContent = "Cancel";
+        $("copyRecoveryText").textContent = "Copy code";
+        recoveryModal.show();
+      });
+    });
+    $("recoveryMake").addEventListener("click", function () {
+      var code = FM.auth.newRecoveryCode();
+      if (!code) return;
+      $("recoveryCode").textContent = code;
+      $("recoveryShow").hidden = false;
+      $("recoveryMake").hidden = true;
+      $("recoveryClose").textContent = "Done";
+    });
+    $("copyRecovery").addEventListener("click", function () {
+      if (!navigator.clipboard) return;
+      navigator.clipboard.writeText($("recoveryCode").textContent).then(function () {
+        $("copyRecoveryText").textContent = "Copied";
+      }, function () {});
+    });
+
     document.querySelectorAll("[data-action='logout']").forEach(function (b) {
       b.addEventListener("click", function () {
         if (FM.auth) FM.auth.logout();
