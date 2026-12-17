@@ -237,6 +237,39 @@
     "Use your account menu at the top right. Load demo week brings back the sample week. Reset all data deletes everything and starts you with an empty log. Both ask you to confirm first.":
       "Sağ üstteki hesap menünü kullan. Demo haftayı yükle örnek haftayı geri getirir. Tüm verileri sıfırla her şeyi siler ve boş bir günlükle başlatır. İkisi de önce onay ister.",
 
+    // v8.12: bigger FAQ
+    "How FitMacro works out your targets, how to use each part of the tracker, and where your data lives.":
+      "FitMacro hedeflerini nasıl hesaplar, takibin her bölümü nasıl kullanılır ve verilerin nerede durur.",
+    "Search questions": "Sorularda ara", "Question topics": "Soru konuları",
+    "Targets": "Hedefler", "Logging": "Kayıt", "Move & progress": "Hareket ve ilerleme", "Data & settings": "Veri ve ayarlar",
+    "No question matches your search.": "Aramana uyan soru yok.",
+    "Still have a question?": "Başka sorun mu var?", "Write to us from the contact form on the home page.": "Ana sayfadaki iletişim formundan bize yaz.",
+    "Contact us": "Bize ulaş", "Frequently asked questions": "Sık sorulan sorular",
+    "How do I change my goal, weight or targets?": "Hedefimi, kilomu veya hedeflerimi nasıl değiştiririm?",
+    "Open Profile & targets from the Today tab or your account menu. Change your age, height, weight, activity or goal and the targets update straight away. Your newest weigh-in on the Progress tab also updates your profile weight.":
+      "Bugün sekmesinden ya da hesap menünden Profil ve hedefler'i aç. Yaşını, boyunu, kilonu, aktiviteni veya hedefini değiştirdiğinde hedeflerin hemen güncellenir. İlerleme sekmesindeki en yeni tartın da profil kilonu günceller.",
+    "What is the fastest way to log food?": "Yemeği en hızlı nasıl kaydederim?",
+    "Use Quick add on the Meals tab: pick the meal, then tap a food to log one serving. Star any food to keep it in Favorites, and use Add option to save your own foods there. For anything else, Log food opens a form where you can start from a preset or type it in.":
+      "Öğünler sekmesindeki Hızlı ekle'yi kullan: öğünü seç, sonra bir porsiyon kaydetmek için yemeğe dokun. Bir yemeği Favoriler'de tutmak için yıldızla, kendi yemeklerini oraya kaydetmek için Seçenek ekle'yi kullan. Diğer her şey için Yemek ekle, hazır bir öğeden başlayabileceğin ya da elle yazabileceğin bir form açar.",
+    "How does \"Finish your macros\" choose foods?": "\"Kalan makrolar için öneri\" yemekleri nasıl seçer?",
+    "It looks at the calories, protein, carbs and fat you still have today and picks up to three foods, from the presets and your own Quick add options, that fill that gap best without going over the calories left. Add one with its plus button, or all of them with Add all.":
+      "Bugün kalan kalori, protein, karbonhidrat ve yağa bakar ve hazır yemeklerden ve kendi hızlı ekle seçeneklerinden, kalan kaloriyi aşmadan bu açığı en iyi dolduran en fazla üç yemeği seçer. Birini artı düğmesiyle, hepsini Hepsini ekle ile ekleyebilirsin.",
+    "Can I edit or delete something I logged?": "Kaydettiğim bir şeyi düzenleyebilir veya silebilir miyim?",
+    "Yes. Each food has a pencil to edit and a bin to delete; workouts work the same way. After adding or deleting, the message at the bottom has an Undo button for a few seconds.":
+      "Evet. Her yemeğin düzenlemek için bir kalemi, silmek için bir çöp kutusu vardır; antrenmanlar da aynı şekilde çalışır. Ekleme veya silmeden sonra alttaki mesajda birkaç saniye boyunca Geri al düğmesi olur.",
+    "How do I look at an earlier day?": "Önceki bir güne nasıl bakarım?",
+    "Use the week strip and arrows at the top of the Today tab, or the calendar button to pick any date. History lists every logged day with its totals; click a day to open it.":
+      "Bugün sekmesinin üstündeki hafta şeridini ve okları ya da herhangi bir tarihi seçmek için takvim düğmesini kullan. Geçmiş, kaydedilen her günü toplamlarıyla listeler; açmak için bir güne tıkla.",
+    "How do I log water?": "Suyu nasıl kaydederim?",
+    "On the Move & Water tab, tap +250 ml or +500 ml, or type any amount and press Add. You can also enter water in the Log food form, and it is saved with that meal. Your daily target is set in Profile & targets.":
+      "Hareket ve Su sekmesinde +250 ml veya +500 ml'ye dokun ya da istediğin miktarı yazıp Ekle'ye bas. Suyu Yemek ekle formuna da girebilirsin; o öğünle birlikte kaydedilir. Günlük hedefin Profil ve hedefler'de belirlenir.",
+    "How do streaks and badges work?": "Seriler ve rozetler nasıl çalışır?",
+    "A day counts toward your streak when at least one food is logged, and days within 10% of your budget count as on target. Nine badges unlock as you go, for streaks, hitting protein, reaching your water target, workouts and weigh-ins.":
+      "En az bir yemek kaydedilen her gün serine sayılır; bütçenin %10'u içindeki günler hedefte sayılır. Seriler, protein hedefi, su hedefine ulaşma, antrenmanlar ve tartılar için ilerledikçe dokuz rozet açılır.",
+    "Can I switch the language or use dark mode?": "Dili değiştirebilir veya karanlık modu kullanabilir miyim?",
+    "Yes. Use EN / TR in the top bar to switch between English and Turkish, and the moon button for dark mode. Both choices are remembered in this browser.":
+      "Evet. İngilizce ve Türkçe arasında geçmek için üst çubuktaki EN / TR'yi, karanlık mod için ay düğmesini kullan. İki seçim de bu tarayıcıda hatırlanır.",
+
     // Profile panel
     "About you": "Senin hakkında", "Age": "Yaş", "yrs": "yaş", "Gender": "Cinsiyet",
     "Male": "Erkek", "Female": "Kadın", "Height": "Boy", "Activity level": "Aktivite düzeyi",
