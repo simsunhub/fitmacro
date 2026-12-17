@@ -172,6 +172,16 @@
     "1 item": "1 öğe", "1 entry": "1 kayıt", "Nothing logged yet": "Henüz kayıt yok", "Add food": "Yemek ekle",
     "Quick add": "Hızlı ekle", "one tap per serving": "porsiyon başına tek dokunuş",
     "Favorites": "Favoriler", "Add to meal": "Öğüne ekle",
+    // v8.10: own Quick add options, meal suggestion, manual water
+    "Add option": "Seçenek ekle", "Save your own food here": "Kendi yemeğini buraya kaydet",
+    "New Quick add option": "Yeni hızlı ekle seçeneği", "Save option": "Seçeneği kaydet",
+    "Water with this meal": "Bu öğünle içilen su", "optional": "isteğe bağlı",
+    "Water amount in ml": "Su miktarı (ml)", "Add": "Ekle",
+    "Finish your macros": "Kalan makrolar için öneri", "Add all": "Hepsini ekle",
+    "Picked from the presets and your own Quick add options to fill the calories, protein, carbs and fat you still have today. Added to the meal chosen in Quick add.":
+      "Bugün kalan kalori, protein, karbonhidrat ve yağı doldurmak için hazır yemeklerden ve kendi hızlı ekle seçeneklerinden seçildi. Hızlı ekle'de seçili öğüne eklenir.",
+    "You are close to today’s calorie goal, so there is nothing to suggest.": "Bugünkü kalori hedefine çok yakınsın, önerilecek bir şey yok.",
+    "No food fits what is left today. Try adding your own Quick add option.": "Bugün kalana uyan yemek yok. Kendi hızlı ekle seçeneğini eklemeyi dene.",
 
     // Move & Water
     "Move and hydrate": "Hareket et, su iç",
@@ -362,6 +372,14 @@
     [/^Weight: (.+)\. Open Progress$/, function (m) { return "Kilo: " + (TR[m[1]] || m[1]) + ". İlerleme'yi aç"; }],
     [/^Logging streak: (\d+) days\. Open Progress$/, "Kayıt serisi: $1 gün. İlerleme'yi aç"],
     // toasts and dialogs
+    [new RegExp("^Added (.+) to (.+) with " + N + " ml of water$"), function (m) { return w(m[1]) + " → " + w(m[2]) + " eklendi, " + m[3] + " ml su"; }],
+    [new RegExp("^Added " + N + " ml of water$"), "$1 ml su eklendi"],
+    [new RegExp("^Added (\\d+) foods to (.+)$"), function (m) { return m[1] + " yemek → " + w(m[2]) + " eklendi"; }],
+    [/^Saved (.+) to Quick add$/, function (m) { return w(m[1]) + " hızlı ekle'ye kaydedildi"; }],
+    [/^Removed (.+) from Quick add$/, function (m) { return w(m[1]) + " hızlı ekle'den kaldırıldı"; }],
+    [/^Remove (.+) from Quick add$/, function (m) { return w(m[1]) + " hızlı ekle'den kaldır"; }],
+    [new RegExp("^" + N + " kcal · P " + N + " g · C " + N + " g · F " + N + " g left$"), "$1 kcal · P $2 g · K $3 g · Y $4 g kaldı"],
+    [new RegExp("^Together: " + N + " kcal · P " + N + " g · C " + N + " g · F " + N + " g$"), "Toplam: $1 kcal · P $2 g · K $3 g · Y $4 g"],
     [/^Added (.+) to (.+)$/, function (m) { return w(m[1]) + " → " + w(m[2]) + " eklendi"; }],
     [new RegExp("^Added (.+), " + N + " kcal burned$"), function (m) { return w(m[1]) + " eklendi, " + m[2] + " kcal yakıldı"; }],
     [/^Saved changes to (.+)$/, function (m) { return w(m[1]) + " güncellendi"; }],

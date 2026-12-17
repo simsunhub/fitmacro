@@ -27,6 +27,7 @@
     FM.water.render(view.date);     // v2
     FM.exercise.render(view.date);  // v2
     FM.progress.render(view.date);  // v5
+    if (FM.suggest) FM.suggest.render(view.date);  // v8.10
   }
 
   function setDate(date) {
@@ -46,7 +47,9 @@
       var label = FM.store.parseKey(view.date).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
       notify("Opened " + label);
     },
-    notify: function (text, undo) { notify(text, undo); }
+    notify: function (text, undo) { notify(text, undo); },
+    quickMeal: function () { return selectedQuickMeal(); },  // v8.10
+    mealLabel: function (id) { return mealLabel(id); }
   };
 
   function mealLabel(id) {
@@ -95,7 +98,25 @@
     }).join("");
   }
 
-  function openEntry(entry, meal) {
+  /* v8.10: the same dialog also adds the user's own Quick add option (mode "quick") */
+  function setEntryMode(mode, entry) {
+    var quick = mode === "quick";
+    $("eMode").value = quick ? "quick" : "";
+    $("eMeal").closest("[class*='col-']").hidden = quick;
+    $("eWater").closest("[class*='col-']").hidden = quick || !!entry;
+    $("eWater").value = "";
+    if (quick) {
+      $("ePreset").closest(".col-12").hidden = true;
+      $("entryTitle").textContent = "New Quick add option";
+      $("entrySubmit").textContent = "Save option";
+    }
+  }
+
+  function openQuickOption() {
+    openEntry(null, null, "quick");
+  }
+
+  function openEntry(entry, meal, mode) {
     var form = $("entryForm");
     form.classList.remove("was-validated");
     $("ePreset").value = "";
@@ -110,6 +131,7 @@
     $("ePreset").closest(".col-12").hidden = !!entry;
     $("entryTitle").textContent = entry ? "Edit entry" : "Log food";
     $("entrySubmit").textContent = entry ? "Save changes" : "Add to log";
+    setEntryMode(mode, entry);
     updateKcalCheck();
     entryModal.show();
   }
@@ -164,12 +186,26 @@
     };
     var id = $("eId").value;
     entryModal.hide();
+    if ($("eMode").value === "quick") {  // v8.10: save as a Quick add option, don't log it
+      var q = FM.store.addQuickFood(data);
+      notify("Saved " + q.name + " to Quick add", function () { FM.store.removeQuickFood(q.id); });
+      return;
+    }
+    var waterMl = Math.round(Number($("eWater").value) || 0);  // v8.10: optional water with the meal
     if (id) {
       FM.store.updateFood(date, id, data);
       notify("Saved changes to " + data.name.trim());
     } else {
       var e = FM.store.addFood(date, data);
-      notify("Added " + e.name + " to " + mealLabel(e.meal), function () { FM.store.removeFood(date, e.id); });
+      if (waterMl > 0) {
+        FM.store.addWater(date, waterMl);
+        notify("Added " + e.name + " to " + mealLabel(e.meal) + " with " + fmt.format(waterMl) + " ml of water", function () {
+          FM.store.removeFood(date, e.id);
+          FM.store.undoWater(date);
+        });
+      } else {
+        notify("Added " + e.name + " to " + mealLabel(e.meal), function () { FM.store.removeFood(date, e.id); });
+      }
     }
   }
 
@@ -240,13 +276,20 @@
   }
 
   function onPresetClick(evt) {
+    if (evt.target.closest("[data-action='quick-new']")) { openQuickOption(); return; }  // v8.10
     var row = evt.target.closest("[data-food]");
     if (!row) return;
-    var food = FM.presets.food(row.dataset.food);
+    var food = FM.presets.quickFood(row.dataset.food);
+    if (!food) return;
     if (evt.target.closest("[data-action='preset-fav']")) {
       // Save the quick-add item as a favourite (or take it off again)
       var added = FM.store.toggleFavorite(FM.store.presetAsFood(food));
       notify(added ? "Saved " + food.name + " to favorites" : "Removed " + food.name + " from favorites");
+      return;
+    }
+    if (evt.target.closest("[data-action='preset-remove']")) {  // v8.10: drop one of the user's own options
+      var snap = FM.store.removeQuickFood(row.dataset.food.slice(2));
+      if (snap) notify("Removed " + food.name + " from Quick add", function () { FM.store.restoreQuickFood(snap); });
       return;
     }
     var meal = selectedQuickMeal();
@@ -533,6 +576,7 @@
     FM.exercise.init(context);
     FM.history.init(context);
     FM.progress.init(context);  // v5
+    if (FM.suggest) FM.suggest.init(context);  // v8.10
     if (FM.stats) FM.stats.init();  // v7.3
     syncThemeButton();
     render();

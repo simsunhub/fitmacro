@@ -164,6 +164,34 @@
     return null;
   }
 
+  /* v8.10: Quick add list = the six built-in foods plus the user's own options.
+     A custom option's key is "c:<id>"; every item gets an image URL and a serving label. */
+  function withImg(f) {
+    return Object.assign({}, f, { key: f.id, imgUrl: FLUENT_BASE + f.img, custom: false });
+  }
+  function customItem(f) {
+    return Object.assign({}, f, { key: "c:" + f.id, serving: f.grams + " g", imgUrl: imgFor(f.name), custom: true });
+  }
+  function quickList() {
+    var own = FM.store && FM.store.quickFoods ? FM.store.quickFoods() : [];
+    return QUICK_IDS.map(function (id) { return withImg(food(id)); }).concat(own.map(customItem));
+  }
+  function quickFood(key) {
+    key = String(key || "");
+    if (key.indexOf("c:") === 0) {
+      var own = FM.store && FM.store.quickFoods ? FM.store.quickFoods() : [];
+      var f = own.find(function (x) { return x.id === key.slice(2); });
+      return f ? customItem(f) : null;
+    }
+    var b = food(key);
+    return b ? withImg(b) : null;
+  }
+  /** Everything the meal suggestion may pick from: all built-in foods plus the user's own options. */
+  function suggestionPool() {
+    var own = FM.store && FM.store.quickFoods ? FM.store.quickFoods() : [];
+    return FOODS.map(withImg).concat(own.map(customItem));
+  }
+
   /** Meal that fits the current time of day, used as the default for new entries. */
   function mealForNow(date) {
     var h = (date || new Date()).getHours();
@@ -189,6 +217,9 @@
     activity: activity,
     imgFor: imgFor,
     activityImg: activityImg,
-    mealForNow: mealForNow
+    mealForNow: mealForNow,
+    quickList: quickList,
+    quickFood: quickFood,
+    suggestionPool: suggestionPool
   };
 })(window.FitMacro = window.FitMacro || {});

@@ -2229,3 +2229,49 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
 .preset-star { order: 1; width: 32px; height: 32px; padding: 0; }
 .preset-plus { order: 2; }
 .preset-star .lucide { width: 18px; height: 18px; }
+
+/* ---------- v8.10: own Quick add options, meal suggestion, manual water ---------- */
+.preset.is-custom { position: relative; }
+/* small × in the corner, so own options keep the same columns as the built-in ones */
+.preset-remove {
+  position: absolute; top: -6px; right: -6px; width: 24px; height: 24px; padding: 0; min-width: 0;
+  border-radius: 50%; background: var(--fm-surface); color: var(--fm-muted);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12); border: 1px solid var(--fm-border);
+}
+.preset-remove:hover { color: var(--fm-text); }
+.preset-remove .lucide { width: 14px; height: 14px; }
+.preset-new {
+  grid-template-columns: 44px minmax(0, 1fr);
+  border: 1.5px dashed var(--fm-border-strong, var(--fm-border));
+  background: none;
+  color: var(--fm-text);
+}
+[data-theme="dark"] .preset.preset-new { background: none; }
+.preset-new:hover { border-color: var(--fm-accent); }
+.preset-new-icon {
+  width: 44px; height: 44px; border-radius: 14px;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--fm-accent-soft); color: var(--fm-accent-ink);
+}
+.dot-water { background: var(--fm-water); }
+
+.suggest-card { display: flex; flex-direction: column; gap: 14px; }
+.card-suggest .card-title .lucide { color: #8b5cf6; fill: #ddd6fe; }
+.suggest-left { background: var(--fm-surface-3); color: var(--fm-text-2); font-weight: 600; }
+.suggest-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.suggest-item {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr) auto 32px; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 20px; background: var(--fm-surface-3);
+}
+[data-theme="dark"] .suggest-item { background: var(--fm-surface-2); }
+.suggest-add { width: 32px; height: 32px; padding: 0; border: 0; }
+.suggest-add:hover { background: var(--fm-accent); color: #fff; }
+.suggest-empty { margin: 0; color: var(--fm-muted); font-size: 0.875rem; grid-column: 1 / -1; }
+.suggest-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.suggest-total { font-size: 0.875rem; font-weight: 600; color: var(--fm-text-2); }
+@media (max-width: 991.98px) { .suggest-list { grid-template-columns: 1fr; } }
+@media (max-width: 575.98px) { .card-suggest { flex-wrap: wrap; } .card-head.card-suggest > :last-child { white-space: normal; } }
+
+.water-custom { display: flex; }
+.water-custom .input-group { width: 150px; flex-wrap: nowrap; }
+.water-custom .form-control { min-width: 0; }
