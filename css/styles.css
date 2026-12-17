@@ -2273,5 +2273,19 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
 @media (max-width: 575.98px) { .card-suggest { flex-wrap: wrap; } .card-head.card-suggest > :last-child { white-space: normal; } }
 
 .water-custom { display: flex; }
-.water-custom .input-group { width: 150px; flex-wrap: nowrap; }
-.water-custom .form-control { min-width: 0; }
+/* one pill like the +250 / +500 ml buttons: soft field with the Add pill inside */
+.water-pill {
+  display: flex; align-items: center; gap: 4px; padding: 3px 3px 3px 14px;
+  border-radius: var(--fm-radius-pill); background: var(--fm-surface-3);
+  border: 1px solid var(--fm-border); transition: border-color 150ms var(--fm-ease), box-shadow 150ms var(--fm-ease);
+}
+[data-theme="dark"] .water-pill { background: var(--fm-surface-2); }
+.water-pill:focus-within { border-color: var(--fm-accent); box-shadow: 0 0 0 3px var(--fm-accent-soft); }
+.water-pill input {
+  width: 64px; border: 0; outline: 0; background: none; padding: 0;
+  font-size: 0.8125rem; font-weight: 600; color: var(--fm-text); -moz-appearance: textfield;
+}
+.water-pill input::-webkit-outer-spin-button, .water-pill input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+.water-pill input::placeholder { color: var(--fm-muted); font-weight: 500; }
+.water-pill .btn { border-radius: var(--fm-radius-pill); }
+.water-pill:has(input.is-invalid) { border-color: #ef4444; }
