@@ -31,16 +31,24 @@
 
   /* ---------- Auth modal tabs & state ---------- */
   function setMode(mode) {
-    var isSignup = mode === "signup";
+    var isSignup = mode === "signup", isReset = mode === "reset", isCode = mode === "code";
+    var tabs = document.querySelector(".auth-tabs");
+    if (tabs) tabs.hidden = isReset || isCode;
+    $("resetForm").hidden = !isReset;
+    $("recoveryPanel").hidden = !isCode;
+    ["authOr", "authDemoBtn", "authDemoNote"].forEach(function (id) { if ($(id)) $(id).hidden = isReset || isCode; });
     $("tabLogin").classList.toggle("is-active", !isSignup);
     $("tabSignup").classList.toggle("is-active", isSignup);
     $("tabLogin").setAttribute("aria-selected", String(!isSignup));
     $("tabSignup").setAttribute("aria-selected", String(isSignup));
-    $("loginForm").hidden = isSignup;
+    $("loginForm").hidden = isSignup || isReset || isCode;
     $("signupForm").hidden = !isSignup;
-    $("authTitle").textContent = isSignup ? "Create your account" : "Welcome back";
-    $("authSub").textContent = isSignup
-      ? "Your meals, workouts and progress stay saved under your own profile."
+    $("authTitle").textContent = isCode ? "Save your recovery code" : isReset ? "Reset your password"
+      : isSignup ? "Create your account" : "Welcome back";
+    $("authSub").textContent = isCode
+      ? "Your account is ready. Keep this code to reset your password later."
+      : isReset ? "Enter your email, the recovery code you saved at sign-up, and a new password."
+      : isSignup ? "Your meals, workouts and progress stay saved under your own profile."
       : "Sign in to open your personal FitMacro tracker.";
     clearError();
   }
@@ -65,6 +73,7 @@
     setMode(mode || "login");
     $("loginForm").classList.remove("was-validated");
     $("signupForm").classList.remove("was-validated");
+    $("resetForm").classList.remove("was-validated");
     authModal.show();
   }
 
@@ -159,7 +168,45 @@
         password: $("sPassword").value
       });
       if (!res.ok) { showError(res.error); return; }
+      $("recoveryCode").textContent = res.recoveryCode;
+      setMode("code");
+      syncSessionUI();
+    });
+
+    $("forgotLink").addEventListener("click", function () {
+      setMode("reset");
+      if ($("lEmail").value) $("rEmail").value = $("lEmail").value;
+      $("rEmail").focus();
+    });
+    $("backToLogin").addEventListener("click", function () { setMode("login"); $("lEmail").focus(); });
+
+    $("resetForm").addEventListener("submit", function (evt) {
+      evt.preventDefault();
+      clearError();
+      var form = $("resetForm");
+      if (!form.checkValidity()) {
+        form.classList.add("was-validated");
+        var bad = form.querySelector(":invalid");
+        if (bad) bad.focus();
+        return;
+      }
+      var res = FM.auth.resetPassword({
+        email: $("rEmail").value,
+        code: $("rCode").value,
+        password: $("rPassword").value
+      });
+      if (!res.ok) { showError(res.error); return; }
       window.location.href = "app.html";
+    });
+
+    $("copyRecovery").addEventListener("click", function () {
+      var code = $("recoveryCode").textContent, btn = $("copyRecovery");
+      function done() { $("copyRecoveryText").textContent = "Copied"; }
+      if (navigator.clipboard) navigator.clipboard.writeText(code).then(done, function () {});
+    });
+    $("recoveryDone").addEventListener("click", function () { window.location.href = "app.html"; });
+    $("authModal").addEventListener("hidden.bs.modal", function () {
+      if (!$("recoveryPanel").hidden) window.location.href = "app.html";
     });
 
     $("authModal").addEventListener("shown.bs.modal", function () {

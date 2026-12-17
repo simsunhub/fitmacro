@@ -3,7 +3,8 @@
    --------------------------------------------------------------------------
    Simulates a multi-user auth layer in localStorage until a backend/DB is
    connected. Each account gets its own isolated data key in store.js:
-     fitmacro-users   → [{ id, name, email, salt, hash, createdAt, isDemo }]
+     fitmacro-users   → [{ id, name, email, salt, hash, rSalt, rHash, createdAt, isDemo }]
+     (rSalt/rHash: hashed one-person recovery code used by "Forgot password")
      fitmacro-session → { userId, createdAt }
      fitmacro-state:<userId> → that user's meals, workouts, water, weights
 
@@ -52,6 +53,29 @@
     h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
     h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
     return (4294967296 * (2097151 & h2) + (h1 >>> 0)).toString(36);
+  }
+
+  /* Recovery code: shown once, stored only as a salted hash. No server, so
+     this code is the only way to reset a forgotten password. */
+  var CODE_ABC = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  function makeCode() {
+    var out = "", rnd = new Uint32Array(8);
+    if (window.crypto && window.crypto.getRandomValues) window.crypto.getRandomValues(rnd);
+    else for (var j = 0; j < 8; j++) rnd[j] = Math.floor(Math.random() * 4294967296);
+    for (var i = 0; i < 8; i++) {
+      out += CODE_ABC[rnd[i] % CODE_ABC.length];
+      if (i === 3) out += "-";
+    }
+    return out;
+  }
+  function normCode(code) {
+    return String(code || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  }
+  function setRecovery(user) {
+    var code = makeCode();
+    user.rSalt = uid();
+    user.rHash = hashPassword(normCode(code), user.rSalt);
+    return code;
   }
 
   function uid() {
@@ -142,10 +166,11 @@
       createdAt: Date.now(),
       isDemo: false
     };
+    var code = setRecovery(user);
     users.push(user);
     saveUsers(users);
     setSession(user.id);
-    return { ok: true, user: publicUser(user) };
+    return { ok: true, user: publicUser(user), recoveryCode: code };
   }
 
   function login(data) {
@@ -158,6 +183,38 @@
     }
     setSession(user.id);
     return { ok: true, user: publicUser(user) };
+  }
+
+  /** Reset a forgotten password with the account's recovery code. */
+  function resetPassword(data) {
+    ensureDemoUser();
+    var email = cleanEmail(data.email);
+    var password = String(data.password || "");
+    var users = getUsers();
+    var user = users.find(function (u) { return cleanEmail(u.email) === email; });
+    if (!user) return { ok: false, error: "No account with this email in this browser." };
+    if (user.isDemo) return { ok: false, error: "The demo account password is demo1234." };
+    if (!user.rHash) return { ok: false, error: "This account has no recovery code. It was created before codes existed." };
+    if (user.rHash !== hashPassword(normCode(data.code), user.rSalt)) {
+      return { ok: false, error: "That recovery code doesn't match this account." };
+    }
+    if (password.length < 6) return { ok: false, error: "Password must be at least 6 characters." };
+    user.salt = uid();
+    user.hash = hashPassword(password, user.salt);
+    saveUsers(users);
+    setSession(user.id);
+    return { ok: true, user: publicUser(user) };
+  }
+
+  /** Make a new recovery code for the signed-in user (the old one stops working). */
+  function newRecoveryCode() {
+    var sess = readJSON(SESSION_KEY, null);
+    var users = getUsers();
+    var user = sess && users.find(function (u) { return u.id === sess.userId; });
+    if (!user || user.isDemo) return null;
+    var code = setRecovery(user);
+    saveUsers(users);
+    return code;
   }
 
   function loginDemo() {
@@ -190,6 +247,8 @@
     initials: initials,
     register: register,
     login: login,
+    resetPassword: resetPassword,
+    newRecoveryCode: newRecoveryCode,
     loginDemo: loginDemo,
     logout: logout,
     requireAuth: requireAuth,

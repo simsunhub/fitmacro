@@ -2314,3 +2314,14 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
   .faq .accordion-button { padding: 16px 18px; font-size: 1rem; }
   .faq .accordion-body { padding: 0 18px 18px; }
 }
+
+/* ---------- v8.13: forgot password / recovery code ---------- */
+.auth-link { display: block; margin: 12px auto 0; background: none; border: 0; padding: 4px 8px;
+  color: var(--fm-muted); font-size: 0.8125rem; font-weight: 600; }
+.auth-link:hover { color: var(--fm-accent); text-decoration: underline; }
+.auth-hint { margin: 12px 0 0; font-size: 0.78rem; color: var(--fm-muted); text-align: center; line-height: 1.5; }
+.recovery-input { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: 0.12em; text-transform: uppercase; }
+.recovery-code { margin: 4px 0 12px; padding: 16px; border-radius: 18px; text-align: center;
+  background: var(--fm-surface-2); border: 1px dashed var(--fm-border-strong);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 1.6rem; font-weight: 700; letter-spacing: 0.14em; color: var(--fm-text);
+  user-select: all; }
