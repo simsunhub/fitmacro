@@ -2289,3 +2289,28 @@ html .macro-tile + .macro-tile { border-left: 1px solid var(--fm-border-strong);
 .water-pill input::placeholder { color: var(--fm-muted); font-weight: 500; }
 .water-pill .btn { border-radius: var(--fm-radius-pill); }
 .water-pill:has(input.is-invalid) { border-color: #ef4444; }
+
+/* ---------- v8.12: bigger FAQ with search and topics ---------- */
+.faq-block { max-width: 1040px; margin-inline: auto; }
+.faq-tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 0 0 18px; }
+.faq-search { display: flex; align-items: center; gap: 10px; flex: 1 1 280px; max-width: 420px;
+  background: var(--fm-surface); border: 1px solid var(--fm-border); border-radius: 999px; padding: 10px 18px; }
+.faq-search:focus-within { border-color: var(--fm-accent); box-shadow: 0 0 0 3px rgba(249,115,22,.18); }
+.faq-search .lucide { width: 18px; height: 18px; color: var(--fm-muted); flex: none; }
+.faq-search input { border: 0; outline: 0; background: transparent; color: var(--fm-text); width: 100%; font: inherit; }
+.faq-search input::-webkit-search-cancel-button { cursor: pointer; }
+.seg.faq-cats { display: flex; flex-wrap: wrap; margin: 0; padding: 4px; border-radius: 22px; }
+.seg.faq-cats .btn-check + label { padding: 8px 14px; font-size: 0.875rem; white-space: nowrap; }
+.faq .accordion-button { font-size: 1.06rem; padding: 20px 24px; }
+.faq .accordion-body { font-size: 0.98rem; line-height: 1.65; padding: 0 24px 22px; }
+.faq-empty { text-align: center; color: var(--fm-muted); padding: 28px 0; margin: 0; }
+.faq-more { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between;
+  margin-top: 24px; padding: 22px 26px; border-radius: 24px; background: var(--fm-surface); box-shadow: var(--fm-shadow-sm); }
+.faq-more h3 { font-size: 1.1rem; margin: 0 0 4px; }
+.faq-more p { margin: 0; color: var(--fm-muted); font-size: 0.92rem; }
+.faq-more .btn .lucide { width: 16px; height: 16px; margin-right: 6px; }
+@media (max-width: 575.98px) {
+  .faq-search { max-width: none; flex-basis: 100%; }
+  .faq .accordion-button { padding: 16px 18px; font-size: 1rem; }
+  .faq .accordion-body { padding: 0 18px 18px; }
+}
