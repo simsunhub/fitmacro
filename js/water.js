@@ -58,6 +58,25 @@
       });
     });
 
+    // v8.10: type any amount of water by hand
+    var custom = $("waterCustomForm");
+    if (custom) custom.addEventListener("submit", function (evt) {
+      evt.preventDefault();
+      var input = $("waterCustom");
+      var ml = Math.round(Number(input.value) || 0);
+      if (!input.checkValidity() || ml < 10 || ml > 3000) {
+        input.classList.add("is-invalid");
+        input.focus();
+        return;
+      }
+      input.classList.remove("is-invalid");
+      var date = ctx.getDate();
+      FM.store.addWater(date, ml);
+      input.value = "";
+      ctx.notify("Added " + ml + " ml of water", function () { FM.store.undoWater(date); });
+    });
+    if ($("waterCustom")) $("waterCustom").addEventListener("input", function () { this.classList.remove("is-invalid"); });
+
     $("waterUndo").addEventListener("click", function () {
       var ml = FM.store.undoWater(ctx.getDate());
       if (ml) ctx.notify("Took back " + ml + " ml of water");

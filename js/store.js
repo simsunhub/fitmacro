@@ -162,11 +162,11 @@
     }
     var favorites = ["oats", "chicken"].map(function (id) { return FM.presets.food(id); })
       .filter(Boolean).map(function (f) { return cleanFavorite(f); });
-    return { version: 2, profile: profile, days: days, weights: weights, favorites: favorites };
+    return { version: 2, profile: profile, days: days, weights: weights, favorites: favorites, quickFoods: [] };
   }
 
   function emptyState() {
-    return { version: 2, profile: cleanProfile(null), days: {}, weights: {}, favorites: [] };
+    return { version: 2, profile: cleanProfile(null), days: {}, weights: {}, favorites: [], quickFoods: [] };
   }
 
   /* ---------- Migration and validation ---------- */
@@ -179,7 +179,7 @@
       if (!days[e.date]) days[e.date] = blankDay();
       days[e.date].foods.push(cleanFood(e));
     });
-    return { version: 2, profile: cleanProfile(v1.profile), days: days, weights: {}, favorites: [] };
+    return { version: 2, profile: cleanProfile(v1.profile), days: days, weights: {}, favorites: [], quickFoods: [] };
   }
 
   /** Repair a v2 object: drop bad keys, make sure each day has all three lists. */
@@ -195,7 +195,8 @@
       };
     });
     return { version: 2, profile: cleanProfile(s.profile), days: days,
-      weights: cleanWeights(s.weights), favorites: cleanFavorites(s.favorites) };
+      weights: cleanWeights(s.weights), favorites: cleanFavorites(s.favorites),
+      quickFoods: cleanFavorites(s.quickFoods) };  // v8.10: the user's own Quick add options
   }
 
   function readJSON(key) {
@@ -232,7 +233,8 @@
 
   function save() {
     try {
-      var copy = { version: 2, profile: state.profile, days: state.days, weights: state.weights, favorites: state.favorites };
+      var copy = { version: 2, profile: state.profile, days: state.days, weights: state.weights, favorites: state.favorites,
+        quickFoods: state.quickFoods };
       localStorage.setItem(activeKey(), JSON.stringify(copy));
     } catch (e) {
       // Private mode or full storage: the app keeps working for this session
@@ -409,6 +411,26 @@
     addFavoriteFood: function (date, fav, meal) {
       return addItem("foods", date, { meal: meal, name: fav.name, grams: fav.grams, kcal: fav.kcal,
         protein: fav.protein, carbs: fav.carbs, fat: fav.fat });
+    },
+
+    /* NEW in v8.10: the user's own Quick add options (same shape as favourites) */
+    quickFoods: function () { return state.quickFoods; },
+    addQuickFood: function (data) {
+      var f = cleanFavorite(Object.assign({}, data, { id: null }));
+      state.quickFoods.push(f);
+      commit("quick-foods");
+      return f;
+    },
+    removeQuickFood: function (id) {
+      var i = state.quickFoods.findIndex(function (f) { return f.id === id; });
+      if (i < 0) return null;
+      var f = state.quickFoods.splice(i, 1)[0];
+      commit("quick-foods");
+      return { item: f, index: i };
+    },
+    restoreQuickFood: function (snap) {
+      state.quickFoods.splice(Math.min(snap.index, state.quickFoods.length), 0, snap.item);
+      commit("quick-foods");
     },
 
     /* Whole-day and whole-app actions */

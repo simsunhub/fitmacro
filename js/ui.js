@@ -368,37 +368,32 @@
 
   /* ---------- Quick add ---------- */
   function renderPresets() {
-    $("presetList").innerHTML = FM.presets.QUICK_IDS.map(function (id) {
-      var f = FM.presets.food(id);
+    if (!FM.store.quickFoods) return;
+    // v8.10: built-in foods plus the user's own options, then an "Add option" tile
+    $("presetList").innerHTML = FM.presets.quickList().map(function (f) {
       var on = FM.store.isFavorite(f);
-      // The row is a div so it can hold two buttons: add (whole row) and a star (save as favourite).
+      var name = escapeHtml(f.name);
+      // The row is a div so it can hold several buttons: add (whole row), star, and remove for own options.
       return (
-        '<div class="preset" data-food="' + f.id + '">' +
-          '<button type="button" class="preset-main" data-action="preset-add" aria-label="Add ' + f.name + ', ' + f.kcal + ' kcal">' +
-            '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + FM.presets.FLUENT_BASE + f.img + '" alt="" loading="lazy" decoding="async"></span>' +
-            '<span class="min-w-0"><span class="preset-name">' + f.name + "</span>" +
-            '<span class="preset-sub">' + f.serving + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
-            '<span class="preset-kcal">' + f.kcal + " kcal</span>" +
+        '<div class="preset' + (f.custom ? " is-custom" : "") + '" data-food="' + f.key + '">' +
+          '<button type="button" class="preset-main" data-action="preset-add" aria-label="Add ' + name + ', ' + fmt.format(f.kcal) + ' kcal">' +
+            '<span class="food-thumb" aria-hidden="true"><img class="food-3d" src="' + f.imgUrl + '" alt="" loading="lazy" decoding="async"></span>' +
+            '<span class="min-w-0"><span class="preset-name">' + name + "</span>" +
+            '<span class="preset-sub">' + escapeHtml(f.serving) + " · P " + g(f.protein) + " C " + g(f.carbs) + " F " + g(f.fat) + "</span></span>" +
+            '<span class="preset-kcal">' + fmt.format(f.kcal) + " kcal</span>" +
             '<span class="preset-plus" aria-hidden="true"><i data-lucide="plus"></i></span>' +
           "</button>" +
           '<button type="button" class="btn btn-ghost btn-icon btn-fav preset-star' + (on ? " is-on" : "") + '" data-action="preset-fav" aria-pressed="' + on + '" aria-label="' +
-            (on ? "Remove " + f.name + " from favorites" : "Save " + f.name + " as a favorite") + '"><i data-lucide="star"></i></button>' +
+            (on ? "Remove " + name + " from favorites" : "Save " + name + " as a favorite") + '"><i data-lucide="star"></i></button>' +
+          (f.custom ? '<button type="button" class="btn btn-ghost btn-icon preset-remove" data-action="preset-remove" aria-label="Remove ' + name + ' from Quick add"><i data-lucide="x"></i></button>' : "") +
         "</div>"
       );
-    }).join("");
-  }
-
-  /** Keeps the quick-add stars in step with the favourites, without redrawing the rows. */
-  function syncPresetStars() {
-    document.querySelectorAll("#presetList .preset").forEach(function (row) {
-      var f = FM.presets.food(row.dataset.food);
-      var star = row.querySelector(".preset-star");
-      if (!f || !star) return;
-      var on = FM.store.isFavorite(f);
-      star.classList.toggle("is-on", on);
-      star.setAttribute("aria-pressed", String(on));
-      star.setAttribute("aria-label", on ? "Remove " + f.name + " from favorites" : "Save " + f.name + " as a favorite");
-    });
+    }).join("") +
+      '<button type="button" class="preset preset-new" data-action="quick-new">' +
+        '<span class="preset-new-icon" aria-hidden="true"><i data-lucide="plus"></i></span>' +
+        '<span class="min-w-0"><span class="preset-name">Add option</span>' +
+        '<span class="preset-sub">Save your own food here</span></span>' +
+      "</button>";
   }
 
   /* ---------- 7-day trend ---------- */
@@ -427,7 +422,7 @@
     renderSummary(t, totals, burned);
     renderSplit(t, totals);
     renderFavorites();  // v5 (before renderLog, which draws the icons)
-    syncPresetStars();  // v8.8
+    renderPresets();    // v8.10: redrawn each time, since the list can change
     renderLog(entries, view.search, view.filter);
     renderTrend(t, view.date, view.onPickDay);
   }
